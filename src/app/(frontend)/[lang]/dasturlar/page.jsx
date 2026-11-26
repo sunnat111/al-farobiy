@@ -26,13 +26,13 @@ export default async function CoursesPage({ params }) {
         title={lang === 'uz' ? 'Akademik dasturlar' : 'Academic courses'}
         intro={
           lang === 'uz'
-            ? 'Siyosatshunoslik, siyosiy falsafa, mikroiqtisodiyot va qiyosiy boshqaruv boʻyicha tizimli kurslar. Har bir kursda darslar, adabiyotlar va oʻz-oʻzini tekshirish testi bor.'
-            : 'Structured courses in political science, political philosophy, microeconomics and comparative government — with lessons, readings and self-check quizzes.'
+            ? 'Siyosatshunoslik, siyosiy falsafa, mikro- va makroiqtisodiyot hamda qiyosiy boshqaruv boʻyicha tizimli kurslar. Har bir kursda darslar, adabiyotlar va oʻz-oʻzini tekshirish testi bor.'
+            : 'Structured courses in political science, political philosophy, micro- and macroeconomics, and comparative government — with lessons, readings and self-check quizzes.'
         }
         crumbs={[{ label: t.siteName, href: href.home(lang) }, { label: t.nav.courses }]}
       />
       <section className="container-x py-12">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {docs.map((c) => (
             <CourseCard key={c.id} c={c} locale={lang} />
           ))}

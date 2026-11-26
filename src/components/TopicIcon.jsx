@@ -3,7 +3,7 @@ import { BookOpen, Coins, Flag, Globe, Landmark, MoonStar, Scale, Users } from '
 
 const icons = { landmark: Landmark, scale: Scale, coins: Coins, 'book-open': BookOpen, 'moon-star': MoonStar, flag: Flag, globe: Globe, users: Users }
 const tones = {
-  lapis: 'bg-lapis-50 text-lapis-700',
+  lapis: 'bg-brand-50 text-brand-700',
   turquoise: 'bg-turquoise-50 text-turquoise-700',
   gold: 'bg-gold-50 text-gold-700',
   terracotta: 'bg-terracotta-50 text-terracotta-700',

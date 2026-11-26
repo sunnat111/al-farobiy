@@ -36,7 +36,7 @@ export default async function Home({ params }) {
     getGlobal('home-page', lang),
     getGlobal('site-settings', lang),
     list('publications', { locale: lang, sort: '-publishedDate', limit: 6, kind: ['research', 'article', 'brief'] }),
-    list('courses', { locale: lang, sort: 'order', limit: 4 }),
+    list('courses', { locale: lang, sort: 'order', limit: 5 }),
     list('publications', { locale: lang, sort: '-publishedDate', limit: 3, series: 'islamic-liberal-democracy' }),
     list('publications', { locale: lang, sort: '-publishedDate', limit: 3, series: 'national-statehood' }),
     list('books', { locale: lang, sort: '-year', limit: 12 }),
@@ -80,16 +80,16 @@ export default async function Home({ params }) {
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden bg-lapis-900 text-white">
+      <section className="relative overflow-hidden bg-brand-900 text-white">
         <div className="girih-bg absolute inset-0 opacity-50" aria-hidden />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(9,19,47,0.95)_20%,rgba(15,31,77,0.75)_55%,rgba(30,58,138,0.55))]" aria-hidden />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(5,38,24,0.95)_20%,rgba(9,61,36,0.75)_55%,rgba(16,94,54,0.55))]" aria-hidden />
         <div className="container-x relative grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[1.25fr_1fr]">
           <div>
             {home.hero?.eyebrow && <div className="eyebrow mb-4 inline-flex items-center gap-2 text-gold-300"><span className="h-px w-8 bg-gold-400" />{home.hero.eyebrow}</div>}
             <h1 className="font-display text-[2.3rem] font-bold leading-[1.12] sm:text-[3.2rem]">
               <Highlight text={home.hero?.title ?? settings.siteName} word={home.hero?.highlight} />
             </h1>
-            {home.hero?.subtitle && <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-lapis-100">{home.hero.subtitle}</p>}
+            {home.hero?.subtitle && <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-brand-100">{home.hero.subtitle}</p>}
             <form action={withBase(href.search(lang))} className="mt-8 flex max-w-xl items-center gap-2 rounded-full bg-white p-1.5 pl-5 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]">
               <Search className="h-5 w-5 shrink-0 text-muted" />
               <input name="q" placeholder={t.common.searchPlaceholder} className="min-w-0 flex-1 bg-transparent py-2 text-[15px] text-ink outline-none" />
@@ -108,13 +108,13 @@ export default async function Home({ params }) {
               {stats.map((s, i) => (
                 <div key={i} className={`rounded-2xl border border-white/15 bg-white/[0.06] p-6 backdrop-blur ${i % 2 === 1 ? 'translate-y-6' : ''}`}>
                   <div className="font-display text-5xl font-bold text-white">{s.value}</div>
-                  <div className="mt-2 text-sm font-semibold text-lapis-200">{s.label}</div>
+                  <div className="mt-2 text-sm font-semibold text-brand-200">{s.label}</div>
                 </div>
               ))}
             </div>
-            <figure className="mt-12 rounded-2xl border border-gold-400/30 bg-lapis-950/40 p-6">
+            <figure className="mt-12 rounded-2xl border border-gold-400/30 bg-brand-950/40 p-6">
               <Quote className="h-6 w-6 text-gold-400" />
-              <blockquote className="mt-2 font-display text-lg italic leading-relaxed text-lapis-50">
+              <blockquote className="mt-2 font-display text-lg italic leading-relaxed text-brand-50">
                 {lang === 'uz'
                   ? 'Inson oʻz kamolotiga yolgʻiz erisha olmaydi; buning uchun u boshqalar bilan hamjihatlikda yashashi zarur.'
                   : 'No human being can attain perfection alone; for that, people must live together in cooperation.'}
@@ -130,7 +130,7 @@ export default async function Home({ params }) {
         <div className="container-x grid grid-cols-2 gap-px py-2 sm:grid-cols-4">
           {stats.map((s, i) => (
             <div key={i} className="px-2 py-3 text-center">
-              <div className="font-display text-3xl font-bold text-lapis-800">{s.value}</div>
+              <div className="font-display text-3xl font-bold text-brand-800">{s.value}</div>
               <div className="text-xs font-semibold text-muted">{s.label}</div>
             </div>
           ))}
@@ -144,7 +144,7 @@ export default async function Home({ params }) {
             {spotlight?.relationTo === 'publications' ? (
               <FeatureCard p={spotlight.value} locale={lang} />
             ) : spotlight ? (
-              <Link href={hrefFor(lang, spotlight.relationTo, spotlight.value)} className="block rounded-2xl bg-lapis-900 p-8 text-white">
+              <Link href={hrefFor(lang, spotlight.relationTo, spotlight.value)} className="block rounded-2xl bg-brand-900 p-8 text-white">
                 {(spotlight.value).title}
               </Link>
             ) : (
@@ -153,8 +153,8 @@ export default async function Home({ params }) {
           </div>
           <div>
             <div className="mb-2 flex items-center justify-between">
-              <h2 className="font-display text-2xl font-bold text-lapis-900">{t.home.latest}</h2>
-              <Link href={href.articles(lang)} className="text-sm font-bold text-lapis-700 hover:underline">
+              <h2 className="font-display text-2xl font-bold text-brand-900">{t.home.latest}</h2>
+              <Link href={href.articles(lang)} className="text-sm font-bold text-brand-700 hover:underline">
                 {t.common.viewAll} →
               </Link>
             </div>
@@ -169,7 +169,7 @@ export default async function Home({ params }) {
 
       {/* ACTIVE COMPETITION */}
       {activeComp && (
-        <section className="relative overflow-hidden bg-gradient-to-br from-terracotta-700 via-lapis-900 to-lapis-950 text-white">
+        <section className="relative overflow-hidden bg-gradient-to-br from-terracotta-700 via-brand-900 to-brand-950 text-white">
           <div className="girih-bg absolute inset-0 opacity-25" aria-hidden />
           <div className="container-x relative grid items-center gap-8 py-12 lg:grid-cols-[1.4fr_1fr]">
             <div>
@@ -177,7 +177,7 @@ export default async function Home({ params }) {
                 <PenLine className="h-4 w-4" /> {t.home.activeCompetition} · #{activeComp.number}
               </div>
               <h2 className="mt-3 font-display text-3xl font-bold leading-tight sm:text-4xl">{activeComp.title}</h2>
-              <p className="mt-3 max-w-2xl font-display text-[18px] leading-relaxed text-lapis-100">“{activeComp.prompt}”</p>
+              <p className="mt-3 max-w-2xl font-display text-[18px] leading-relaxed text-brand-100">“{activeComp.prompt}”</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href={`${href.competition(lang, activeComp)}#topshirish`} className="btn-gold">
                   {t.home.submitEssay} <ArrowRight className="h-4 w-4" />
@@ -188,7 +188,7 @@ export default async function Home({ params }) {
               </div>
             </div>
             <div className="lg:justify-self-end">
-              <div className="mb-3 text-sm font-semibold text-lapis-200">{t.common.deadline}</div>
+              <div className="mb-3 text-sm font-semibold text-brand-200">{t.common.deadline}</div>
               <Countdown to={activeComp.deadline} labels={{ days: t.common.days, hours: t.common.hours, minutes: t.common.minutes, seconds: t.common.seconds }} />
             </div>
           </div>
@@ -198,7 +198,7 @@ export default async function Home({ params }) {
       {/* COURSES */}
       <section className="container-x py-14 sm:py-16">
         <SectionHeader title={t.home.courses} eyebrow={t.navDesc.allCourses} href={href.courses(lang)} linkLabel={t.common.viewAll} />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {courses.docs.map((c) => (
             <CourseCard key={c.id} c={c} locale={lang} />
           ))}
@@ -211,8 +211,8 @@ export default async function Home({ params }) {
           <SectionHeader title={t.home.research} href={href.research(lang)} linkLabel={t.common.viewAll} />
           <div className="grid gap-6 lg:grid-cols-2">
             {[
-              { key: 'ild', title: t.labels.ild, desc: t.navDesc.ild, list: ild.docs, tone: 'from-turquoise-700 to-lapis-900', anchor: '#ild' },
-              { key: 'meros', title: t.labels.statehood, desc: t.navDesc.statehood, list: heritage.docs, tone: 'from-terracotta-700 to-lapis-900', anchor: '#meros' },
+              { key: 'ild', title: t.labels.ild, desc: t.navDesc.ild, list: ild.docs, tone: 'from-turquoise-700 to-brand-900', anchor: '#ild' },
+              { key: 'meros', title: t.labels.statehood, desc: t.navDesc.statehood, list: heritage.docs, tone: 'from-terracotta-700 to-brand-900', anchor: '#meros' },
             ].map((s) => (
               <div key={s.key} className="card overflow-hidden">
                 <div className={`relative bg-gradient-to-br ${s.tone} p-6 text-white`}>
@@ -228,7 +228,7 @@ export default async function Home({ params }) {
                   ))}
                 </div>
                 <div className="border-t border-line px-5 py-3">
-                  <Link href={`${href.research(lang)}${s.anchor}`} className="text-sm font-bold text-lapis-700 hover:underline">
+                  <Link href={`${href.research(lang)}${s.anchor}`} className="text-sm font-bold text-brand-700 hover:underline">
                     {t.common.viewAll} →
                   </Link>
                 </div>
@@ -242,7 +242,7 @@ export default async function Home({ params }) {
       <section className="container-x py-14 sm:py-16">
         <SectionHeader title={t.home.library} eyebrow={t.nav.library} href={href.library(lang)} linkLabel={t.common.viewAll} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <LibraryTile title={`I. ${t.labels.books}`} desc={t.navDesc.books} href={href.books(lang)} count={cBooks} icon={BookOpen} tone="bg-lapis-50 text-lapis-700" />
+          <LibraryTile title={`I. ${t.labels.books}`} desc={t.navDesc.books} href={href.books(lang)} count={cBooks} icon={BookOpen} tone="bg-brand-50 text-brand-700" />
           <LibraryTile title={`II. ${t.labels.classics}`} desc={t.navDesc.classics} href={href.classics(lang)} count={cClassics} icon={ScrollText} tone="bg-gold-50 text-gold-700" />
           <LibraryTile title={`III. ${t.labels.articles}`} desc={t.navDesc.articles} href={href.articles(lang)} count={articleCount} icon={FileText} tone="bg-plum-50 text-plum-800" />
           <LibraryTile title={`IV. ${t.labels.briefs}`} desc={t.navDesc.briefs} href={href.briefs(lang)} count={briefCount} icon={BookMarked} tone="bg-emerald-50 text-emerald-800" />
@@ -257,7 +257,7 @@ export default async function Home({ params }) {
       </section>
 
       {/* CLASSICS */}
-      <section className="bg-lapis-950 py-14 text-white sm:py-16">
+      <section className="bg-brand-950 py-14 text-white sm:py-16">
         <div className="container-x">
           <SectionHeader title={t.home.thinkers} eyebrow={t.labels.classics} href={href.classics(lang)} linkLabel={t.common.viewAll} light />
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -272,12 +272,12 @@ export default async function Home({ params }) {
       <section className="container-x py-14 sm:py-16">
         <SectionHeader title={t.home.hub} eyebrow={t.labels.ideas} href={href.hub(lang)} linkLabel={t.common.viewAll} />
         <div className="grid gap-6 lg:grid-cols-[1fr_1.3fr]">
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-lapis-700 to-lapis-900 p-7 text-white">
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-700 to-brand-900 p-7 text-white">
             <div className="girih-bg absolute inset-0 opacity-20" aria-hidden />
             <div className="relative">
               <div className="eyebrow text-gold-300">{lang === 'uz' ? 'Haftaning savoli' : 'Question of the week'}</div>
               <p className="mt-3 font-display text-2xl font-bold leading-snug">{settings.hubQuestion}</p>
-              {settings.hubQuestionContext && <p className="mt-3 text-[15px] leading-relaxed text-lapis-100">{settings.hubQuestionContext}</p>}
+              {settings.hubQuestionContext && <p className="mt-3 text-[15px] leading-relaxed text-brand-100">{settings.hubQuestionContext}</p>}
               <div className="mt-6 flex flex-wrap gap-3">
                 {settings.socials?.telegramGroup && (
                   <a href={settings.socials.telegramGroup} target="_blank" rel="noreferrer" className="btn-gold">
@@ -312,15 +312,15 @@ export default async function Home({ params }) {
                       <MediaImg media={w.photo} className="h-full w-full" sizes="96px" alt={w.name} />
                     </span>
                     <div>
-                      <div className="font-bold text-lapis-900">{w.name}</div>
+                      <div className="font-bold text-brand-900">{w.name}</div>
                       <div className="text-xs text-muted">
                         {w.region} · #{w.comp.number}
                       </div>
                     </div>
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-bold leading-snug text-lapis-900">“{w.essayTitle}”</h3>
+                  <h3 className="mt-4 font-display text-lg font-bold leading-snug text-brand-900">“{w.essayTitle}”</h3>
                   {w.essayExcerpt && <p className="mt-2 line-clamp-4 font-display text-[16px] italic leading-relaxed text-ink/80">{w.essayExcerpt}</p>}
-                  <Link href={`${href.hallOfFame(lang)}#${w.id}`} className="mt-auto pt-4 text-sm font-bold text-lapis-700 hover:underline">
+                  <Link href={`${href.hallOfFame(lang)}#${w.id}`} className="mt-auto pt-4 text-sm font-bold text-brand-700 hover:underline">
                     {t.common.read} →
                   </Link>
                 </article>
@@ -335,9 +335,9 @@ export default async function Home({ params }) {
         <SectionHeader title={t.home.topics} />
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
           {topics.docs.map((tp) => (
-            <Link key={tp.id} href={href.topic(lang, tp)} className="card group flex flex-col items-start gap-3 p-4 transition hover:-translate-y-0.5 hover:border-lapis-300">
+            <Link key={tp.id} href={href.topic(lang, tp)} className="card group flex flex-col items-start gap-3 p-4 transition hover:-translate-y-0.5 hover:border-brand-300">
               <TopicIcon topic={tp} />
-              <span className="font-display text-[15px] font-bold leading-snug text-lapis-900 group-hover:underline decoration-gold-500 underline-offset-4">{tp.title}</span>
+              <span className="font-display text-[15px] font-bold leading-snug text-brand-900 group-hover:underline decoration-gold-500 underline-offset-4">{tp.title}</span>
             </Link>
           ))}
         </div>

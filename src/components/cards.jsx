@@ -26,7 +26,7 @@ export function PublicationRow({ p, locale, showImage = true }) {
       )}
       <div className="min-w-0">
         <PublicationKindLabel p={p} locale={locale} />
-        <h3 className="mt-1 font-display text-lg font-bold leading-snug text-lapis-900">
+        <h3 className="mt-1 font-display text-lg font-bold leading-snug text-brand-900">
           <Link href={href.publication(locale, p)} className="hover:underline decoration-gold-500 underline-offset-4">
             {p.title}
           </Link>
@@ -49,14 +49,14 @@ export function PublicationRow({ p, locale, showImage = true }) {
 export function PaperCard({ p, locale }) {
   const t = getDict(locale)
   return (
-    <article className="card group flex h-full flex-col p-5 transition hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-12px_rgba(20,39,94,0.25)]">
+    <article className="card group flex h-full flex-col p-5 transition hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-12px_rgba(12,75,44,0.25)]">
       <div className="mb-4 flex items-center justify-between">
-        <span className="grid h-10 w-10 place-items-center rounded-lg bg-lapis-50 text-lapis-700">
+        <span className="grid h-10 w-10 place-items-center rounded-lg bg-brand-50 text-brand-700">
           <FileText className="h-5 w-5" />
         </span>
         <PublicationKindLabel p={p} locale={locale} />
       </div>
-      <h3 className="font-display text-[1.2rem] font-bold leading-snug text-lapis-900">
+      <h3 className="font-display text-[1.2rem] font-bold leading-snug text-brand-900">
         <Link href={href.publication(locale, p)} className="after:absolute after:inset-0 relative">
           {p.title}
         </Link>
@@ -64,7 +64,7 @@ export function PaperCard({ p, locale }) {
       {p.excerpt && <p className="mt-2 line-clamp-3 text-[15px] text-muted">{p.excerpt}</p>}
       <div className="mt-auto pt-4">
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-muted">
-          <span className="font-semibold text-lapis-800">
+          <span className="font-semibold text-brand-800">
             {(p.authors ?? []).map((a) => (typeof a === 'object' ? a.name : '')).filter(Boolean).join(', ') || p.externalAuthors}
           </span>
           <span>{p.kind === 'curated' && p.journal ? p.journal : formatDate(p.publishedDate, locale)}</span>
@@ -78,7 +78,7 @@ export function PaperCard({ p, locale }) {
 export function FeatureCard({ p, locale }) {
   const t = getDict(locale)
   return (
-    <article className="group relative overflow-hidden rounded-2xl bg-lapis-900 text-white">
+    <article className="group relative overflow-hidden rounded-2xl bg-brand-900 text-white">
       <MediaImg media={p.cover} className="aspect-[16/9] w-full opacity-90 transition duration-500 group-hover:scale-[1.02]" sizes="(min-width: 1024px) 60vw, 100vw" priority />
       <div className="p-6 sm:p-8">
         <div className="eyebrow text-gold-300">{t.home.spotlight} · {p.kind === 'research' ? t.kinds.research : t.kinds[p.kind]}</div>
@@ -87,8 +87,8 @@ export function FeatureCard({ p, locale }) {
             {p.title}
           </Link>
         </h3>
-        {p.excerpt && <p className="mt-3 font-display text-[17px] leading-relaxed text-lapis-100">{p.excerpt}</p>}
-        <div className="mt-5 flex flex-wrap items-center gap-4 text-sm text-lapis-200">
+        {p.excerpt && <p className="mt-3 font-display text-[17px] leading-relaxed text-brand-100">{p.excerpt}</p>}
+        <div className="mt-5 flex flex-wrap items-center gap-4 text-sm text-brand-200">
           <span>{(p.authors ?? []).map((a) => (typeof a === 'object' ? a.name : '')).join(', ')}</span>
           {p.readTime ? (
             <span className="inline-flex items-center gap-1">
@@ -107,24 +107,24 @@ export function FeatureCard({ p, locale }) {
 export function CourseCard({ c, locale }) {
   const t = getDict(locale)
   return (
-    <article className="card group flex h-full flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-12px_rgba(20,39,94,0.25)]">
+    <article className="card group flex h-full flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-12px_rgba(12,75,44,0.25)]">
       <div className="relative overflow-hidden">
         <MediaImg media={c.cover} className="aspect-[16/9] w-full transition duration-500 group-hover:scale-[1.03]" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
-        {c.code && <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold tracking-wider text-lapis-800">{c.code}</span>}
+        {c.code && <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold tracking-wider text-brand-800">{c.code}</span>}
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center gap-2 text-xs font-semibold text-muted">
-          <span className="rounded-full bg-gold-50 px-2 py-0.5 text-gold-700">{c.level ? t.levels[c.level] : ''}</span>
-          <span>{c.duration}</span>
-          <span>· {c.lessons?.length ?? 0} {t.common.lessons}</span>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-muted">
+          <span className="whitespace-nowrap rounded-full bg-gold-50 px-2 py-0.5 text-gold-700">{c.level ? t.levels[c.level] : ''}</span>
+          <span className="whitespace-nowrap">{c.duration}</span>
+          <span className="whitespace-nowrap">· {c.lessons?.length ?? 0} {t.common.lessons}</span>
         </div>
-        <h3 className="mt-3 font-display text-[1.2rem] font-bold leading-snug text-lapis-900">
+        <h3 className="mt-3 font-display text-[1.2rem] font-bold leading-snug text-brand-900">
           <Link href={href.course(locale, c)} className="relative after:absolute after:inset-0">
             {c.title}
           </Link>
         </h3>
         {c.tagline && <p className="mt-2 line-clamp-2 text-[15px] text-muted">{c.tagline}</p>}
-        <div className="mt-auto pt-4 text-sm font-semibold text-lapis-800">
+        <div className="mt-auto pt-4 text-sm font-semibold text-brand-800">
           {(c.instructors ?? []).map((a) => (typeof a === 'object' ? a.name : '')).join(', ')}
         </div>
       </div>
@@ -135,7 +135,7 @@ export function CourseCard({ c, locale }) {
 export function BookCover({ b, className = '' }) {
   return (
     <div className={`relative ${className}`}>
-      <div className="relative overflow-hidden rounded-[3px_8px_8px_3px] shadow-[6px_8px_18px_-6px_rgba(9,19,47,0.45)] ring-1 ring-black/5">
+      <div className="relative overflow-hidden rounded-[3px_8px_8px_3px] shadow-[6px_8px_18px_-6px_rgba(5,38,24,0.45)] ring-1 ring-black/5">
         <MediaImg media={b.cover} className="aspect-[2/3] w-full" sizes="(min-width: 1024px) 180px, 40vw" alt={b.title} />
         <span className="pointer-events-none absolute inset-y-0 left-0 w-2 bg-gradient-to-r from-black/25 to-transparent" />
       </div>
@@ -150,12 +150,12 @@ export function BookCard({ b, locale }) {
       <div className="relative transition duration-300 group-hover:-translate-y-1">
         <BookCover b={b} />
         {b.badge && (
-          <span className="absolute -right-1.5 top-3 rounded-full bg-gold-500 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-lapis-950 shadow">
+          <span className="absolute -right-1.5 top-3 rounded-full bg-gold-500 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-brand-950 shadow">
             {t.badges[b.badge]}
           </span>
         )}
       </div>
-      <h3 className="mt-3 line-clamp-2 font-display text-[15px] font-bold leading-snug text-lapis-900">
+      <h3 className="mt-3 line-clamp-2 font-display text-[15px] font-bold leading-snug text-brand-900">
         <Link href={href.book(locale, b)} className="after:absolute after:inset-0">
           {b.title}
         </Link>
@@ -169,9 +169,9 @@ export function BookCard({ b, locale }) {
 
 export function ClassicCard({ c, locale }) {
   return (
-    <article className="group relative overflow-hidden rounded-xl bg-lapis-900">
+    <article className="group relative overflow-hidden rounded-xl bg-brand-900">
       <MediaImg media={c.cover} className="aspect-[9/11] w-full transition duration-500 group-hover:scale-[1.03]" sizes="(min-width: 1024px) 22vw, 50vw" alt={c.thinker ?? ''} />
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-lapis-950 via-lapis-950/85 to-transparent p-4 pt-14">
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950 via-brand-950/85 to-transparent p-4 pt-14">
         <div className="eyebrow text-gold-300">{c.thinker}</div>
         <h3 className="mt-1 font-display text-lg font-bold leading-snug text-white">
           <Link href={href.classic(locale, c)} className="after:absolute after:inset-0">
@@ -188,8 +188,8 @@ export function SessionCard({ s, locale }) {
   const past = isPast(s.date)
   const dm = dayMonth(s.date, locale)
   return (
-    <article className="card group relative flex gap-4 p-5 transition hover:shadow-[0_8px_30px_-12px_rgba(20,39,94,0.25)]">
-      <div className={`flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl ${past ? 'bg-sand text-lapis-800' : 'bg-lapis-700 text-white'}`}>
+    <article className="card group relative flex gap-4 p-5 transition hover:shadow-[0_8px_30px_-12px_rgba(12,75,44,0.25)]">
+      <div className={`flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl ${past ? 'bg-sand text-brand-800' : 'bg-brand-700 text-white'}`}>
         <span className="font-display text-2xl font-bold leading-none">{dm.day}</span>
         <span className="mt-1 text-[11px] font-bold uppercase tracking-wider opacity-80">{dm.month}</span>
       </div>
@@ -201,7 +201,7 @@ export function SessionCard({ s, locale }) {
             {s.format ? t.formats[s.format] : ''} {s.location ? `· ${s.location}` : ''}
           </span>
         </div>
-        <h3 className="mt-1 font-display text-lg font-bold leading-snug text-lapis-900">
+        <h3 className="mt-1 font-display text-lg font-bold leading-snug text-brand-900">
           <Link href={href.session(locale, s)} className="after:absolute after:inset-0">
             {s.title}
           </Link>
@@ -242,13 +242,13 @@ export function CompetitionCard({ c, locale }) {
             {t.common.deadline}: {formatDate(c.deadline, locale, { year: false })}
           </span>
         </div>
-        <h3 className="mt-3 font-display text-lg font-bold leading-snug text-lapis-900">
+        <h3 className="mt-3 font-display text-lg font-bold leading-snug text-brand-900">
           <Link href={href.competition(locale, c)} className="after:absolute after:inset-0">
             #{c.number} · {c.title}
           </Link>
         </h3>
         <p className="mt-2 line-clamp-3 text-[15px] text-muted">{c.prompt}</p>
-        <div className="mt-auto flex items-center gap-2 pt-4 text-sm font-semibold text-lapis-700">
+        <div className="mt-auto flex items-center gap-2 pt-4 text-sm font-semibold text-brand-700">
           {state === 'closed' ? <Trophy className="h-4 w-4 text-gold-500" /> : <PenLine className="h-4 w-4" />}
           {state === 'closed' ? `${c.winners?.length} ${locale === 'uz' ? 'gʻolib' : 'winners'}` : `${c.minWords}–${c.maxWords} ${t.common.words}`}
         </div>
@@ -259,14 +259,14 @@ export function CompetitionCard({ c, locale }) {
 
 export function LibraryTile({ title, desc, href: link, count, icon: Icon, tone }) {
   return (
-    <Link href={link} className="card group flex h-full flex-col p-5 transition hover:-translate-y-0.5 hover:border-lapis-300">
+    <Link href={link} className="card group flex h-full flex-col p-5 transition hover:-translate-y-0.5 hover:border-brand-300">
       <div className="flex items-start justify-between">
         <span className={`grid h-11 w-11 place-items-center rounded-xl ${tone}`}>
           <Icon className="h-5 w-5" />
         </span>
-        {typeof count === 'number' && <span className="font-display text-2xl font-bold text-lapis-900">{count}</span>}
+        {typeof count === 'number' && <span className="font-display text-2xl font-bold text-brand-900">{count}</span>}
       </div>
-      <h3 className="mt-4 font-display text-lg font-bold text-lapis-900 group-hover:underline decoration-gold-500 underline-offset-4">{title}</h3>
+      <h3 className="mt-4 font-display text-lg font-bold text-brand-900 group-hover:underline decoration-gold-500 underline-offset-4">{title}</h3>
       <p className="mt-1 text-sm text-muted">{desc}</p>
     </Link>
   )

@@ -40,18 +40,18 @@ export function SectionHeader({ title, href: link, linkLabel, eyebrow, light = f
       {eyebrow && <span className={`eyebrow ${light ? 'text-gold-300' : 'text-gold-600'}`}>{eyebrow}</span>}
       <div className="flex w-full items-center gap-4">
         {align === 'center' && <span className={`hidden h-px flex-1 sm:block ${rule}`} />}
-        <h2 className={`font-display text-[1.75rem] font-bold leading-tight sm:text-[2rem] ${light ? 'text-white' : 'text-lapis-900'} ${align === 'center' ? 'mx-auto text-center sm:mx-0' : ''}`}>
+        <h2 className={`font-display text-[1.75rem] font-bold leading-tight sm:text-[2rem] ${light ? 'text-white' : 'text-brand-900'} ${align === 'center' ? 'mx-auto text-center sm:mx-0' : ''}`}>
           {title}
         </h2>
         <span className={`hidden h-px flex-1 sm:block ${rule}`} />
         {link && (
-          <Link href={link} className={`hidden shrink-0 items-center gap-1 text-sm font-bold sm:inline-flex ${light ? 'text-gold-300 hover:text-gold-200' : 'text-lapis-700 hover:text-lapis-900'}`}>
+          <Link href={link} className={`hidden shrink-0 items-center gap-1 text-sm font-bold sm:inline-flex ${light ? 'text-gold-300 hover:text-gold-200' : 'text-brand-700 hover:text-brand-900'}`}>
             {linkLabel} <ChevronRight className="h-4 w-4" />
           </Link>
         )}
       </div>
       {link && (
-        <Link href={link} className={`inline-flex items-center gap-1 text-sm font-bold sm:hidden ${light ? 'text-gold-300' : 'text-lapis-700'}`}>
+        <Link href={link} className={`inline-flex items-center gap-1 text-sm font-bold sm:hidden ${light ? 'text-gold-300' : 'text-brand-700'}`}>
           {linkLabel} <ChevronRight className="h-4 w-4" />
         </Link>
       )}
@@ -61,7 +61,7 @@ export function SectionHeader({ title, href: link, linkLabel, eyebrow, light = f
 
 export function TypeLabel({ children, tone = 'lapis' }) {
   const tones = {
-    lapis: 'text-lapis-600',
+    lapis: 'text-brand-600',
     gold: 'text-gold-600',
     turquoise: 'text-turquoise-600',
     terracotta: 'text-terracotta-500',
@@ -72,7 +72,7 @@ export function TypeLabel({ children, tone = 'lapis' }) {
 }
 
 const topicTones = {
-  lapis: 'bg-lapis-50 text-lapis-700 hover:bg-lapis-100',
+  lapis: 'bg-brand-50 text-brand-700 hover:bg-brand-100',
   turquoise: 'bg-turquoise-50 text-turquoise-700 hover:bg-turquoise-100',
   gold: 'bg-gold-50 text-gold-700 hover:bg-gold-100',
   terracotta: 'bg-terracotta-50 text-terracotta-700 hover:bg-terracotta-100',
@@ -102,12 +102,12 @@ export function AuthorLine({ authors, locale, external, className = '' }) {
       {list.map((a, i) => (
         <React.Fragment key={a.id}>
           {i > 0 && ', '}
-          <Link href={href.author(locale, a)} className="font-semibold text-lapis-800 hover:underline">
+          <Link href={href.author(locale, a)} className="font-semibold text-brand-800 hover:underline">
             {a.name}
           </Link>
         </React.Fragment>
       ))}
-      {external && <span className="font-semibold text-lapis-800">{external}</span>}
+      {external && <span className="font-semibold text-brand-800">{external}</span>}
     </span>
   )
 }
@@ -148,14 +148,14 @@ export function PageHero({
   children,
 }) {
   return (
-    <section className="relative overflow-hidden bg-lapis-900 text-white">
+    <section className="relative overflow-hidden bg-brand-900 text-white">
       <div className="girih-bg absolute inset-0 opacity-40" aria-hidden />
-      <div className="absolute inset-0 bg-gradient-to-r from-lapis-950/90 via-lapis-900/70 to-transparent" aria-hidden />
+      <div className="absolute inset-0 bg-gradient-to-r from-brand-950/90 via-brand-900/70 to-transparent" aria-hidden />
       <div className="container-x relative py-12 sm:py-16">
         {crumbs && <Breadcrumbs items={crumbs} />}
         {eyebrow && <div className="eyebrow mb-3 text-gold-300">{eyebrow}</div>}
         <h1 className="max-w-3xl font-display text-[2.1rem] font-bold leading-[1.15] sm:text-5xl">{title}</h1>
-        {intro && <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-lapis-100">{intro}</p>}
+        {intro && <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-brand-100">{intro}</p>}
         {children}
       </div>
     </section>

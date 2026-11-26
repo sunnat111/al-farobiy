@@ -1,0 +1,4 @@
+# Only needed to redraw the demo images (python -m tools.demo_images).
+# CairoSVG needs the Cairo library: `brew install cairo` on a Mac, `apt install libcairo2` on Linux.
+-r requirements.txt
+CairoSVG==2.9.1

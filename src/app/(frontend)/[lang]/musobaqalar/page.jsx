@@ -53,12 +53,12 @@ export default async function CompetitionsPage({ params }) {
             <MediaImg media={active.cover} className="h-full min-h-[260px] w-full" sizes="(min-width: 1024px) 45vw, 100vw" priority />
             <div className="p-7 sm:p-9">
               <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">{t.common.open}</span>
-              <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-lapis-950">
+              <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-brand-950">
                 #{active.number} · {active.title}
               </h2>
               <p className="mt-3 font-display text-lg leading-relaxed text-ink/85">“{active.prompt}”</p>
-              <div className="mt-6 rounded-xl bg-lapis-900 p-4">
-                <div className="mb-2 text-xs font-bold uppercase tracking-wider text-lapis-200">{t.common.deadline}</div>
+              <div className="mt-6 rounded-xl bg-brand-900 p-4">
+                <div className="mb-2 text-xs font-bold uppercase tracking-wider text-brand-200">{t.common.deadline}</div>
                 <Countdown to={active.deadline} labels={{ days: t.common.days, hours: t.common.hours, minutes: t.common.minutes, seconds: t.common.seconds }} />
               </div>
               <Link href={`${href.competition(lang, active)}#topshirish`} className="btn-gold mt-6">
@@ -75,7 +75,7 @@ export default async function CompetitionsPage({ params }) {
             <div key={title} className="flex gap-3">
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white font-display font-bold text-gold-700 ring-1 ring-gold-200">{i + 1}</span>
               <div>
-                <div className="font-bold text-lapis-900">{title}</div>
+                <div className="font-bold text-brand-900">{title}</div>
                 <p className="text-sm text-muted">{d}</p>
               </div>
             </div>
@@ -84,7 +84,7 @@ export default async function CompetitionsPage({ params }) {
       </section>
 
       <section className="container-x py-12">
-        <h2 className="mb-6 font-display text-2xl font-bold text-lapis-900">{lang === 'uz' ? 'Tanlovlar arxivi' : 'Competition archive'}</h2>
+        <h2 className="mb-6 font-display text-2xl font-bold text-brand-900">{lang === 'uz' ? 'Tanlovlar arxivi' : 'Competition archive'}</h2>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {rest.map((c) => (
             <CompetitionCard key={c.id} c={c} locale={lang} />

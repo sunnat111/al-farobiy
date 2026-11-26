@@ -23,7 +23,7 @@ export function Countdown({ to, labels }) {
       {parts.map(([v, l]) => (
         <div key={l} className="min-w-[64px] rounded-xl bg-white/10 px-3 py-2 text-center ring-1 ring-white/15">
           <div className="font-display text-2xl font-bold tabular-nums text-white">{now === null ? '–' : String(v).padStart(2, '0')}</div>
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-lapis-200">{l}</div>
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-brand-200">{l}</div>
         </div>
       ))}
     </div>
@@ -39,7 +39,7 @@ export function Quiz({ questions, labels }) {
       {questions.map((q, i) => (
         <fieldset key={i} className="card p-5">
           <legend className="sr-only">{q.question}</legend>
-          <p className="font-display text-lg font-bold text-lapis-900">
+          <p className="font-display text-lg font-bold text-brand-900">
             {i + 1}. {q.question}
           </p>
           <div className="mt-3 grid gap-2">
@@ -52,10 +52,10 @@ export function Quiz({ questions, labels }) {
                 <label
                   key={j}
                   className={`flex cursor-pointer items-center gap-3 rounded-lg border px-3.5 py-2.5 text-[15px] transition ${
-                    isRight ? 'border-emerald-600 bg-emerald-50' : isWrong ? 'border-terracotta-500 bg-terracotta-50' : selected ? 'border-lapis-400 bg-lapis-50' : 'border-line hover:border-lapis-200'
+                    isRight ? 'border-emerald-600 bg-emerald-50' : isWrong ? 'border-terracotta-500 bg-terracotta-50' : selected ? 'border-brand-400 bg-brand-50' : 'border-line hover:border-brand-200'
                   }`}
                 >
-                  <input type="radio" name={`q${i}`} className="accent-lapis-700" checked={selected} disabled={checked} onChange={() => setAnswers((a) => ({ ...a, [i]: n }))} />
+                  <input type="radio" name={`q${i}`} className="accent-brand-700" checked={selected} disabled={checked} onChange={() => setAnswers((a) => ({ ...a, [i]: n }))} />
                   <span className="flex-1">{o}</span>
                   {isRight && <Check className="h-4 w-4 text-emerald-600" />}
                   {isWrong && <X className="h-4 w-4 text-terracotta-500" />}
@@ -73,7 +73,7 @@ export function Quiz({ questions, labels }) {
           </button>
         ) : (
           <>
-            <span className="font-display text-xl font-bold text-lapis-900">
+            <span className="font-display text-xl font-bold text-brand-900">
               {labels.score}: {score} / {questions.length}
             </span>
             <button

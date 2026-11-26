@@ -383,6 +383,7 @@ class AboutPageAdmin(SingletonView, model=m.AboutPage):
     ]
     form_overrides, form_args, form_widget_args = build_form(
         rich=["manifesto", "manifesto_en"],
+        lines=["mission", "mission_en"],
         pairs=["values", "values_en", "faq", "faq_en"],
     )
 

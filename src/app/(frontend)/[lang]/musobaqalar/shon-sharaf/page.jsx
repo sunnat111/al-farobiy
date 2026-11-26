@@ -37,16 +37,16 @@ export default async function HallOfFame({ params }) {
                     <MediaImg media={w.photo} className="h-full w-full" sizes="128px" alt={w.name} />
                   </span>
                   <div className="flex-1">
-                    <div className="font-display text-xl font-bold text-lapis-950">{w.name}</div>
+                    <div className="font-display text-xl font-bold text-brand-950">{w.name}</div>
                     <div className="text-sm text-muted">{[w.school, w.region].filter(Boolean).join(' · ')}</div>
                   </div>
                   <Trophy className="h-8 w-8 text-gold-500" />
                 </div>
                 <div className="p-6 pt-4">
-                  <Link href={href.competition(lang, w.c)} className="eyebrow text-lapis-600 hover:underline">
+                  <Link href={href.competition(lang, w.c)} className="eyebrow text-brand-600 hover:underline">
                     #{w.c.number} · {w.c.title}
                   </Link>
-                  <h2 className="mt-2 font-display text-2xl font-bold leading-snug text-lapis-950">“{w.essayTitle}”</h2>
+                  <h2 className="mt-2 font-display text-2xl font-bold leading-snug text-brand-950">“{w.essayTitle}”</h2>
                   {w.essay ? (
                     <div className="mt-3">
                       <RichText data={w.essay} />
@@ -61,13 +61,13 @@ export default async function HallOfFame({ params }) {
         </section>
       )}
       <section className="container-x pb-6">
-        <h2 className="mb-6 font-display text-2xl font-bold text-lapis-900">{lang === 'uz' ? 'Barcha gʻoliblar' : 'All winners'}</h2>
+        <h2 className="mb-6 font-display text-2xl font-bold text-brand-900">{lang === 'uz' ? 'Barcha gʻoliblar' : 'All winners'}</h2>
         {withWinners.length ? (
           <div className="space-y-8">
             {withWinners.map((c) => (
               <div key={c.id} className="card overflow-hidden">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-sand/50 px-5 py-3">
-                  <Link href={href.competition(lang, c)} className="font-display text-lg font-bold text-lapis-900 hover:underline">
+                  <Link href={href.competition(lang, c)} className="font-display text-lg font-bold text-brand-900 hover:underline">
                     #{c.number} · {c.title}
                   </Link>
                 </div>
@@ -77,7 +77,7 @@ export default async function HallOfFame({ params }) {
                       <span className="inline-flex w-36 items-center gap-1.5 text-sm font-bold text-gold-700">
                         <Award className="h-4 w-4" /> {t.places[w.place]}
                       </span>
-                      <span className="min-w-[160px] font-semibold text-lapis-900">{w.name}</span>
+                      <span className="min-w-[160px] font-semibold text-brand-900">{w.name}</span>
                       <span className="flex-1 font-display italic text-ink/80">“{w.essayTitle}”</span>
                       <span className="text-sm text-muted">{w.region}</span>
                     </li>

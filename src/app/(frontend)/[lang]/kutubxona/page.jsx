@@ -45,7 +45,7 @@ export default async function LibraryPage({ params }) {
 
       <section className="container-x py-12">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <LibraryTile title={`I. ${t.labels.books}`} desc={t.navDesc.books} href={href.books(lang)} count={cBooks} icon={BookOpen} tone="bg-lapis-50 text-lapis-700" />
+          <LibraryTile title={`I. ${t.labels.books}`} desc={t.navDesc.books} href={href.books(lang)} count={cBooks} icon={BookOpen} tone="bg-brand-50 text-brand-700" />
           <LibraryTile title={`II. ${t.labels.classics}`} desc={t.navDesc.classics} href={href.classics(lang)} count={cClassics} icon={ScrollText} tone="bg-gold-50 text-gold-700" />
           <LibraryTile title={`III. ${t.labels.articles}`} desc={t.navDesc.articles} href={href.articles(lang)} count={cArticles} icon={FileText} tone="bg-plum-50 text-plum-800" />
           <LibraryTile title={`IV. ${t.labels.briefs}`} desc={t.navDesc.briefs} href={href.briefs(lang)} count={cBriefs} icon={BookMarked} tone="bg-emerald-50 text-emerald-800" />
@@ -56,7 +56,7 @@ export default async function LibraryPage({ params }) {
         <SectionHeader title={`I. ${t.labels.books}`} href={href.books(lang)} linkLabel={t.common.viewAll} align="left" />
         <div className="mb-8 flex flex-wrap gap-2">
           {cats.map(([k, v]) => (
-            <Link key={k} href={`${href.books(lang)}?bolim=${k}`} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold text-lapis-800 hover:border-lapis-300">
+            <Link key={k} href={`${href.books(lang)}?bolim=${k}`} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold text-brand-800 hover:border-brand-300">
               {v}
             </Link>
           ))}
@@ -68,7 +68,7 @@ export default async function LibraryPage({ params }) {
         </div>
       </section>
 
-      <section className="bg-lapis-950 py-12">
+      <section className="bg-brand-950 py-12">
         <div className="container-x">
           <SectionHeader title={`II. ${t.labels.classics}`} href={href.classics(lang)} linkLabel={t.common.viewAll} align="left" light />
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

@@ -17,9 +17,9 @@ export function LogoMark({ className = 'h-9 w-9', gold = '#C9962B', ink = 'curre
 export function Wordmark({ light = false, compact = false }) {
   return (
     <span className="flex items-center gap-2.5">
-      <LogoMark className={compact ? 'h-8 w-8' : 'h-10 w-10'} ink={light ? '#FBF8F2' : '#14275E'} />
+      <LogoMark className={compact ? 'h-8 w-8' : 'h-10 w-10'} ink={light ? '#FBF8F2' : '#0C4B2C'} />
       <span className="flex flex-col leading-none">
-        <span className={`font-display text-[1.05rem] font-bold tracking-[0.06em] ${light ? 'text-paper' : 'text-lapis-900'}`}>
+        <span className={`font-display text-[1.05rem] font-bold tracking-[0.06em] ${light ? 'text-paper' : 'text-brand-900'}`}>
           AL-FOROB
         </span>
         <span className={`mt-1 text-[0.62rem] font-semibold tracking-[0.32em] ${light ? 'text-gold-300' : 'text-gold-600'}`}>

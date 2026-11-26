@@ -36,11 +36,11 @@ export default async function TopicPage({ params }) {
           <div className="flex items-center gap-4">
             <TopicIcon topic={tp} size="lg" />
             <div>
-              <h1 className="font-display text-[2.2rem] font-bold leading-tight text-lapis-950 sm:text-5xl">{tp.title}</h1>
+              <h1 className="font-display text-[2.2rem] font-bold leading-tight text-brand-950 sm:text-5xl">{tp.title}</h1>
               {tp.description && <p className="mt-1 text-lg text-muted">{tp.description}</p>}
             </div>
           </div>
-          <p className="mt-4 text-sm font-semibold text-lapis-700">
+          <p className="mt-4 text-sm font-semibold text-brand-700">
             {total} {lang === 'uz' ? 'ta material' : 'items'}
           </p>
         </div>

@@ -31,7 +31,7 @@ export async function PublicationView({ p, locale, crumbs }) {
           <Breadcrumbs items={crumbs} />
           <div className="max-w-3xl">
             <PublicationKindLabel p={p} locale={locale} />
-            <h1 className="mt-3 font-display text-[2rem] font-bold leading-[1.15] text-lapis-950 sm:text-[2.7rem]">{p.title}</h1>
+            <h1 className="mt-3 font-display text-[2rem] font-bold leading-[1.15] text-brand-950 sm:text-[2.7rem]">{p.title}</h1>
             {p.subtitle && <p className="mt-3 font-display text-xl text-muted">{p.subtitle}</p>}
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted">
               {authors.length > 0 && (
@@ -45,7 +45,7 @@ export async function PublicationView({ p, locale, crumbs }) {
                     {authors.map((a, i) => (
                       <React.Fragment key={a.id}>
                         {i > 0 && ', '}
-                        <Link href={href.author(locale, a)} className="font-bold text-lapis-900 hover:underline">
+                        <Link href={href.author(locale, a)} className="font-bold text-brand-900 hover:underline">
                           {a.name}
                         </Link>
                       </React.Fragment>
@@ -53,7 +53,7 @@ export async function PublicationView({ p, locale, crumbs }) {
                   </span>
                 </span>
               )}
-              {p.externalAuthors && <span className="font-bold text-lapis-900">{p.externalAuthors}</span>}
+              {p.externalAuthors && <span className="font-bold text-brand-900">{p.externalAuthors}</span>}
               {p.journal && <span className="italic">{p.journal}</span>}
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="h-4 w-4" /> {p.kind === 'curated' ? new Date(p.publishedDate).getFullYear() : formatDate(p.publishedDate, locale)}
@@ -95,7 +95,7 @@ export async function PublicationView({ p, locale, crumbs }) {
               <ol className="space-y-2 border-l border-line text-sm">
                 {toc.map((h) => (
                   <li key={h.id}>
-                    <a href={`#${h.id}`} className="-ml-px block border-l-2 border-transparent pl-3 text-muted hover:border-gold-500 hover:text-lapis-900">
+                    <a href={`#${h.id}`} className="-ml-px block border-l-2 border-transparent pl-3 text-muted hover:border-gold-500 hover:text-brand-900">
                       {h.text}
                     </a>
                   </li>
@@ -113,7 +113,7 @@ export async function PublicationView({ p, locale, crumbs }) {
                   <div className="eyebrow flex items-center gap-2 text-gold-700">
                     <Sparkles className="h-4 w-4" /> {locale === 'uz' ? 'Qisqa xulosa' : 'Short summary'}
                   </div>
-                  <p className="mt-2 font-display text-[1.08rem] leading-relaxed text-lapis-950">{p.summary}</p>
+                  <p className="mt-2 font-display text-[1.08rem] leading-relaxed text-brand-950">{p.summary}</p>
                 </>
               )}
               {(p.keyPoints?.length ?? 0) > 0 && (
@@ -137,7 +137,7 @@ export async function PublicationView({ p, locale, crumbs }) {
 
           {(p.references?.length ?? 0) > 0 && (
             <section className="mt-12 border-t border-line pt-6">
-              <h2 className="flex items-center gap-2 font-display text-xl font-bold text-lapis-900">
+              <h2 className="flex items-center gap-2 font-display text-xl font-bold text-brand-900">
                 <BookMarked className="h-5 w-5 text-gold-500" /> {locale === 'uz' ? 'Manbalar' : 'References'}
               </h2>
               <ol className="mt-4 list-decimal space-y-2 pl-5 text-[15px] text-muted marker:text-gold-600">
@@ -155,7 +155,7 @@ export async function PublicationView({ p, locale, crumbs }) {
               <div className="flex items-center gap-3">
                 <Avatar author={a} size={48} />
                 <div>
-                  <Link href={href.author(locale, a)} className="font-bold text-lapis-900 hover:underline">
+                  <Link href={href.author(locale, a)} className="font-bold text-brand-900 hover:underline">
                     {a.name}
                   </Link>
                   <div className="text-xs text-muted">{a.position}</div>
@@ -174,7 +174,7 @@ export async function PublicationView({ p, locale, crumbs }) {
       {related.docs.length > 0 && (
         <section className="border-t border-line bg-sand/40 py-12">
           <div className="container-x">
-            <h2 className="mb-6 font-display text-2xl font-bold text-lapis-900">{locale === 'uz' ? 'Shu mavzuda yana' : 'Read next'}</h2>
+            <h2 className="mb-6 font-display text-2xl font-bold text-brand-900">{locale === 'uz' ? 'Shu mavzuda yana' : 'Read next'}</h2>
             <div className="grid gap-5 md:grid-cols-3">
               {related.docs.map((r) => (
                 <PaperCard key={r.id} p={r} locale={locale} />

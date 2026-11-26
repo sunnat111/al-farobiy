@@ -5,17 +5,18 @@
   --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
 
-  --color-lapis-50: #eef2fb;
-  --color-lapis-100: #dce4f6;
-  --color-lapis-200: #b9c8ec;
-  --color-lapis-300: #8ea5dd;
-  --color-lapis-400: #5f7dc8;
-  --color-lapis-500: #3a5bb5;
-  --color-lapis-600: #2b4cb0;
-  --color-lapis-700: #1e3a8a;
-  --color-lapis-800: #14275e;
-  --color-lapis-900: #0f1f4d;
-  --color-lapis-950: #09132f;
+  /* Brand colour (green). Change these values to re-colour the whole site. */
+  --color-brand-50: #edf7f1;
+  --color-brand-100: #d4ecdd;
+  --color-brand-200: #a9d8bc;
+  --color-brand-300: #78bd95;
+  --color-brand-400: #46a06d;
+  --color-brand-500: #278551;
+  --color-brand-600: #187142;
+  --color-brand-700: #105e36;
+  --color-brand-800: #0c4b2c;
+  --color-brand-900: #093d24;
+  --color-brand-950: #052618;
 
   --color-gold-50: #fbf5e6;
   --color-gold-100: #f5e7c2;
@@ -82,13 +83,13 @@
     @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-colors;
   }
   .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-colors bg-gold-500 text-lapis-950 hover:bg-gold-400;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-colors bg-gold-500 text-brand-950 hover:bg-gold-400;
   }
   .btn-lapis {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-colors bg-lapis-700 text-white hover:bg-lapis-800;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-colors bg-brand-700 text-white hover:bg-brand-800;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-colors border border-line bg-white text-lapis-800 hover:border-lapis-300;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-colors border border-line bg-white text-brand-800 hover:border-brand-300;
   }
   .btn-ghost-light {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-colors border border-white/25 text-white hover:bg-white/10;
@@ -97,20 +98,20 @@
     @apply rounded-xl border border-line bg-white;
   }
   .field {
-    @apply w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink outline-none transition placeholder:text-muted/70 focus:border-lapis-400 focus:ring-2 focus:ring-lapis-100;
+    @apply w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink outline-none transition placeholder:text-muted/70 focus:border-brand-400 focus:ring-2 focus:ring-brand-100;
   }
   .label {
-    @apply mb-1.5 block text-sm font-semibold text-lapis-900;
+    @apply mb-1.5 block text-sm font-semibold text-brand-900;
   }
   .reader {
     @apply prose prose-lg max-w-none font-display text-[1.15rem] leading-[1.8] text-ink
-      prose-headings:font-display prose-headings:text-lapis-900 prose-h2:mt-12 prose-h2:text-[1.7rem] prose-h3:text-xl
-      prose-a:text-lapis-700 prose-strong:text-lapis-950 prose-blockquote:border-gold-500 prose-blockquote:bg-gold-50/60
-      prose-blockquote:py-1 prose-blockquote:not-italic prose-blockquote:text-lapis-900 prose-li:marker:text-gold-500;
+      prose-headings:font-display prose-headings:text-brand-900 prose-h2:mt-12 prose-h2:text-[1.7rem] prose-h3:text-xl
+      prose-a:text-brand-700 prose-strong:text-brand-950 prose-blockquote:border-gold-500 prose-blockquote:bg-gold-50/60
+      prose-blockquote:py-1 prose-blockquote:not-italic prose-blockquote:text-brand-900 prose-li:marker:text-gold-500;
   }
   .reader-sans {
-    @apply prose max-w-none text-[16px] leading-relaxed text-ink prose-headings:font-display prose-headings:text-lapis-900
-      prose-a:text-lapis-700 prose-li:marker:text-gold-500 prose-blockquote:border-gold-500;
+    @apply prose max-w-none text-[16px] leading-relaxed text-ink prose-headings:font-display prose-headings:text-brand-900
+      prose-a:text-brand-700 prose-li:marker:text-gold-500 prose-blockquote:border-gold-500;
   }
 }
 
@@ -120,7 +121,7 @@
 }
 
 .girih-bg-soft {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%231E3A8A' stroke-width='1' opacity='0.08'%3E%3Cg transform='translate(48 48)'%3E%3Crect x='-20' y='-20' width='40' height='40'/%3E%3Crect x='-20' y='-20' width='40' height='40' transform='rotate(45)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23105E36' stroke-width='1' opacity='0.08'%3E%3Cg transform='translate(48 48)'%3E%3Crect x='-20' y='-20' width='40' height='40'/%3E%3Crect x='-20' y='-20' width='40' height='40' transform='rotate(45)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   background-size: 96px 96px;
 }
 

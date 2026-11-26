@@ -68,6 +68,12 @@ pnpm dev
 
 Open <http://localhost:3000>. The backend must be running, because every page gets its data from it.
 
+## Changing the look
+
+- **Colours:** the brand colour (green) is defined once, as `--color-brand-50` … `--color-brand-950` in `src/app/(frontend)/globals.css`. Change those values and the whole site follows. Gold (`--color-gold-*`) is the accent colour.
+- **Demo images:** drawn by `backend/tools/demo_images.py` (book covers, banners, portraits). After changing its palette, run `pip install -r requirements-dev.txt` and `python -m tools.demo_images` in `backend/`, then `python -m app.seed`.
+- **Demo dates:** the seed moves the demo competition dates forward so that one competition is always open for about a week after seeding.
+
 ## The REST API
 
 | Method | Address | What it returns |
@@ -136,6 +142,7 @@ backend/                     Python
   app/api/forms.py           form endpoints with all validation rules
   app/admin/                 admin panel screens, login, Uzbek translation, editor
   app/seed.py + seed_data/   demo content loader
+  tools/demo_images.py       draws the demo images
   seed-assets/               demo images
 src/                         JavaScript (Next.js / React)
   app/(frontend)/[lang]/     pages, one folder per URL

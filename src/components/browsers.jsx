@@ -57,7 +57,7 @@ export function BookBrowser({ books, topics, locale, initial }) {
     return out.sort((a, b) => (tartib === 'yil' ? b.year - a.year : tartib === 'eski' ? a.year - b.year : a.title.localeCompare(b.title)))
   }, [books, bolim, mavzu, davr, tartib, text])
 
-  const chip = (active) => `shrink-0 rounded-full px-3.5 py-1.5 text-sm font-semibold ${active ? 'bg-lapis-700 text-white' : 'border border-line bg-white text-lapis-800 hover:border-lapis-300'}`
+  const chip = (active) => `shrink-0 rounded-full px-3.5 py-1.5 text-sm font-semibold ${active ? 'bg-brand-700 text-white' : 'border border-line bg-white text-brand-800 hover:border-brand-300'}`
 
   return (
     <>
@@ -224,7 +224,7 @@ export function SearchClient({ items, locale, initial }) {
         {hits.map((h) => (
           <li key={h.key} className="py-4">
             <TypeLabel>{h.label}</TypeLabel>
-            <Link href={h.href} className="mt-1 block font-display text-lg font-bold text-lapis-900 hover:underline">
+            <Link href={h.href} className="mt-1 block font-display text-lg font-bold text-brand-900 hover:underline">
               {h.title}
             </Link>
             {h.sub && <p className="mt-0.5 line-clamp-2 text-[15px] text-muted">{h.sub}</p>}

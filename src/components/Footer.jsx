@@ -52,19 +52,19 @@ export async function Footer({ locale }) {
   ]
 
   return (
-    <footer className="relative mt-20 overflow-hidden bg-lapis-950 text-lapis-100">
+    <footer className="relative mt-20 overflow-hidden bg-brand-950 text-brand-100">
       <div className="girih-bg absolute inset-0 opacity-[0.12]" aria-hidden />
       <div className="container-x relative grid gap-10 py-14 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
           <Wordmark light />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-lapis-200">{s.tagline ? `${s.tagline}. ` : ''}{t.footer.about}</p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-brand-200">{s.tagline ? `${s.tagline}. ` : ''}{t.footer.about}</p>
           <div className="mt-5 space-y-1.5 text-sm">
             {s.contact?.email && (
               <a href={`mailto:${s.contact.email}`} className="flex items-center gap-2 hover:text-white">
                 <Mail className="h-4 w-4 text-gold-400" /> {s.contact.email}
               </a>
             )}
-            {s.contact?.address && <p className="text-lapis-300">{s.contact.address}</p>}
+            {s.contact?.address && <p className="text-brand-300">{s.contact.address}</p>}
           </div>
           {socials.length > 0 && (
             <div className="mt-5 flex gap-2">
@@ -92,12 +92,12 @@ export async function Footer({ locale }) {
         ))}
       </div>
       <div className="relative border-t border-white/10">
-        <div className="container-x flex flex-col gap-2 py-5 text-xs text-lapis-300 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-x flex flex-col gap-2 py-5 text-xs text-brand-300 sm:flex-row sm:items-center sm:justify-between">
           <span>
             © {new Date().getFullYear()} {s.siteName}. {t.footer.rights}
           </span>
           <span className="flex items-center gap-4">
-            <span className="text-lapis-400">{t.common.demoNote}</span>
+            <span className="text-brand-400">{t.common.demoNote}</span>
             {!STATIC_DEMO && (
               <a href={ADMIN_URL} className="hover:text-white">
                 {t.footer.admin}

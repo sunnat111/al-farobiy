@@ -2,7 +2,7 @@
   {
     "slug": "siyosatshunoslikka-kirish",
     "code": "POL-101",
-    "title": "Siyosatshunoslikka kirish",
+    "title": "Introduction to Political Science",
     "titleEn": "Introduction to Political Science",
     "tagline": "Siyosatshunoslik asoslari, davlat boshqaruvi va institutlar nazariyasi",
     "summary": "Hokimiyat nima, davlat qanday ishlaydi va nega turli mamlakatlarda siyosiy tizimlar turlicha? Kurs siyosatshunoslikning asosiy tushunchalari, institutlar va siyosiy ishtirok bilan tanishtiradi.",
@@ -135,14 +135,12 @@
       "polyarchy-participation-and-opposition",
       "how-democracies-die",
       "aristotel-siyosat"
-    ],
-    "color": "#1E3A8A",
-    "motif": "columns"
+    ]
   },
   {
     "slug": "siyosiy-falsafaga-kirish",
     "code": "PHIL-110",
-    "title": "Siyosiy falsafaga kirish",
+    "title": "Introduction to Political Philosophy",
     "titleEn": "Introduction to Political Philosophy",
     "tagline": "Mumtoz va zamonaviy siyosiy falsafa: Platondan Roulsgacha",
     "summary": "Adolat nima? Erkinlik chegarasi qayerda? Davlat nega kerak? Kurs Platon, Aristotel, Forobiy, ijtimoiy shartnoma nazariyachilari, Mill va Rouls gʻoyalari orqali bu savollarga javob izlaydi.",
@@ -276,14 +274,12 @@
       "aristotel-siyosat",
       "forobiy-fozil-odamlar-shahri",
       "a-theory-of-justice"
-    ],
-    "color": "#4A2E5C",
-    "motif": "arches"
+    ]
   },
   {
     "slug": "mikroiqtisodiyotga-kirish",
     "code": "ECON-101",
-    "title": "Mikroiqtisodiyotga kirish",
+    "title": "Introduction to Microeconomics",
     "titleEn": "Introduction to Microeconomics",
     "tagline": "Bozor tamoyillari, iqtisodiy tahlil va davlat siyosati",
     "summary": "Narxlar qanday shakllanadi? Nega ayrim bozorlar ishlamaydi va davlat qachon aralashishi kerak? Kurs mikroiqtisodiyotning asosiy modellari bilan hayotiy misollar orqali tanishtiradi.",
@@ -415,15 +411,150 @@
       "economics-in-one-lesson",
       "poor-economics",
       "development-as-freedom"
+    ]
+  },
+  {
+    "slug": "makroiqtisodiyotga-kirish",
+    "code": "ECON-102",
+    "title": "Introduction to Macroeconomics",
+    "titleEn": "Introduction to Macroeconomics",
+    "tagline": "Milliy iqtisodiyot, inflyatsiya, ishsizlik va iqtisodiy siyosat",
+    "summary": "YaIM qanday oʻlchanadi, nega narxlar oshadi va markaziy bank foiz stavkasini nima uchun oʻzgartiradi? Kurs butun iqtisodiyot darajasidagi jarayonlar va davlat siyosatining asosiy vositalarini tushuntiradi.",
+    "description": "Makroiqtisodiyot alohida bozorlarni emas, butun milliy iqtisodiyotni oʻrganadi: ishlab chiqarish hajmi, narxlar darajasi, bandlik va iqtisodiy oʻsish. Kurs “Introduction to Microeconomics” kursining davomi sifatida tuzilgan, lekin uni alohida ham oʻtish mumkin.\n\n## Amaliy yondashuv\nHar bir mavzuda Oʻzbekiston va boshqa davlatlar statistikasi bilan ishlash oʻrgatiladi: YaIM, inflyatsiya va ishsizlik koʻrsatkichlarini qayerdan topish va qanday oʻqish.\n\n## Natija\nKurs yakunida iqtisodiy yangiliklar va davlat siyosati qarorlarini tushunish hamda asosli baholash koʻnikmasi shakllanadi.",
+    "level": "beginner",
+    "duration": "10 hafta",
+    "instructors": [
+      "rustam"
     ],
-    "color": "#1F4D3A",
-    "motif": "rings"
+    "topics": [
+      "iqtisod"
+    ],
+    "outcomes": [
+      "YaIM, inflyatsiya va ishsizlik koʻrsatkichlarini tushunish va izohlash",
+      "Pul-kredit va fiskal siyosat vositalarini farqlash",
+      "Iqtisodiy oʻsish omillarini tahlil qilish",
+      "Iqtisodiy yangiliklarni tanqidiy oʻqish"
+    ],
+    "lessons": [
+      {
+        "title": "Makroiqtisodiyot nima? YaIM va milliy hisoblar",
+        "duration": "45 daq",
+        "summary": "Yalpi ichki mahsulot qanday hisoblanadi va u nimani koʻrsatadi.",
+        "points": [
+          "Nominal va real YaIM",
+          "Ishlab chiqarish, daromad va xarajat usullari",
+          "YaIM farovonlikning toʻliq oʻlchovi emas"
+        ]
+      },
+      {
+        "title": "Inflyatsiya va narxlar darajasi",
+        "duration": "50 daq",
+        "summary": "Narxlar nega oshadi va inflyatsiya qanday oʻlchanadi.",
+        "points": [
+          "Isteʼmol narxlari indeksi",
+          "Talab va xarajatlar inflyatsiyasi",
+          "Inflyatsiyaning jamiyatga taʼsiri"
+        ]
+      },
+      {
+        "title": "Ishsizlik va mehnat bozori",
+        "duration": "45 daq",
+        "summary": "Ishsizlik turlari va uni kamaytirish yoʻllari.",
+        "points": [
+          "Friksion, tarkibiy va davriy ishsizlik",
+          "Bandlik darajasi",
+          "Mehnat migratsiyasi"
+        ]
+      },
+      {
+        "title": "Iqtisodiy oʻsish va rivojlanish",
+        "duration": "50 daq",
+        "summary": "Nega ayrim mamlakatlar boshqalardan tezroq boyiydi.",
+        "points": [
+          "Kapital, mehnat va texnologiya",
+          "Inson kapitali",
+          "Institutlarning roli"
+        ]
+      },
+      {
+        "title": "Pul, banklar va pul-kredit siyosati",
+        "duration": "55 daq",
+        "summary": "Markaziy bank foiz stavkasi orqali iqtisodiyotga qanday taʼsir qiladi.",
+        "points": [
+          "Pulning vazifalari",
+          "Tijorat banklari va kredit",
+          "Markaziy bank va asosiy stavka"
+        ]
+      },
+      {
+        "title": "Fiskal siyosat: byudjet, soliqlar va davlat qarzi",
+        "duration": "50 daq",
+        "summary": "Davlat xarajatlari va soliqlar iqtisodiy faollikka qanday taʼsir qiladi.",
+        "points": [
+          "Davlat byudjeti va taqchillik",
+          "Ragʻbatlantiruvchi va cheklovchi siyosat",
+          "Davlat qarzining barqarorligi"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Real YaIM nominal YaIMdan nimasi bilan farq qiladi?",
+        "options": [
+          "Soliqlarni hisobga olmaydi",
+          "Narxlar oʻzgarishi taʼsiridan tozalangan",
+          "Faqat eksportni oʻlchaydi",
+          "Davlat xarajatlarini kiritmaydi"
+        ],
+        "correct": 2,
+        "explanation": "Real YaIM oʻzgarmas narxlarda hisoblanadi, shuning uchun inflyatsiya taʼsiri chiqarib tashlanadi."
+      },
+      {
+        "q": "Inflyatsiya odatda qaysi koʻrsatkich bilan oʻlchanadi?",
+        "options": [
+          "Isteʼmol narxlari indeksi",
+          "Ishsizlik darajasi",
+          "Valyuta zaxiralari",
+          "Eksport hajmi"
+        ],
+        "correct": 1,
+        "explanation": "Isteʼmol narxlari indeksi oddiy oila xarid qiladigan mahsulotlar savati narxining oʻzgarishini koʻrsatadi."
+      },
+      {
+        "q": "Markaziy bank asosiy stavkani oshirsa, odatda nima yuz beradi?",
+        "options": [
+          "Kreditlar arzonlashadi",
+          "Kreditlar qimmatlashadi va inflyatsiya sekinlashadi",
+          "Soliqlar kamayadi",
+          "Eksport darhol oʻsadi"
+        ],
+        "correct": 2,
+        "explanation": "Qimmat kredit isteʼmol va investitsiyani kamaytiradi, bu narxlar oʻsishini sekinlashtiradi."
+      },
+      {
+        "q": "Fiskal siyosat vositalariga nima kiradi?",
+        "options": [
+          "Asosiy foiz stavkasi",
+          "Davlat xarajatlari va soliqlar",
+          "Valyuta kursi",
+          "Bank zaxira talablari"
+        ],
+        "correct": 2,
+        "explanation": "Fiskal siyosatni hukumat byudjet orqali — xarajatlar va soliqlar bilan amalga oshiradi."
+      }
+    ],
+    "readings": [
+      "the-wealth-of-nations",
+      "capitalism-and-freedom",
+      "the-road-to-serfdom",
+      "why-nations-fail"
+    ]
   },
   {
     "slug": "qiyosiy-boshqaruv-va-siyosat",
     "code": "GOV-201",
-    "title": "Qiyosiy boshqaruv va siyosat (AP-ga tayyorgarlik)",
-    "titleEn": "Comparative Government and Politics (AP prep)",
+    "title": "AP Comparative Government and Politics",
+    "titleEn": "AP Comparative Government and Politics",
     "tagline": "Xalqaro boshqaruv tizimlari va siyosiy rejimlarni qiyosiy oʻrganish",
     "summary": "Olti davlat misolida siyosiy institutlar, legitimlik, fuqarolik jamiyati va islohotlar qiyoslanadi. AP Comparative Government imtihoniga tayyorlanuvchilar uchun mos tuzilma.",
     "description": "Qiyosiy siyosat “nega turli mamlakatlar turlicha boshqariladi?” degan savolga javob izlaydi. Kurs AP Comparative Government and Politics dasturidagi olti davlat — Buyuk Britaniya, Meksika, Nigeriya, Rossiya, Xitoy va Eron misolida qurilgan.\n\n> Eslatma: kurs mustaqil tayyorgarlik dasturi boʻlib, College Board tashkiloti bilan rasmiy aloqasi yoʻq.\n\n## Kurs tuzilmasi\n- Toʻrtta nazariy blok: metodlar, institutlar, ishtirok, oʻzgarish\n- Har bir davlat boʻyicha keys-stadi\n- Imtihon formatidagi savollar va esse namunalari",
@@ -556,8 +687,6 @@
       "the-origins-of-political-order",
       "the-narrow-corridor",
       "how-democracies-die"
-    ],
-    "color": "#135E5A",
-    "motif": "stars"
+    ]
   }
 ]

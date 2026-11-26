@@ -40,8 +40,8 @@ export default async function AuthorPage({ params }) {
             </span>
             <div>
               <span className="eyebrow text-gold-600">{kindLabel[lang][a.kind]}</span>
-              <h1 className="mt-1 font-display text-[2.2rem] font-bold leading-tight text-lapis-950">{a.name}</h1>
-              {a.position && <p className="font-semibold text-lapis-700">{a.position}</p>}
+              <h1 className="mt-1 font-display text-[2.2rem] font-bold leading-tight text-brand-950">{a.name}</h1>
+              {a.position && <p className="font-semibold text-brand-700">{a.position}</p>}
               <div className="mt-2 flex flex-wrap gap-4 text-sm text-muted">
                 {a.region && (
                   <span className="inline-flex items-center gap-1">

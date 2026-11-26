@@ -110,7 +110,7 @@ export function EssayForm({ locale, competitionId, minWords, maxWords }) {
         />
       </Field>
       <label className="flex items-start gap-2.5 text-sm text-muted">
-        <input type="checkbox" name="consent" className="mt-1 h-4 w-4 accent-lapis-700" />
+        <input type="checkbox" name="consent" className="mt-1 h-4 w-4 accent-brand-700" />
         <span>
           {L(locale, 'Insho oʻzim tomonimdan yozilganini tasdiqlayman va tanlov qoidalariga roziman.', 'I confirm I wrote this essay myself and accept the competition rules.')}
           {e.consent && <span className="block font-semibold text-terracotta-500">{e.consent}</span>}

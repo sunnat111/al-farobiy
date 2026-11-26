@@ -46,6 +46,13 @@ def local_time(iso_utc: str) -> datetime:
     return utc + timedelta(hours=TZ_HOURS)
 
 
+UZ_MONTHS = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"]
+
+
+def uz_day_month(dt: datetime) -> str:
+    return f"{dt.day}-{UZ_MONTHS[dt.month - 1]}"
+
+
 def lines(values) -> str:
     return "\n".join(values)
 
@@ -155,12 +162,22 @@ def run() -> None:
 
     # hub ------------------------------------------------------------------------------
     hub = load("hub")
+
+    # Keep the demo "live": move competition dates (and upcoming roundtables) forward so that the
+    # open competition always ends about a week after the day the seed is run.
+    written_on = datetime(2026, 11, 13)  # the date the demo texts were written for
+    open_deadline = local_time(next(c["deadline"] for c in hub["competitions"] if c["acceptSubmissions"]))
+    target = datetime.combine(date.today() + timedelta(days=8), open_deadline.time())
+    shift = max(timedelta(0), target - open_deadline)
+
+    def shifted(dt: datetime, upcoming_only: bool = False) -> datetime:
+        return dt + shift if not upcoming_only or dt > written_on else dt
     for s in hub["sessions"]:
         db.add(
             m.Session(
                 slug=s["slug"], title=s["title"], question=s["question"], summary=s["summary"],
                 takeaways=lines(s["takeaways"]), notes=md(s["notes"]) if s.get("notes") else None,
-                date=local_time(s["date"]), format=s["format"], location=s.get("location"),
+                date=shifted(local_time(s["date"]), upcoming_only=True), format=s["format"], location=s.get("location"),
                 speakers=A(s["speakers"]), participants=s.get("participants"), topics=T(s["topics"]),
                 featured=s.get("featured", False), cover=image(f"session-{s['slug']}"),
             )
@@ -172,8 +189,8 @@ def run() -> None:
             slug=c["slug"], number=c["number"], title=c["title"], prompt=c["prompt"], description=md(c["description"]),
             rules=lines(hub["competitionRules"]),
             criteria=lines(f"{k['title']} | {k['weight']}" for k in hub["competitionCriteria"]),
-            prizes=lines(hub["competitionPrizes"]), start_date=date.fromisoformat(c["startDate"]),
-            deadline=local_time(c["deadline"]), min_words=c["minWords"], max_words=c["maxWords"],
+            prizes=lines(hub["competitionPrizes"]), start_date=date.fromisoformat(c["startDate"]) + shift,
+            deadline=shifted(local_time(c["deadline"])), min_words=c["minWords"], max_words=c["maxWords"],
             audience=c["audience"], judges=A(c["judges"]), accept_submissions=c["acceptSubmissions"],
             topics=T(c["topics"]), featured=c.get("featured", False), cover=image(f"competition-{c['number']}"),
         )
@@ -203,8 +220,8 @@ def run() -> None:
     st = hub["settings"]
     db.add(m.SiteSettings(
         site_name="AL-FOROB AVLODIDAN", tagline=st["tagline"], tagline_en="A home for knowledge, critical thinking and heritage",
-        description=st["description"], announcement_enabled=True, announcement_text=st["announcement"],
-        announcement_text_en="Weekly essay competition #12 is open — deadline 20 November", announcement_link="/uz/musobaqalar",
+        description=st["description"], announcement_enabled=True, announcement_text=f"12-haftalik insho tanlovi davom etmoqda — topshirish muddati {uz_day_month(current.deadline)}",
+        announcement_text_en=f"Weekly essay competition #12 is open — deadline {current.deadline.day} {current.deadline:%B}", announcement_link="/uz/musobaqalar",
         email="info@alforob.uz", phone="+998 00 000 00 00", address="Toshkent, Oʻzbekiston",
         telegram_channel="https://t.me/alforob_avlodidan", telegram_group="https://t.me/alforob_hub",
         instagram="https://instagram.com/alforob_avlodidan", youtube="https://youtube.com/@alforob_avlodidan",

@@ -26,7 +26,7 @@ export default async function ClassicPage({ params }) {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-lapis-950 text-white">
+      <section className="relative overflow-hidden bg-brand-950 text-white">
         <div className="girih-bg absolute inset-0 opacity-25" aria-hidden />
         <div className="container-x relative grid items-center gap-10 py-12 md:grid-cols-[1fr_300px]">
           <div>
@@ -35,8 +35,8 @@ export default async function ClassicPage({ params }) {
               {c.thinker} · {c.era}
             </div>
             <h1 className="mt-3 font-display text-[2.2rem] font-bold leading-tight sm:text-5xl">{c.title}</h1>
-            {c.originalTitle && <p className="mt-2 font-display text-lg italic text-lapis-200">{c.originalTitle}</p>}
-            {c.intro && <p className="mt-5 max-w-2xl font-display text-[1.15rem] leading-relaxed text-lapis-100">{c.intro}</p>}
+            {c.originalTitle && <p className="mt-2 font-display text-lg italic text-brand-200">{c.originalTitle}</p>}
+            {c.intro && <p className="mt-5 max-w-2xl font-display text-[1.15rem] leading-relaxed text-brand-100">{c.intro}</p>}
             <div className="mt-6 flex flex-wrap gap-2">
               {file && (
                 <a href={file} download className="btn-gold">
@@ -58,7 +58,7 @@ export default async function ClassicPage({ params }) {
         <div className="min-w-0 max-w-[740px]">
           {c.context && (
             <section>
-              <h2 className="font-display text-2xl font-bold text-lapis-900">{lang === 'uz' ? 'Tarixiy kontekst' : 'Historical context'}</h2>
+              <h2 className="font-display text-2xl font-bold text-brand-900">{lang === 'uz' ? 'Tarixiy kontekst' : 'Historical context'}</h2>
               <div className="mt-3">
                 <RichText data={c.context} />
               </div>
@@ -66,7 +66,7 @@ export default async function ClassicPage({ params }) {
           )}
           {(c.keyIdeas?.length ?? 0) > 0 && (
             <section className="mt-10">
-              <h2 className="font-display text-2xl font-bold text-lapis-900">{lang === 'uz' ? 'Asosiy gʻoyalar' : 'Key ideas'}</h2>
+              <h2 className="font-display text-2xl font-bold text-brand-900">{lang === 'uz' ? 'Asosiy gʻoyalar' : 'Key ideas'}</h2>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {c.keyIdeas.map((k, i) => (
                   <div key={k.id} className="card p-5">
@@ -74,7 +74,7 @@ export default async function ClassicPage({ params }) {
                       <span className="grid h-8 w-8 place-items-center rounded-full bg-gold-50 font-display font-bold text-gold-700">{i + 1}</span>
                       <Lightbulb className="h-4 w-4 text-gold-500" />
                     </div>
-                    <h3 className="mt-3 font-display text-lg font-bold text-lapis-900">{k.title}</h3>
+                    <h3 className="mt-3 font-display text-lg font-bold text-brand-900">{k.title}</h3>
                     <p className="mt-1.5 text-[15px] text-muted">{k.text}</p>
                   </div>
                 ))}
@@ -83,7 +83,7 @@ export default async function ClassicPage({ params }) {
           )}
           {c.commentary && (
             <section className="mt-10">
-              <h2 className="font-display text-2xl font-bold text-lapis-900">{lang === 'uz' ? 'Ilmiy sharh' : 'Commentary'}</h2>
+              <h2 className="font-display text-2xl font-bold text-brand-900">{lang === 'uz' ? 'Ilmiy sharh' : 'Commentary'}</h2>
               <div className="mt-3">
                 <RichText data={c.commentary} />
               </div>
@@ -91,16 +91,16 @@ export default async function ClassicPage({ params }) {
           )}
           {hasExcerpt && (
             <section className="mt-10 rounded-2xl border border-line bg-white p-6">
-              <h2 className="font-display text-xl font-bold text-lapis-900">{lang === 'uz' ? 'Asardan parcha' : 'Excerpt'}</h2>
+              <h2 className="font-display text-xl font-bold text-brand-900">{lang === 'uz' ? 'Asardan parcha' : 'Excerpt'}</h2>
               <RichText data={c.excerpt} />
             </section>
           )}
           {(c.questions?.length ?? 0) > 0 && (
-            <section className="mt-10 rounded-2xl bg-lapis-50 p-6">
-              <h2 className="flex items-center gap-2 font-display text-xl font-bold text-lapis-900">
-                <HelpCircle className="h-5 w-5 text-lapis-600" /> {lang === 'uz' ? 'Muhokama uchun savollar' : 'Discussion questions'}
+            <section className="mt-10 rounded-2xl bg-brand-50 p-6">
+              <h2 className="flex items-center gap-2 font-display text-xl font-bold text-brand-900">
+                <HelpCircle className="h-5 w-5 text-brand-600" /> {lang === 'uz' ? 'Muhokama uchun savollar' : 'Discussion questions'}
               </h2>
-              <ol className="mt-4 list-decimal space-y-2.5 pl-5 text-[15.5px] text-ink/90 marker:font-bold marker:text-lapis-600">
+              <ol className="mt-4 list-decimal space-y-2.5 pl-5 text-[15.5px] text-ink/90 marker:font-bold marker:text-brand-600">
                 {c.questions.map((q) => (
                   <li key={q.id}>{q.text}</li>
                 ))}
@@ -120,7 +120,7 @@ export default async function ClassicPage({ params }) {
                 .map(([k, v]) => (
                   <div key={k}>
                     <dt className="text-xs font-bold uppercase tracking-wider text-muted">{k}</dt>
-                    <dd className="font-semibold text-lapis-900">{v}</dd>
+                    <dd className="font-semibold text-brand-900">{v}</dd>
                   </div>
                 ))}
             </dl>
@@ -134,7 +134,7 @@ export default async function ClassicPage({ params }) {
               {others.docs.map((o) => (
                 <li key={o.id}>
                   <Link href={href.classic(lang, o)} className="block leading-snug hover:underline">
-                    <span className="font-display font-bold text-lapis-900">{o.title}</span>
+                    <span className="font-display font-bold text-brand-900">{o.title}</span>
                     <span className="block text-xs text-muted">{o.thinker}</span>
                   </Link>
                 </li>

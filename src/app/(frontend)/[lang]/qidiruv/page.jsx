@@ -34,7 +34,7 @@ export default async function SearchPage({ params, searchParams }) {
 
   return (
     <section className="container-x min-h-[60vh] py-12">
-      <h1 className="font-display text-4xl font-bold text-lapis-950">{t.common.search}</h1>
+      <h1 className="font-display text-4xl font-bold text-brand-950">{t.common.search}</h1>
       <Suspense>
         <SearchClient items={items} locale={lang} initial={sp} />
       </Suspense>

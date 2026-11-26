@@ -15,9 +15,9 @@ export default async function ResearchPage({ params }) {
   const t = getDict(lang)
   const { docs } = await list('publications', { locale: lang, sort: '-publishedDate', limit: 100, kind: 'research' })
   const streams = [
-    { id: 'ild', key: 'islamic-liberal-democracy', title: t.labels.ild, desc: t.navDesc.ild, tone: 'from-turquoise-700 to-lapis-900' },
-    { id: 'meros', key: 'national-statehood', title: t.labels.statehood, desc: t.navDesc.statehood, tone: 'from-terracotta-700 to-lapis-900' },
-    { id: 'boshqa', key: 'other', title: lang === 'uz' ? 'Boshqa tadqiqotlar' : 'Other research', desc: '', tone: 'from-lapis-700 to-lapis-900' },
+    { id: 'ild', key: 'islamic-liberal-democracy', title: t.labels.ild, desc: t.navDesc.ild, tone: 'from-turquoise-700 to-brand-900' },
+    { id: 'meros', key: 'national-statehood', title: t.labels.statehood, desc: t.navDesc.statehood, tone: 'from-terracotta-700 to-brand-900' },
+    { id: 'boshqa', key: 'other', title: lang === 'uz' ? 'Boshqa tadqiqotlar' : 'Other research', desc: '', tone: 'from-brand-700 to-brand-900' },
   ]
   return (
     <>

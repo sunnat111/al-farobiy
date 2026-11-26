@@ -39,9 +39,9 @@ export default async function BookPage({ params }) {
           <div>
             <Breadcrumbs items={[{ label: t.nav.library, href: href.library(lang) }, { label: t.labels.books, href: href.books(lang) }, { label: b.title }]} />
             <span className="eyebrow text-gold-600">{t.bookCats[b.category]}</span>
-            <h1 className="mt-2 font-display text-[2rem] font-bold leading-tight text-lapis-950 sm:text-[2.6rem]">{b.title}</h1>
+            <h1 className="mt-2 font-display text-[2rem] font-bold leading-tight text-brand-950 sm:text-[2.6rem]">{b.title}</h1>
             {b.titleTranslated && <p className="mt-1 font-display text-xl text-muted">{b.titleTranslated}</p>}
-            <p className="mt-3 text-lg font-semibold text-lapis-800">
+            <p className="mt-3 text-lg font-semibold text-brand-800">
               {b.authorsText} · {b.year}
             </p>
             {b.summary && <p className="mt-5 max-w-2xl font-display text-[1.1rem] leading-relaxed text-ink/90">{b.summary}</p>}
@@ -67,7 +67,7 @@ export default async function BookPage({ params }) {
               {facts.map(([k, v]) => (
                 <div key={String(k)}>
                   <dt className="text-xs font-bold uppercase tracking-wider text-muted">{k}</dt>
-                  <dd className="mt-0.5 font-semibold text-lapis-900">{v}</dd>
+                  <dd className="mt-0.5 font-semibold text-brand-900">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -79,7 +79,7 @@ export default async function BookPage({ params }) {
       </section>
       {more.docs.length > 0 && (
         <section className="container-x py-12">
-          <h2 className="mb-6 font-display text-2xl font-bold text-lapis-900">{lang === 'uz' ? 'Shu boʻlimdan yana' : 'More in this section'}</h2>
+          <h2 className="mb-6 font-display text-2xl font-bold text-brand-900">{lang === 'uz' ? 'Shu boʻlimdan yana' : 'More in this section'}</h2>
           <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-6">
             {more.docs.map((x) => (
               <BookCard key={x.id} b={x} locale={lang} />
