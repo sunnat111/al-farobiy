@@ -22,19 +22,21 @@ Browser ──▶ Website (Next.js / React, JavaScript) ──REST API──▶ 
 | Admin panel | Python | SQLAdmin (fully in Uzbek), Quill rich-text editor |
 | Database | — | SQLite file for the MVP (PostgreSQL for production) |
 | Images | — | Uploaded in the admin panel, resized to WebP automatically (Pillow) |
-| Languages | — | Uzbek (default, `/uz`) and English (`/en`); every text field has an "(EN)" version in the admin |
+| Languages | — | Uzbek (default, `/uz`), English (`/en`) and Russian (`/ru`), switched with the UZ / EN / RU buttons in the header. Text fields have "(EN)" (and for the main pages "(RU)") versions in the admin; an empty translation falls back to Uzbek |
 
 ### Site map
 
 | Section | URL |
 | --- | --- |
-| Home | `/uz` |
-| 1. Akademik dasturlar — courses with lessons, readings, self-check quiz | `/uz/dasturlar`, `/uz/dasturlar/[slug]` |
-| 2. Tadqiqot va nazariya — Islamic Liberal Democracy, Milliy davlatchilik | `/uz/tadqiqot`, `/uz/tadqiqot/[slug]` |
-| 3. Kutubxona — I books, II classical texts, III articles, IV policy briefs | `/uz/kutubxona/…` |
-| 4. Virtual Hub — question of the week, roundtables, topic proposals | `/uz/hub`, `/uz/hub/[slug]` |
-| 5. Musobaqalar — weekly competitions with submission form, Hall of Fame | `/uz/musobaqalar`, `/uz/musobaqalar/shon-sharaf` |
-| 6. Loyiha haqida — manifesto, mission, team, FAQ, contact form | `/uz/loyiha` |
+| Home — slideshow, two quote banners, research areas, courses, reading club, virtual tour | `/uz` |
+| 1. Kurslar va kundalik darslar — 7 courses (incl. Milliy Maʼnaviyatimiz, Milliy Madaniyatimiz) with lessons and quiz | `/uz/dasturlar`, `/uz/dasturlar/[slug]` |
+| 2. Tadqiqot — Milliy davlatchiligimiz, Milliy maʼnaviyatimiz, Milliy madaniyatimiz, Milliy iqtisodiy yuksalish va taraqqiyot modellari | `/uz/tadqiqot`, `/uz/tadqiqot/[slug]` |
+| 3. Kutubxona — Modern books, Classical books, Research papers and articles, Policy briefs | `/uz/kutubxona/…` |
+| 4. Kitob klubi — upcoming and past reading club meetings | `/uz/kitob-klubi` |
+| 5. Yozma ishlar tanlovlari — writing competitions with submission form, Hall of Fame | `/uz/musobaqalar`, `/uz/musobaqalar/shon-sharaf` |
+| 6. Virtual Hub — question of the week, roundtables, topic proposals | `/uz/hub`, `/uz/hub/[slug]` |
+| 7. Virtual sayohat — Virtual Tour into Uzbekistan National History and Life | `/uz/virtual-sayohat`, `/uz/virtual-sayohat/[slug]` |
+| 8. Biz haqimizda — About us: mission, vision, team, FAQ, contact form (old `/uz/loyiha` redirects here) | `/uz/biz-haqimizda` |
 | Topic pages, author pages, search | `/uz/mavzular/[slug]`, `/uz/mualliflar/[slug]`, `/uz/qidiruv` |
 
 ## Run it on your computer
@@ -96,19 +98,31 @@ Everything on the site is editable at `/admin`. The left menu follows the site:
 | Tadqiqot va nazariya → Nashrlar | Research papers, articles, journal picks and policy briefs. **Turi** (type) decides where it appears |
 | Kutubxona → Zamonaviy kitoblar, Mumtoz asarlar | Book catalogue and classical texts with commentary |
 | Virtual Hub → Davra suhbatlari, Muhokama uchun takliflar | Roundtables and topic proposals sent from the site |
-| Musobaqalar → Haftalik tanlovlar, Gʻoliblar, Topshirilgan insholar | Competitions, their winners (shown in the Hall of Fame), essays submitted from the site |
-| Umumiy maʼlumotlar | Authors & team, topics, home page banner, About page, site settings (announcement bar, contacts, social links, question of the week) |
+| Musobaqalar → Haftalik tanlovlar, Gʻoliblar, Topshirilgan insholar | Writing competitions, their winners (shown in the Hall of Fame), essays submitted from the site |
+| Bosh sahifa → Bosh sahifa slaydlari | The home page slideshow. One row per picture: upload the image (wide, about 1600×600), set **Tartib raqami** (order), optional title and link. **Rasm koʻrinishi**: "Banner boʻylab toʻldirish" fills the frame, "Rasmni toʻliq koʻrsatish" shows the whole picture (use it for logos). Untick **Koʻrsatish** to hide a slide |
+| Bosh sahifa → Iqtiboslar (bannerlar) | The quote banners under the slideshow (text, author, role, optional photo). Separate paragraphs with a new line |
+| Bosh sahifa → Bosh sahifa matnlari | Hero headline, subtitle and the featured research piece |
+| Kitob klubi → Kitob klubi uchrashuvlari | Reading club meetings: book (pick from the library or type the title), date, online/offline, place or link, reading pages, discussion questions. Past dates move to "Oʻtgan uchrashuvlar" automatically |
+| Virtual sayohat → Virtual sayohat bekatlari | Tour stops (place, era, picture, text, optional YouTube video and Google Maps link), shown in **Tartib raqami** order |
+| Umumiy maʼlumotlar | Authors & team (**Mualliflar va jamoa** — the founders and mentors on the About page; change the name, photo and position there), topics, **Biz haqimizda** (About page: intro, mission — one point per line — vision, team), site settings (announcement bar, contacts, social links, question of the week) |
 | Murojaatlar → Aloqa xabarlari | Contact form messages |
 | Tizim → Admin foydalanuvchilar | Accounts (only for Administrators). Roles: **Administrator** and **Muharrir** (editor) |
 
 - **Holati** (status): "Eʼlon qilingan" shows on the site, "Qoralama" (draft) hides it.
-- Fields marked **(EN)** hold the English text; if empty, the Uzbek text is shown on the English site.
+- Fields marked **(EN)** / **(RU)** hold the English / Russian text; if empty, the Uzbek text is shown.
+
+**Adding a book to the library** (no developer needed): *Kutubxona → Zamonaviy kitoblar → + Yangi* (or *Mumtoz asarlar* for classical books). Fill in the title, author, year, category, a short annotation, upload the cover, and optionally the PDF (only if you hold the rights) or a "where to find" link; set **Holati** to "Eʼlon qilingan" and save. Research papers, articles and policy briefs are added under *Tadqiqot va nazariya → Nashrlar*: **Turi** = "Tadqiqot ishi" goes to the Research section, "Ilmiy maqola" / "Xalqaro jurnaldan tanlangan maqola" go to *Research papers and articles*, "Siyosiy tahlilnoma" goes to *Policy briefs*; for research, **Tadqiqot yoʻnalishi** picks one of the four research areas.
+
+**Logo:** the logo files are `public/images/logo.png` / `logo.jpg` (website), `public/images/favicon-32.png`, `apple-touch-icon.png`, `icon-192.png` (browser icons) and `backend/app/static/logo.png` / `favicon.png` (admin panel). Replace them with files of the same names to change the logo.
 - Fields marked "Har qatorga bittadan" take one item per line; "chap qism | oʻng qism" fields take two parts separated by `|`.
 
 ## Placeholders to replace before launch
 
-- Contacts and social links in **Sayt sozlamalari** (`info@alforob.uz`, phone, Telegram/Instagram/YouTube handles are placeholders).
-- All authors, team members, competition winners and their essays (fictional).
+- Contact email and phone in **Sayt sozlamalari** (`info@alforob.uz` is a placeholder; Telegram, YouTube and Instagram already point to the project's real channels).
+- **Team:** all founder / mentor / author entries are placeholders ("Loyiha asoschisi", "Mentor — …") — replace names and photos in *Mualliflar va jamoa*.
+- **Slideshow:** slide 1 is the logo; slides 2–8 are labelled placeholders for the client's 7 photos — upload the real pictures in *Bosh sahifa slaydlari*.
+- **Quote banners:** add the presidents' photos in *Iqtiboslar*, and EN/RU translations of the quote texts if wanted.
+- Competition winners and their essays (fictional, "Namuna gʻolib").
 - Generated artwork (covers, portraits, avatars) — replace with real photos and covers via the admin.
 - The "Demo kontent" note in the footer (`src/i18n/dict.js`, `common.demoNote`).
 - Only upload full PDFs of modern books if the project holds the rights; otherwise keep the "where to find" link.

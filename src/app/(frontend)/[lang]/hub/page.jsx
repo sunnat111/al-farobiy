@@ -1,6 +1,6 @@
 import React from 'react'
 import { MessageCircleQuestion, Send, ShieldCheck } from 'lucide-react'
-import { getDict } from '@/i18n/dict'
+import { getDict, tx } from '@/i18n/dict'
 import { getGlobal, list } from '@/lib/api'
 import { href } from '@/lib/links'
 import { isPast } from '@/lib/format'
@@ -24,7 +24,7 @@ export default async function HubPage({ params }) {
     <>
       <PageHero
         eyebrow={t.nav.hub}
-        title={lang === 'uz' ? 'Virtual Hub: gʻoyalar almashinuvi maydoni' : 'Exchange Hub: a space for ideas'}
+        title={tx(lang, 'Virtual Hub: gʻoyalar almashinuvi maydoni', 'Exchange Hub: a space for ideas', 'Виртуальный хаб: пространство идей')}
         intro={t.navDesc.ideas}
         crumbs={[{ label: t.siteName, href: href.home(lang) }, { label: t.nav.hub }]}
       >
@@ -44,7 +44,7 @@ export default async function HubPage({ params }) {
             <div className="girih-bg absolute inset-0 opacity-20" aria-hidden />
             <div className="relative">
               <div className="eyebrow flex items-center gap-2 text-gold-300">
-                <MessageCircleQuestion className="h-4 w-4" /> {lang === 'uz' ? 'Haftaning munozarali savoli' : 'Debate question of the week'}
+                <MessageCircleQuestion className="h-4 w-4" /> {tx(lang, 'Haftaning munozarali savoli', 'Debate question of the week', 'Дискуссионный вопрос недели')}
               </div>
               <h2 className="mt-3 font-display text-3xl font-bold leading-snug">{settings.hubQuestion}</h2>
               {settings.hubQuestionContext && <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-brand-100">{settings.hubQuestionContext}</p>}
@@ -56,7 +56,7 @@ export default async function HubPage({ params }) {
                 )}
                 {settings.socials?.telegramChannel && (
                   <a href={settings.socials.telegramChannel} target="_blank" rel="noreferrer" className="btn-ghost-light">
-                    {lang === 'uz' ? 'Telegram kanal' : 'Telegram channel'}
+                    {tx(lang, 'Telegram kanal', 'Telegram channel', 'Telegram-канал')}
                   </a>
                 )}
               </div>
@@ -64,7 +64,7 @@ export default async function HubPage({ params }) {
           </div>
           <div className="card p-6">
             <h3 className="flex items-center gap-2 font-display text-xl font-bold text-brand-900">
-              <ShieldCheck className="h-5 w-5 text-emerald-600" /> {lang === 'uz' ? 'Muhokama madaniyati' : 'Discussion rules'}
+              <ShieldCheck className="h-5 w-5 text-emerald-600" /> {tx(lang, 'Muhokama madaniyati', 'Discussion rules', 'Правила дискуссии')}
             </h3>
             <ol className="mt-4 space-y-3">
               {(settings.hubRules ?? []).map((r, i) => (
@@ -80,7 +80,7 @@ export default async function HubPage({ params }) {
 
       <section id="suhbatlar" className="scroll-mt-28 border-y border-line bg-sand/40 py-12">
         <div className="container-x">
-          <h2 className="font-display text-3xl font-bold text-brand-900">{lang === 'uz' ? 'Oylik davra suhbatlari va muhokamalar' : 'Monthly roundtables'}</h2>
+          <h2 className="font-display text-3xl font-bold text-brand-900">{tx(lang, 'Oylik davra suhbatlari va muhokamalar', 'Monthly roundtables', 'Ежемесячные круглые столы')}</h2>
           <p className="mt-2 max-w-2xl text-muted">{t.navDesc.sessions}</p>
           {upcoming.length > 0 && (
             <>
@@ -92,7 +92,7 @@ export default async function HubPage({ params }) {
               </div>
             </>
           )}
-          <h3 className="eyebrow mb-4 mt-10 text-brand-600">{lang === 'uz' ? 'Arxiv' : 'Archive'}</h3>
+          <h3 className="eyebrow mb-4 mt-10 text-brand-600">{tx(lang, 'Arxiv', 'Archive', 'Архив')}</h3>
           {past.length ? (
             <div className="grid gap-4 md:grid-cols-2">
               {past.map((s) => (
@@ -108,11 +108,9 @@ export default async function HubPage({ params }) {
       <section id="taklif" className="container-x scroll-mt-28 py-12">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <h2 className="font-display text-3xl font-bold text-brand-900">{lang === 'uz' ? 'Muhokama uchun mavzu taklif qiling' : 'Propose a topic'}</h2>
+            <h2 className="font-display text-3xl font-bold text-brand-900">{tx(lang, 'Muhokama uchun mavzu taklif qiling', 'Propose a topic', 'Предложить тему')}</h2>
             <p className="mt-3 text-[16px] leading-relaxed text-muted">
-              {lang === 'uz'
-                ? 'Qaysi masala sizni qiziqtiradi? Eng koʻp qoʻllab-quvvatlangan takliflar keyingi davra suhbatlari mavzusiga aylanadi.'
-                : 'What issue matters to you? The most supported ideas become the next roundtable topics.'}
+              {tx(lang, 'Qaysi masala sizni qiziqtiradi? Eng koʻp qoʻllab-quvvatlangan takliflar keyingi davra suhbatlari mavzusiga aylanadi.', 'What issue matters to you? The most supported ideas become the next roundtable topics.', 'Какая тема вам важна? Самые поддержанные идеи станут темами следующих круглых столов.')}
             </p>
           </div>
           <div className="card p-6">

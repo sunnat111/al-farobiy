@@ -1,9 +1,10 @@
 import React from 'react'
-import { getDict } from '@/i18n/dict'
+import { getDict, tx } from '@/i18n/dict'
 import { list } from '@/lib/api'
 import { href } from '@/lib/links'
 import { PaperCard, FeatureCard } from '@/components/cards'
 import { PageHero, Empty } from '@/components/ui'
+import { researchAreas } from '@/lib/research'
 
 export async function generateMetadata({ params }) {
   const { lang } = await params
@@ -14,25 +15,26 @@ export default async function ResearchPage({ params }) {
   const { lang } = await params
   const t = getDict(lang)
   const { docs } = await list('publications', { locale: lang, sort: '-publishedDate', limit: 100, kind: 'research' })
+  const areas = researchAreas(t)
   const streams = [
-    { id: 'ild', key: 'islamic-liberal-democracy', title: t.labels.ild, desc: t.navDesc.ild, tone: 'from-turquoise-700 to-brand-900' },
-    { id: 'meros', key: 'national-statehood', title: t.labels.statehood, desc: t.navDesc.statehood, tone: 'from-terracotta-700 to-brand-900' },
-    { id: 'boshqa', key: 'other', title: lang === 'uz' ? 'Boshqa tadqiqotlar' : 'Other research', desc: '', tone: 'from-brand-700 to-brand-900' },
+    ...areas,
+    { id: 'boshqa', key: 'other', title: tx(lang, 'Boshqa tadqiqotlar', 'Other research', 'Другие исследования'), desc: '', tone: 'from-brand-700 to-brand-900' },
   ]
   return (
     <>
       <PageHero
         eyebrow={t.nav.research}
-        title={lang === 'uz' ? 'Tadqiqot va nazariya' : 'Research & Theory'}
-        intro={
-          lang === 'uz'
-            ? 'Ikki asosiy yoʻnalish: islomiy qadriyatlar va liberal demokratik institutlar sintezi hamda milliy davlatchilik merosining ilmiy tahlili.'
-            : 'Two core streams: a synthesis of Islamic values and liberal democratic institutions, and scholarly study of our statehood heritage.'
-        }
+        title={tx(lang, 'Tadqiqot va nazariya', 'Research & Theory', 'Исследования и теория')}
+        intro={tx(
+          lang,
+          'Toʻrt yoʻnalish: milliy davlatchiligimiz, milliy maʼnaviyatimiz, milliy madaniyatimiz hamda milliy iqtisodiy yuksalish va taraqqiyot modellari.',
+          'Four areas: our national statehood, our national spirituality, our national culture, and national models of economic growth and development.',
+          'Четыре направления: наша национальная государственность, национальная духовность, национальная культура, а также национальные модели экономического роста и развития.',
+        )}
         crumbs={[{ label: t.siteName, href: href.home(lang) }, { label: t.nav.research }]}
       >
         <div className="mt-6 flex flex-wrap gap-2">
-          {streams.slice(0, 2).map((s) => (
+          {areas.map((s) => (
             <a key={s.id} href={`#${s.id}`} className="btn-ghost-light">
               {s.title}
             </a>
@@ -42,6 +44,18 @@ export default async function ResearchPage({ params }) {
       {streams.map((s) => {
         const list = docs.filter((d) => (d.series ?? 'other') === s.key)
         if (!list.length && s.key === 'other') return null
+        if (!list.length)
+          return (
+            <section key={s.id} id={s.id} className="container-x scroll-mt-28 pt-12">
+              <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${s.tone} p-7 text-white`}>
+                <h2 className="font-display text-3xl font-bold">{s.title}</h2>
+                {s.desc && <p className="mt-2 text-white/85">{s.desc}</p>}
+              </div>
+              <div className="mt-6">
+                <Empty>{t.common.empty}</Empty>
+              </div>
+            </section>
+          )
         const [first, ...rest] = list
         return (
           <section key={s.id} id={s.id} className="container-x scroll-mt-28 py-12">
@@ -51,7 +65,7 @@ export default async function ResearchPage({ params }) {
                 <h2 className="font-display text-3xl font-bold">{s.title}</h2>
                 {s.desc && <p className="mt-2 text-white/85">{s.desc}</p>}
                 <p className="mt-3 text-sm font-semibold text-gold-300">
-                  {list.length} {lang === 'uz' ? 'ta tadqiqot' : 'papers'}
+                  {list.length} {tx(lang, 'ta tadqiqot', 'papers', 'исследований')}
                 </p>
               </div>
             </div>

@@ -1,6 +1,6 @@
 import React from 'react'
 import { CheckCircle2 } from 'lucide-react'
-import { getDict } from '@/i18n/dict'
+import { getDict, tx } from '@/i18n/dict'
 import { list } from '@/lib/api'
 import { href } from '@/lib/links'
 import { CourseCard } from '@/components/cards'
@@ -16,23 +16,24 @@ export default async function CoursesPage({ params }) {
   const t = getDict(lang)
   const { docs } = await list('courses', { locale: lang, sort: 'order', limit: 50 })
   const steps =
-    lang === 'uz'
-      ? ['Kursni tanlang va dars rejasi bilan tanishing', 'Har hafta bitta darsni oʻqing va videoni koʻring', 'Kutubxonadagi tavsiya etilgan adabiyotlarni oʻqing', 'Oʻz-oʻzini tekshirish testini topshiring']
-      : ['Pick a course and read the syllabus', 'Study one lesson a week', 'Read the recommended books from the library', 'Take the self-check quiz']
+    tx(
+      lang,
+      ['Kursni tanlang va dars rejasi bilan tanishing', 'Har kuni yoki har hafta bitta darsni oʻqing va videoni koʻring', 'Kutubxonadagi tavsiya etilgan adabiyotlarni oʻqing', 'Oʻz-oʻzini tekshirish testini topshiring'],
+      ['Pick a course and read the syllabus', 'Study one lesson a day or a week', 'Read the recommended books from the library', 'Take the self-check quiz'],
+      ['Выберите курс и изучите программу', 'Проходите по одному уроку в день или в неделю', 'Читайте рекомендованные книги из библиотеки', 'Пройдите тест для самопроверки'],
+    )
   return (
     <>
       <PageHero
         eyebrow={t.nav.courses}
-        title={lang === 'uz' ? 'Akademik dasturlar' : 'Academic courses'}
+        title={t.nav.courses}
         intro={
-          lang === 'uz'
-            ? 'Siyosatshunoslik, siyosiy falsafa, mikro- va makroiqtisodiyot hamda qiyosiy boshqaruv boʻyicha tizimli kurslar. Har bir kursda darslar, adabiyotlar va oʻz-oʻzini tekshirish testi bor.'
-            : 'Structured courses in political science, political philosophy, micro- and macroeconomics, and comparative government — with lessons, readings and self-check quizzes.'
+          tx(lang, 'Siyosatshunoslik, siyosiy falsafa, mikro- va makroiqtisodiyot, qiyosiy boshqaruv hamda milliy maʼnaviyat va madaniyat boʻyicha kurslar. Har bir kursda darslar, adabiyotlar va oʻz-oʻzini tekshirish testi bor.', 'Courses in political science, political philosophy, micro- and macroeconomics, comparative government, and our national spirituality and culture — with lessons, readings and self-check quizzes.', 'Системные курсы по политологии, политической философии, микро- и макроэкономике, сравнительному госуправлению, национальной духовности и культуре — с уроками, литературой и тестами для самопроверки.')
         }
         crumbs={[{ label: t.siteName, href: href.home(lang) }, { label: t.nav.courses }]}
       />
       <section className="container-x py-12">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {docs.map((c) => (
             <CourseCard key={c.id} c={c} locale={lang} />
           ))}
@@ -47,7 +48,7 @@ export default async function CoursesPage({ params }) {
         </div>
         <p className="mt-6 flex items-center gap-2 text-sm text-muted">
           <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-          {lang === 'uz' ? 'Barcha kurslar bepul. Roʻyxatdan oʻtish shart emas.' : 'All courses are free. No registration required.'}
+          {tx(lang, 'Barcha kurslar bepul. Roʻyxatdan oʻtish shart emas.', 'All courses are free. No registration required.', 'Все курсы бесплатны. Регистрация не нужна.')}
         </p>
       </section>
     </>

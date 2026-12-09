@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import React from 'react'
 import { BookMarked, BookOpen, FileText, ScrollText } from 'lucide-react'
-import { getDict } from '@/i18n/dict'
+import { getDict, tx } from '@/i18n/dict'
 import { getStats, list } from '@/lib/api'
 import { href } from '@/lib/links'
 import { withBase } from '@/lib/site'
@@ -29,11 +29,9 @@ export default async function LibraryPage({ params }) {
     <>
       <PageHero
         eyebrow={t.nav.library}
-        title={lang === 'uz' ? 'Kutubxona va ilmiy depozitariy' : 'Library & Research Repository'}
+        title={tx(lang, 'Kutubxona va ilmiy depozitariy', 'Library & Research Repository', 'Библиотека и научный репозиторий')}
         intro={
-          lang === 'uz'
-            ? 'Zamonaviy kitoblar, mumtoz asarlar, ilmiy maqolalar va siyosiy tahlilnomalar — muallif, yil va mavzu boʻyicha tartiblangan toʻrt boʻlim.'
-            : 'Modern books, classical texts, research papers and policy briefs — four sections you can filter by author, year and topic.'
+          tx(lang, 'Zamonaviy kitoblar, mumtoz asarlar, ilmiy maqolalar va siyosiy tahlilnomalar — muallif, yil va mavzu boʻyicha tartiblangan toʻrt boʻlim.', 'Modern books, classical texts, research papers and policy briefs — four sections you can filter by author, year and topic.', 'Современные книги, классические книги, научные статьи и аналитические записки — четыре раздела с фильтрами по автору, году и теме.')
         }
         crumbs={[{ label: t.siteName, href: href.home(lang) }, { label: t.nav.library }]}
       >

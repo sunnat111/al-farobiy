@@ -1,0 +1,139 @@
+{
+  "mission": {
+    "uz": "Globallashuv, liberallashuv, madaniyatlar va mafkuralar to'qnashuvi davrida yoshlarimizga xalqimizning yuksak va o'chmas milliy, ma'naviy, ma'rifiy, va madaniy qadriyatlari, an'analari, va odob-axloqini keng muntazam tizimli targ'ib etish va barqaror saqlash.\nBozor iqtisodiyotiga keng ko'lamli transformatsiya jarayonlarida va islohotlarida yoshlarimizning, ayniqsa chekka hududlardagi, siyosiy ma'rifati va madaniyatini ta'minlash hamda oshirish, iqtisodiy, huquqiy, bilimini va ilmini oshirish orqali inkluziv ijtimoiy jamiyat qurish\nYoshlarimizda haftalik insholar va esselar musobaqalarini tashkil etib, ularning tanqidiy, liberal, va kreativ fikrlashuvini rivojlantirish\nHaftalik online va offline suhbatlar tashkil etish yoshlarning yurtimizning har chekkasidan bir birlari bilan fikr almashuvini tashkil etish",
+    "en": "In an era of globalisation, liberalisation and the clash of cultures and ideologies, to broadly, regularly and systematically promote among our youth — and sustainably preserve — the lofty and enduring national, spiritual, educational and cultural values, traditions and ethics of our people.\nDuring large-scale transformation processes and reforms toward a market economy, to build an inclusive society by ensuring and raising the political awareness and culture of our youth — especially in remote regions — and by increasing their economic and legal knowledge.\nTo develop critical, liberal and creative thinking in our youth by organising weekly essay competitions.\nTo organise weekly online and offline discussions so that young people from every corner of the country can exchange ideas with one another.",
+    "ru": "В эпоху глобализации, либерализации и столкновения культур и идеологий — широко, регулярно и системно пропагандировать среди нашей молодёжи и устойчиво сохранять высокие и непреходящие национальные, духовные, просветительские и культурные ценности, традиции и нравственность нашего народа.\nВ ходе масштабных процессов трансформации и реформ на пути к рыночной экономике — строить инклюзивное общество, обеспечивая и повышая политическую грамотность и культуру нашей молодёжи, особенно в отдалённых регионах, а также её экономические и правовые знания.\nРазвивать у молодёжи критическое, либеральное и творческое мышление, организуя еженедельные конкурсы эссе.\nОрганизовывать еженедельные онлайн- и офлайн-беседы, чтобы молодые люди из всех уголков страны могли обмениваться мнениями друг с другом."
+  },
+  "about": {
+    "intro_en": "“AL-FOROB AVLODIDAN” is a youth initiative inspired by the scholarly heritage of Abu Nasr al-Farabi. We work to make quality knowledge of political philosophy, political science, economics, national spirituality and culture openly available in Uzbek, and to build a culture of reasoned debate.",
+    "intro_ru": "«AL-FOROB AVLODIDAN» — молодёжная инициатива, вдохновлённая научным наследием Абу Насра аль-Фараби. Мы делаем качественные знания по политической философии, политологии, экономике, национальной духовности и культуре открытыми на узбекском языке и развиваем культуру аргументированной дискуссии.",
+    "vision_en": "A knowledge-based society where young people in cities and villages learn with equal opportunity, and ideas are discussed freely and with reason.",
+    "vision_ru": "Общество знаний, где молодёжь городов и сёл получает образование на равных, а идеи обсуждаются свободно и аргументированно."
+  },
+  "home_ru": {
+    "eyebrow": "От наследия аль-Фараби — к современной мысли",
+    "title": "Площадка надёжных знаний по политике, экономике и философии для молодёжи",
+    "highlight": "надёжных знаний",
+    "subtitle": "Курсы, открытые исследования, цифровая библиотека, книжный клуб, круглые столы и еженедельные конкурсы эссе — на одной бесплатной платформе."
+  },
+  "settings": {
+    "tagline_ru": "Пространство знаний, мысли и наследия",
+    "description_ru": "AL-FOROB AVLODIDAN — открытая образовательная и исследовательская платформа для молодёжи: политическая философия, политология, экономика, национальная духовность и культура.",
+    "address_ru": "Ташкент, Узбекистан",
+    "hub_question_ru": "Свобода и традиция: что сильнее укрепляет общество?",
+    "hub_question_context_ru": "Дискуссионный вопрос недели. Напишите своё мнение с аргументами в нашем Telegram-канале — самые обоснованные ответы обсудим на следующем круглом столе.",
+    "hub_rules_ru": [
+      "Возражайте идее, а не человеку",
+      "Подкрепляйте каждое утверждение аргументом или источником",
+      "Сначала выслушайте, потом отвечайте",
+      "Не бойтесь менять своё мнение — это не слабость",
+      "Без оскорблений, языка вражды и ложной информации"
+    ],
+    "telegram_channel": "https://t.me/revivalofpolphilis",
+    "telegram_group": "https://t.me/revivalofpolphilis",
+    "youtube": "https://youtube.com/@revivalofpolphilis",
+    "instagram": "https://www.instagram.com/islamcapoliticphilo1"
+  },
+  "topics_ru": {
+    "siyosat": "Политика и государственное управление",
+    "iqtisod": "Экономика и развитие",
+    "falsafa": "Философия и этика",
+    "huquq": "Право и справедливость",
+    "islom": "Ислам и современность",
+    "meros": "Национальная государственность и наследие"
+  },
+  "quotes": [
+    {
+      "text": "Tarixdan ma'lumki, Vatan va xalq taqdiriga tahdid kuchaygan vaziyatda millatning fidoyi vakillari – qalbi uyg'oq ziyolilar, shoir va yozuvchilar, san'atkorlar, ma'naviyat va ma'rifat sohasi xodimlari mardona maydonga chiqqanlar. Mamlakatimiz o'z taraqqiyotining yangi, yuksak bosqichiga qadam qo'yayotgan hozirgi davrda G'arb ilm-fani yutuqlari bilan bir qatorda milliy qadriyatlar ruhida tarbiyalangan jadid bobolarimizdek yetuk kadrlar bizga suv bilan havodek zarur.",
+      "author": "Shavkat Mirziyoyev",
+      "author_en": "Shavkat Mirziyoyev",
+      "author_ru": "Шавкат Мирзиёев",
+      "role": "Oʻzbekiston Respublikasi Prezidenti",
+      "role_en": "President of the Republic of Uzbekistan",
+      "role_ru": "Президент Республики Узбекистан"
+    },
+    {
+      "text": "Bizning farzandlarimiz bizdan ko'ra kuchli, bilimli, dono va albatta baxtli bo'lishlari shart.\nChunki har qaysi inson va har bir millatning orzu-intilishlari, kelajagi, avvalambor, uning ma'naviy dunyosi, intellektual salohiyati hamda vatanparvarlik tuyg'usi bilan uzviy bog'liqdir.",
+      "author": "Islom Karimov",
+      "author_en": "Islam Karimov",
+      "author_ru": "Ислам Каримов",
+      "role": "Oʻzbekiston Respublikasining Birinchi Prezidenti",
+      "role_en": "First President of the Republic of Uzbekistan",
+      "role_ru": "Первый Президент Республики Узбекистан"
+    }
+  ],
+  "slides": [
+    {"image": "slide-01-logo", "fit": "contain", "label": null},
+    {"image": "slide-02-bayroq", "label": "Oʻzbekiston bayrogʻi va davlat gerbi"},
+    {"image": "slide-03-amir-temur", "label": "Sohibqiron Amir Temur"},
+    {"image": "slide-04-oila", "label": "Oʻzbek oilasi: dasturxon va beshik"},
+    {"image": "slide-05-madaniyat", "label": "Oʻzbek madaniyati: suzana, atlas, kulolchilik"},
+    {"image": "slide-06-imom-buxoriy", "label": "Imom al-Buxoriy majmuasi, Samarqand"},
+    {"image": "slide-07-alloma", "label": "Mumtoz alloma portreti"},
+    {"image": "slide-08-jaholatga-qarshi", "label": "Jaholatga qarshi maʼrifat!"}
+  ],
+  "reading_club": [
+    {
+      "slug": "why-nations-fail-1-4-boblar",
+      "title": "“Why Nations Fail”: institutlar va farovonlik",
+      "title_en": "“Why Nations Fail”: institutions and prosperity",
+      "book": "why-nations-fail",
+      "reading": "1–4 boblar",
+      "reading_en": "Chapters 1–4",
+      "description": "Nega ayrim davlatlar boy, boshqalari esa kambagʻal? Acemoglu va Robinsonning “inklyuziv” va “ekstraktiv” institutlar haqidagi gʻoyasini muhokama qilamiz.",
+      "questions": ["Inklyuziv va ekstraktiv institutlar farqi nimada?", "Mualliflarning dalillaridan qaysi biri sizni koʻproq ishontirdi?", "Bu gʻoyani Oʻzbekiston tarixiga qanday tatbiq etish mumkin?"],
+      "days": 6, "hour": 19, "format": "online", "location": "Telegram audio-chat", "featured": true
+    },
+    {
+      "slug": "lost-enlightenment-oltin-davr",
+      "title": "“Lost Enlightenment”: Markaziy Osiyoning oltin davri",
+      "title_en": "“Lost Enlightenment”: Central Asia's golden age",
+      "book": "lost-enlightenment-central-asias-golden-age-from-the-arab-conquest-to-tamerlane",
+      "reading": "Forobiy, Beruniy va Ibn Sinoga bagʻishlangan boblar",
+      "reading_en": "The chapters on al-Farabi, Biruni and Ibn Sina",
+      "description": "Frederick Starrning kitobi asosida Forobiy, Beruniy va Ibn Sino davri ilmiy muhitini muhokama qilamiz.",
+      "questions": ["Oltin davrning yuzaga kelishiga qanday omillar sabab boʻlgan?", "Nega bu davr tugagan?", "Undan bugun qanday saboq olish mumkin?"],
+      "days": 20, "hour": 18, "format": "offline", "location": "Toshkent"
+    },
+    {
+      "slug": "development-as-freedom-muhokama",
+      "title": "“Development as Freedom”: rivojlanish — erkinlik sifatida",
+      "title_en": "“Development as Freedom”",
+      "book": "development-as-freedom",
+      "reading": "1–3 boblar",
+      "reading_en": "Chapters 1–3",
+      "description": "Amartya Senning rivojlanishni insonlar imkoniyatlarining kengayishi sifatida koʻrish gʻoyasini muhokama qildik.",
+      "questions": ["Daromad va imkoniyat oʻrtasida qanday farq bor?", "Taʼlim erkinlikni qanday kengaytiradi?"],
+      "days": -14, "hour": 19, "format": "online", "location": "Telegram audio-chat"
+    }
+  ],
+  "tour": [
+    {"slug": "samarqand-registon", "title": "Registon maydoni", "title_en": "Registan Square", "title_ru": "Площадь Регистан", "place": "Samarqand", "place_en": "Samarkand", "place_ru": "Самарканд", "era": "XV–XVII asrlar", "era_en": "15th–17th centuries", "era_ru": "XV–XVII века",
+     "summary": "Ulugʻbek, Sherdor va Tillakori madrasalari — Samarqandning yuragi va Sharq meʼmorchiligining durdonasi.",
+     "content": "## Uch madrasa\nRegiston maydonini uchta madrasa oʻrab turadi: Ulugʻbek madrasasi (1417–1420), Sherdor madrasasi (1619–1636) va Tillakori madrasasi (1646–1660).\n\n## Ilm markazi\nUlugʻbek madrasasida astronomiya, matematika va falsafa oʻqitilgan. Bu yer asrlar davomida ilm-fan va savdo markazi boʻlib kelgan."},
+    {"slug": "imom-al-buxoriy-majmuasi", "title": "Imom al-Buxoriy majmuasi", "title_en": "Imam al-Bukhari Complex", "title_ru": "Комплекс Имама аль-Бухари", "place": "Samarqand viloyati", "place_en": "Samarkand region", "place_ru": "Самаркандская область", "era": "IX asr / 1998-yilda qayta qurilgan", "era_en": "9th century / rebuilt 1998", "era_ru": "IX век / восстановлен в 1998 г.",
+     "summary": "Hadis ilmining buyuk allomasi Imom al-Buxoriy (810–870) xotirasiga bagʻishlangan majmua.",
+     "content": "## Alloma\nImom al-Buxoriy “Al-Jomeʼ as-sahih” asari bilan butun islom olamida mashhur.\n\n## Majmua\nMajmua Samarqand yaqinidagi Xartang qishlogʻida joylashgan va har yili minglab ziyoratchilarni qabul qiladi."},
+    {"slug": "buxoro-ark-va-poi-kalon", "title": "Ark qalʼasi va Poi Kalon", "title_en": "The Ark Fortress and Poi Kalon", "title_ru": "Крепость Арк и Пои Калян", "place": "Buxoro", "place_en": "Bukhara", "place_ru": "Бухара", "era": "XII–XVI asrlar", "era_en": "12th–16th centuries", "era_ru": "XII–XVI века",
+     "summary": "Buxoro amirlarining qarorgohi va 1127-yilda qurilgan mashhur Minorai Kalon.",
+     "content": "## Ark\nArk qalʼasi asrlar davomida Buxoro hukmdorlarining qarorgohi boʻlgan.\n\n## Poi Kalon\nMinorai Kalon (1127), Masjidi Kalon va Mir Arab madrasasi Buxoroning eng mashhur ansamblini tashkil etadi."},
+    {"slug": "xiva-ichan-qala", "title": "Ichan qalʼa", "title_en": "Itchan Kala", "title_ru": "Ичан-Кала", "place": "Xiva", "place_en": "Khiva", "place_ru": "Хива", "era": "XVIII–XIX asrlar", "era_en": "18th–19th centuries", "era_ru": "XVIII–XIX века",
+     "summary": "Devor bilan oʻralgan ochiq osmon ostidagi muzey-shahar, 1990-yilda UNESCO roʻyxatiga kiritilgan.",
+     "content": "## Muzey-shahar\nIchan qalʼa ichida masjid, madrasa, minora va saroylar saqlanib qolgan. Koʻhna Ark va Kalta minor eng mashhur yodgorliklardan."},
+    {"slug": "shahrisabz-oqsaroy", "title": "Oqsaroy", "title_en": "Ak-Saray Palace", "title_ru": "Дворец Ак-Сарай", "place": "Shahrisabz", "place_en": "Shakhrisabz", "place_ru": "Шахрисабз", "era": "XIV asr oxiri", "era_en": "Late 14th century", "era_ru": "Конец XIV века",
+     "summary": "Amir Temurning ona shahridagi saroy — bugun uning ulkan peshtoqi saqlanib qolgan.",
+     "content": "## Saroy\nOqsaroy qurilishi 1380-yilda boshlangan. Saroy peshtoqining qoldiqlari ham uning qanchalik ulkan boʻlganini koʻrsatadi."},
+    {"slug": "toshkent-hazrati-imom", "title": "Hazrati Imom majmuasi", "title_en": "Khast-Imam Complex", "title_ru": "Комплекс Хазрати Имам", "place": "Toshkent", "place_en": "Tashkent", "place_ru": "Ташкент", "era": "XVI asr va zamonaviy davr", "era_en": "16th century and modern", "era_ru": "XVI век и современность",
+     "summary": "Toshkentning maʼnaviy markazi; Muyi Muborak kutubxonasida Usmon Musʼhafi saqlanadi.",
+     "content": "## Majmua\nMajmuaga Baroqxon madrasasi, Hazrati Imom masjidi va Muyi Muborak kutubxonasi kiradi.\n\n## Usmon Musʼhafi\nKutubxonada dunyodagi eng qadimiy Qurʼon nusxalaridan biri — Usmon Musʼhafi saqlanadi."},
+    {"slug": "termiz-fayoztepa", "title": "Fayoztepa", "title_en": "Fayaz Tepe", "title_ru": "Фаязтепа", "place": "Termiz", "place_en": "Termez", "place_ru": "Термез", "era": "Milodiy I–III asrlar", "era_en": "1st–3rd centuries AD", "era_ru": "I–III века н. э.",
+     "summary": "Qadimgi Baqtriya davriga oid buddaviylik majmuasi — Oʻzbekiston tarixining eng qadimiy sahifalaridan biri.",
+     "content": "## Qadimiy Termiz\nFayoztepa Kushonlar davridagi buddaviylik ibodatxonasi va monastiri qoldiqlaridan iborat. Bu yer Buyuk ipak yoʻlidagi madaniyatlar uchrashuvidan dalolat beradi."},
+    {"slug": "margilon-atlas-va-adras", "title": "Atlas va adras ustaxonalari", "title_en": "Atlas and adras workshops", "title_ru": "Мастерские атласа и адраса", "place": "Margʻilon", "place_en": "Margilan", "place_ru": "Маргилан", "era": "Bugungi kun", "era_en": "Today", "era_ru": "Наши дни",
+     "summary": "Ipak qurtidan tayyor matogacha — Margʻilonda qoʻlda toʻqish anʼanasi hali ham yashamoqda.",
+     "content": "## Ipak yoʻli merosi\nMargʻilon ustaxonalarida ipakni qaynatish, yigirish, abrband usulida boʻyash va toʻqish jarayonlarini koʻrish mumkin."},
+    {"slug": "ozbek-xonadoni-dasturxon", "title": "Oʻzbek xonadoni: dasturxon va mehmondoʻstlik", "title_en": "An Uzbek home: dastarkhan and hospitality", "title_ru": "Узбекский дом: дастархан и гостеприимство", "place": "Butun Oʻzbekiston", "place_en": "All over Uzbekistan", "place_ru": "Весь Узбекистан", "era": "Bugungi kun", "era_en": "Today", "era_ru": "Наши дни",
+     "summary": "Non, palov, choy va beshik — oʻzbek oilasining kundalik hayoti va qadriyatlari.",
+     "content": "## Dasturxon\nMehmonni dasturxonga taklif qilish — oʻzbek xonadonining eng muhim odatlaridan biri. Nonga hurmat va kattalarni hurmat qilish bolalikdan oʻrgatiladi.\n\n## Beshik\nBeshik — avloddan avlodga oʻtadigan oilaviy qadriyat ramzi."}
+  ]
+}

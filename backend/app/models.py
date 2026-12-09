@@ -2,8 +2,8 @@
 Database tables (SQLAlchemy models).
 
 Conventions used everywhere:
-- Translatable text has two columns: `title` (Uzbek, main) and `title_en` (English, optional).
-  If the English one is empty, the site shows the Uzbek text.
+- Translatable text has a column per language: `title` (Uzbek, main), `title_en` (English) and,
+  where added, `title_ru` (Russian). If a translation is empty, the site shows the Uzbek text.
 - Simple lists (rules, key points, takeaways…) are stored as text with one item per line.
 - Public content has `status` = "published" or "draft"; drafts never reach the website.
 """
@@ -39,8 +39,10 @@ PUBLICATION_KINDS = [
 ]
 RESEARCH_SERIES = [
     ("", "—"),
-    ("islamic-liberal-democracy", "Islamic Liberal Democracy"),
-    ("national-statehood", "Milliy davlatchilik va meros"),
+    ("national-statehood", "Milliy davlatchiligimiz"),
+    ("national-spirituality", "Milliy maʼnaviyatimiz"),
+    ("national-culture", "Milliy madaniyatimiz"),
+    ("economic-models", "Milliy iqtisodiy yuksalish va taraqqiyot modellari"),
     ("other", "Boshqa tadqiqotlar"),
 ]
 BOOK_CATEGORIES = [
@@ -68,6 +70,7 @@ MESSAGE_REASONS = [
     ("publish", "Maqola/tahlilnoma yuborish"),
     ("volunteer", "Mentor yoki koʻngilli boʻlish"),
 ]
+SLIDE_FITS = [("cover", "Banner boʻylab toʻldirish"), ("contain", "Rasmni toʻliq koʻrsatish (logo uchun)")]
 ROLES = [("admin", "Administrator (hamma narsa)"), ("editor", "Muharrir (kontent)")]
 
 
@@ -113,8 +116,10 @@ class Topic(Base):
     slug: Mapped[str] = mapped_column(String(120), unique=True, default="")
     title: Mapped[str] = mapped_column(String(200))
     title_en: Mapped[str | None] = mapped_column(String(200))
+    title_ru: Mapped[str | None] = mapped_column(String(200))
     description: Mapped[str | None] = mapped_column(Text)
     description_en: Mapped[str | None] = mapped_column(Text)
+    description_ru: Mapped[str | None] = mapped_column(Text)
     color: Mapped[str] = mapped_column(String(20), default="lapis")
     icon: Mapped[str] = mapped_column(String(20), default="book-open")
     order: Mapped[int] = mapped_column(Integer, default=10)
@@ -498,16 +503,20 @@ class SiteSettings(Base):
     site_name: Mapped[str] = mapped_column(String(200), default="AL-FOROB AVLODIDAN")
     tagline: Mapped[str | None] = mapped_column(String(300))
     tagline_en: Mapped[str | None] = mapped_column(String(300))
+    tagline_ru: Mapped[str | None] = mapped_column(String(300))
     description: Mapped[str | None] = mapped_column(Text)
     description_en: Mapped[str | None] = mapped_column(Text)
+    description_ru: Mapped[str | None] = mapped_column(Text)
     announcement_enabled: Mapped[bool] = mapped_column(Boolean, default=True)
     announcement_text: Mapped[str | None] = mapped_column(String(300))
     announcement_text_en: Mapped[str | None] = mapped_column(String(300))
+    announcement_text_ru: Mapped[str | None] = mapped_column(String(300))
     announcement_link: Mapped[str | None] = mapped_column(String(300))
     email: Mapped[str | None] = mapped_column(String(200))
     phone: Mapped[str | None] = mapped_column(String(60))
     address: Mapped[str | None] = mapped_column(String(300))
     address_en: Mapped[str | None] = mapped_column(String(300))
+    address_ru: Mapped[str | None] = mapped_column(String(300))
     telegram_channel: Mapped[str | None] = mapped_column(String(300))
     telegram_group: Mapped[str | None] = mapped_column(String(300))
     instagram: Mapped[str | None] = mapped_column(String(300))
@@ -515,10 +524,13 @@ class SiteSettings(Base):
     facebook: Mapped[str | None] = mapped_column(String(300))
     hub_question: Mapped[str | None] = mapped_column(String(400))
     hub_question_en: Mapped[str | None] = mapped_column(String(400))
+    hub_question_ru: Mapped[str | None] = mapped_column(String(400))
     hub_question_context: Mapped[str | None] = mapped_column(Text)
     hub_question_context_en: Mapped[str | None] = mapped_column(Text)
+    hub_question_context_ru: Mapped[str | None] = mapped_column(Text)
     hub_rules: Mapped[str | None] = mapped_column(Text)  # one per line
     hub_rules_en: Mapped[str | None] = mapped_column(Text)
+    hub_rules_ru: Mapped[str | None] = mapped_column(Text)
     partners: Mapped[str | None] = mapped_column(Text)  # lines "Name | https://link"
 
     def __str__(self) -> str:
@@ -530,12 +542,16 @@ class HomePage(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     hero_eyebrow: Mapped[str | None] = mapped_column(String(200))
     hero_eyebrow_en: Mapped[str | None] = mapped_column(String(200))
+    hero_eyebrow_ru: Mapped[str | None] = mapped_column(String(200))
     hero_title: Mapped[str | None] = mapped_column(String(300))
     hero_title_en: Mapped[str | None] = mapped_column(String(300))
+    hero_title_ru: Mapped[str | None] = mapped_column(String(300))
     hero_highlight: Mapped[str | None] = mapped_column(String(100))
     hero_highlight_en: Mapped[str | None] = mapped_column(String(100))
+    hero_highlight_ru: Mapped[str | None] = mapped_column(String(100))
     hero_subtitle: Mapped[str | None] = mapped_column(Text)
     hero_subtitle_en: Mapped[str | None] = mapped_column(Text)
+    hero_subtitle_ru: Mapped[str | None] = mapped_column(Text)
     spotlight_id: Mapped[int | None] = mapped_column(ForeignKey("publications.id", ondelete="SET NULL"))
     spotlight: Mapped[Publication | None] = relationship()
     stats: Mapped[str | None] = mapped_column(Text)  # lines "120+ | ishtirokchi"; empty = counted automatically
@@ -549,20 +565,129 @@ class AboutPage(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     intro: Mapped[str | None] = mapped_column(Text)
     intro_en: Mapped[str | None] = mapped_column(Text)
+    intro_ru: Mapped[str | None] = mapped_column(Text)
     manifesto: Mapped[str | None] = mapped_column(Text)  # HTML
     manifesto_en: Mapped[str | None] = mapped_column(Text)
+    manifesto_ru: Mapped[str | None] = mapped_column(Text)
     mission: Mapped[str | None] = mapped_column(Text)
     mission_en: Mapped[str | None] = mapped_column(Text)
+    mission_ru: Mapped[str | None] = mapped_column(Text)
     vision: Mapped[str | None] = mapped_column(Text)
     vision_en: Mapped[str | None] = mapped_column(Text)
+    vision_ru: Mapped[str | None] = mapped_column(Text)
     values: Mapped[str | None] = mapped_column(Text)  # lines "Value | explanation"
     values_en: Mapped[str | None] = mapped_column(Text)
+    values_ru: Mapped[str | None] = mapped_column(Text)
     faq: Mapped[str | None] = mapped_column(Text)  # lines "Question | answer"
     faq_en: Mapped[str | None] = mapped_column(Text)
+    faq_ru: Mapped[str | None] = mapped_column(Text)
     team: Mapped[list[Author]] = relationship(secondary=about_team, order_by="Author.order")
 
     def __str__(self) -> str:
-        return "Loyiha haqida"
+        return "Biz haqimizda"
+
+
+# --------------------------------------------------------------------------- home page slideshow and quotes
+
+
+class HeroSlide(Base):
+    """One picture in the sliding banner at the top of the home page."""
+
+    __tablename__ = "hero_slides"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    order: Mapped[int] = mapped_column(Integer, default=10)
+    image = mapped_column(image_column(), nullable=True)
+    title: Mapped[str | None] = mapped_column(String(200))
+    title_en: Mapped[str | None] = mapped_column(String(200))
+    title_ru: Mapped[str | None] = mapped_column(String(200))
+    link: Mapped[str | None] = mapped_column(String(300))
+    fit: Mapped[str] = mapped_column(String(10), default="cover")  # "cover" fills the banner, "contain" shows the whole picture
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+
+    def __str__(self) -> str:
+        return self.title or f"Slayd {self.order}"
+
+
+class Quote(Base):
+    """Quote banners on the home page."""
+
+    __tablename__ = "quotes"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    order: Mapped[int] = mapped_column(Integer, default=10)
+    text: Mapped[str] = mapped_column(Text)
+    text_en: Mapped[str | None] = mapped_column(Text)
+    text_ru: Mapped[str | None] = mapped_column(Text)
+    author: Mapped[str] = mapped_column(String(200))
+    author_en: Mapped[str | None] = mapped_column(String(200))
+    author_ru: Mapped[str | None] = mapped_column(String(200))
+    role: Mapped[str | None] = mapped_column(String(300))
+    role_en: Mapped[str | None] = mapped_column(String(300))
+    role_ru: Mapped[str | None] = mapped_column(String(300))
+    photo = mapped_column(image_column(), nullable=True)
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+
+    def __str__(self) -> str:
+        return self.author
+
+
+# --------------------------------------------------------------------------- reading club
+
+
+class ReadingClubMeeting(Base, Publishable):
+    __tablename__ = "reading_club_meetings"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    title: Mapped[str] = mapped_column(String(300))
+    title_en: Mapped[str | None] = mapped_column(String(300))
+    book_id: Mapped[int | None] = mapped_column(ForeignKey("books.id", ondelete="SET NULL"))
+    book: Mapped[Book | None] = relationship()
+    book_title: Mapped[str | None] = mapped_column(String(300))  # when the book is not in the library
+    book_author: Mapped[str | None] = mapped_column(String(300))
+    reading: Mapped[str | None] = mapped_column(String(300))  # e.g. "1–4 boblar"
+    reading_en: Mapped[str | None] = mapped_column(String(300))
+    description: Mapped[str | None] = mapped_column(Text)
+    description_en: Mapped[str | None] = mapped_column(Text)
+    questions: Mapped[str | None] = mapped_column(Text)  # one per line
+    questions_en: Mapped[str | None] = mapped_column(Text)
+    date: Mapped[datetime] = mapped_column(DateTime, index=True)  # Tashkent local time
+    format: Mapped[str] = mapped_column(String(20), default="online")
+    location: Mapped[str | None] = mapped_column(String(200))
+    join_url: Mapped[str | None] = mapped_column(String(300))
+    cover = mapped_column(image_column(), nullable=True)
+
+    def __str__(self) -> str:
+        return self.title
+
+
+# --------------------------------------------------------------------------- virtual tour
+
+
+class TourStop(Base, Publishable):
+    """A place or theme in the "Virtual Tour into Uzbekistan National History and Life"."""
+
+    __tablename__ = "tour_stops"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    order: Mapped[int] = mapped_column(Integer, default=10)
+    title: Mapped[str] = mapped_column(String(300))
+    title_en: Mapped[str | None] = mapped_column(String(300))
+    title_ru: Mapped[str | None] = mapped_column(String(300))
+    place: Mapped[str | None] = mapped_column(String(200))
+    place_en: Mapped[str | None] = mapped_column(String(200))
+    place_ru: Mapped[str | None] = mapped_column(String(200))
+    era: Mapped[str | None] = mapped_column(String(120))
+    era_en: Mapped[str | None] = mapped_column(String(120))
+    era_ru: Mapped[str | None] = mapped_column(String(120))
+    summary: Mapped[str | None] = mapped_column(Text)
+    summary_en: Mapped[str | None] = mapped_column(Text)
+    summary_ru: Mapped[str | None] = mapped_column(Text)
+    content: Mapped[str | None] = mapped_column(Text)  # HTML
+    content_en: Mapped[str | None] = mapped_column(Text)
+    content_ru: Mapped[str | None] = mapped_column(Text)
+    cover = mapped_column(image_column(), nullable=True)
+    video_url: Mapped[str | None] = mapped_column(String(300))  # YouTube
+    map_url: Mapped[str | None] = mapped_column(String(500))
+
+    def __str__(self) -> str:
+        return self.title
 
 
 # --------------------------------------------------------------------------- admin users

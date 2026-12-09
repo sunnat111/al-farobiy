@@ -13,9 +13,9 @@ from ..utils import lines, pairs
 
 
 def tr(obj, field: str, locale: str):
-    """Translated value: `field_en` for English if filled in, otherwise the Uzbek `field`."""
-    if locale == "en":
-        value = getattr(obj, f"{field}_en", None)
+    """Translated value: `field_en` / `field_ru` if that column exists and is filled in, otherwise the Uzbek `field`."""
+    if locale != "uz":
+        value = getattr(obj, f"{field}_{locale}", None)
         if value not in (None, ""):
             return value
     return getattr(obj, field)
@@ -193,7 +193,44 @@ def site_settings(s: m.SiteSettings, locale: str) -> dict:
     }
 
 
-def home_page(h: m.HomePage, locale: str) -> dict:
+def hero_slide(sl: m.HeroSlide, locale: str) -> dict:
+    return {
+        "id": sl.id, "image": image_info(sl.image, tr(sl, "title", locale) or ""),
+        "title": tr(sl, "title", locale), "link": sl.link, "fit": sl.fit,
+    }
+
+
+def quote(q: m.Quote, locale: str) -> dict:
+    return {
+        "id": q.id, "text": tr(q, "text", locale), "author": tr(q, "author", locale),
+        "role": tr(q, "role", locale), "photo": image_info(q.photo, q.author),
+    }
+
+
+def meeting(x: m.ReadingClubMeeting, locale: str) -> dict:
+    linked = book(x.book, locale) if x.book and x.book.status == "published" else None
+    return {
+        **_common(x, locale),
+        "title": tr(x, "title", locale), "book": linked,
+        "bookTitle": x.book_title or (linked["title"] if linked else None),
+        "bookAuthor": x.book_author or (linked["authorsText"] if linked else None),
+        "reading": tr(x, "reading", locale), "description": tr(x, "description", locale),
+        "questions": items(x, "questions", locale), "date": when(x.date), "format": x.format,
+        "location": x.location, "joinUrl": x.join_url,
+        "cover": image_info(x.cover, x.title) or (linked["cover"] if linked else None),
+    }
+
+
+def tour_stop(t: m.TourStop, locale: str) -> dict:
+    return {
+        **_common(t, locale),
+        "order": t.order, "title": tr(t, "title", locale), "place": tr(t, "place", locale),
+        "era": tr(t, "era", locale), "summary": tr(t, "summary", locale), "content": html(t, "content", locale),
+        "cover": image_info(t.cover, t.title), "videoUrl": t.video_url, "mapUrl": t.map_url,
+    }
+
+
+def home_page(h: m.HomePage, locale: str, slides=(), quotes=()) -> dict:
     spot = h.spotlight if h.spotlight and h.spotlight.status == "published" else None
     return {
         "hero": {
@@ -202,6 +239,8 @@ def home_page(h: m.HomePage, locale: str) -> dict:
         },
         "spotlight": {"relationTo": "publications", "value": publication(spot, locale)} if spot else None,
         "stats": [{"value": v, "label": label} for v, label in pairs(h.stats)],
+        "slides": [hero_slide(x, locale) for x in slides],
+        "quotes": [quote(x, locale) for x in quotes],
     }
 
 

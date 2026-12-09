@@ -20,7 +20,10 @@ export const href = {
   competitions: (l) => `/${l}/musobaqalar`,
   competition: (l, d) => `/${l}/musobaqalar/${d.slug}`,
   hallOfFame: (l) => `/${l}/musobaqalar/shon-sharaf`,
-  about: (l) => `/${l}/loyiha`,
+  about: (l) => `/${l}/biz-haqimizda`,
+  readingClub: (l) => `/${l}/kitob-klubi`,
+  tour: (l) => `/${l}/virtual-sayohat`,
+  tourStop: (l, d) => `/${l}/virtual-sayohat/${d.slug}`,
   topic: (l, d) => `/${l}/mavzular/${d.slug}`,
   author: (l, d) => `/${l}/mualliflar/${d.slug}`,
   search: (l) => `/${l}/qidiruv`,
@@ -39,6 +42,8 @@ export function hrefFor(l, relationTo, d) {
       return href.classic(l, d)
     case 'sessions':
       return href.session(l, d)
+    case 'tour':
+      return href.tourStop(l, d)
     case 'competitions':
       return href.competition(l, d)
     default:

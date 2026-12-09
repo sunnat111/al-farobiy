@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import React from 'react'
 import { ArrowRight, PenLine, Trophy } from 'lucide-react'
-import { getDict } from '@/i18n/dict'
+import { getDict, tx } from '@/i18n/dict'
 import { list } from '@/lib/api'
 import { href } from '@/lib/links'
 import { CompetitionCard, competitionState } from '@/components/cards'
@@ -20,25 +20,32 @@ export default async function CompetitionsPage({ params }) {
   const active = docs.find((c) => competitionState(c) === 'open')
   const rest = docs.filter((c) => c.id !== active?.id)
   const steps =
-    lang === 'uz'
-      ? [
-          ['Mavzuni oʻqing', 'Har dushanba yangi insho savoli eʼlon qilinadi.'],
-          ['Yozing', '600–1200 soʻz, kamida ikkita manba bilan.'],
-          ['Yuboring', 'Saytdagi forma orqali muddatgacha topshiring.'],
-          ['Natija', 'Gʻoliblar “Shon-sharaf zali”da eʼlon qilinadi.'],
-        ]
-      : [
-          ['Read the prompt', 'A new essay question every Monday.'],
-          ['Write', '600–1200 words with at least two sources.'],
-          ['Submit', 'Use the form on the site before the deadline.'],
-          ['Results', 'Winners are featured in the Hall of Fame.'],
-        ]
-
+    tx(
+      lang,
+      [
+        ['Mavzuni oʻqing', 'Har dushanba yangi insho savoli eʼlon qilinadi.'],
+        ['Yozing', '600–1200 soʻz, kamida ikkita manba bilan.'],
+        ['Yuboring', 'Saytdagi forma orqali muddatgacha topshiring.'],
+        ['Natija', 'Gʻoliblar “Shon-sharaf zali”da eʼlon qilinadi.'],
+      ],
+      [
+        ['Read the prompt', 'A new essay question every Monday.'],
+        ['Write', '600–1200 words with at least two sources.'],
+        ['Submit', 'Use the form on the site before the deadline.'],
+        ['Results', 'Winners are featured in the Hall of Fame.'],
+      ],
+      [
+        ['Прочитайте тему', 'Каждый понедельник — новый вопрос для эссе.'],
+        ['Напишите', '600–1200 слов, минимум два источника.'],
+        ['Отправьте', 'Через форму на сайте до окончания срока.'],
+        ['Итоги', 'Победители публикуются в «Зале славы».'],
+      ],
+    )
   return (
     <>
       <PageHero
         eyebrow={t.nav.competitions}
-        title={lang === 'uz' ? 'Haftalik yozuv tanlovlari' : 'Weekly writing competitions'}
+        title={t.nav.competitions}
         intro={t.navDesc.weekly}
         crumbs={[{ label: t.siteName, href: href.home(lang) }, { label: t.nav.competitions }]}
       >
@@ -84,7 +91,7 @@ export default async function CompetitionsPage({ params }) {
       </section>
 
       <section className="container-x py-12">
-        <h2 className="mb-6 font-display text-2xl font-bold text-brand-900">{lang === 'uz' ? 'Tanlovlar arxivi' : 'Competition archive'}</h2>
+        <h2 className="mb-6 font-display text-2xl font-bold text-brand-900">{tx(lang, 'Tanlovlar arxivi', 'Competition archive', 'Архив конкурсов')}</h2>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {rest.map((c) => (
             <CompetitionCard key={c.id} c={c} locale={lang} />

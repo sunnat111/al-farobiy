@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import React from 'react'
 import { Download, ExternalLink, HelpCircle, Lightbulb } from 'lucide-react'
-import { getDict } from '@/i18n/dict'
+import { getDict, tx } from '@/i18n/dict'
 import { getBySlug, list } from '@/lib/api'
 import { href } from '@/lib/links'
 import { mediaUrl } from '@/lib/media'
@@ -45,7 +45,7 @@ export default async function ClassicPage({ params }) {
               )}
               {c.fullTextUrl && (
                 <a href={c.fullTextUrl} target="_blank" rel="noreferrer" className="btn-ghost-light">
-                  <ExternalLink className="h-4 w-4" /> {lang === 'uz' ? 'Toʻliq matn (ommaviy mulk)' : 'Full text (public domain)'}
+                  <ExternalLink className="h-4 w-4" /> {tx(lang, 'Toʻliq matn (ommaviy mulk)', 'Full text (public domain)', 'Полный текст (общественное достояние)')}
                 </a>
               )}
             </div>
@@ -58,7 +58,7 @@ export default async function ClassicPage({ params }) {
         <div className="min-w-0 max-w-[740px]">
           {c.context && (
             <section>
-              <h2 className="font-display text-2xl font-bold text-brand-900">{lang === 'uz' ? 'Tarixiy kontekst' : 'Historical context'}</h2>
+              <h2 className="font-display text-2xl font-bold text-brand-900">{tx(lang, 'Tarixiy kontekst', 'Historical context', 'Исторический контекст')}</h2>
               <div className="mt-3">
                 <RichText data={c.context} />
               </div>
@@ -66,7 +66,7 @@ export default async function ClassicPage({ params }) {
           )}
           {(c.keyIdeas?.length ?? 0) > 0 && (
             <section className="mt-10">
-              <h2 className="font-display text-2xl font-bold text-brand-900">{lang === 'uz' ? 'Asosiy gʻoyalar' : 'Key ideas'}</h2>
+              <h2 className="font-display text-2xl font-bold text-brand-900">{tx(lang, 'Asosiy gʻoyalar', 'Key ideas', 'Основные идеи')}</h2>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {c.keyIdeas.map((k, i) => (
                   <div key={k.id} className="card p-5">
@@ -83,7 +83,7 @@ export default async function ClassicPage({ params }) {
           )}
           {c.commentary && (
             <section className="mt-10">
-              <h2 className="font-display text-2xl font-bold text-brand-900">{lang === 'uz' ? 'Ilmiy sharh' : 'Commentary'}</h2>
+              <h2 className="font-display text-2xl font-bold text-brand-900">{tx(lang, 'Ilmiy sharh', 'Commentary', 'Научный комментарий')}</h2>
               <div className="mt-3">
                 <RichText data={c.commentary} />
               </div>
@@ -91,14 +91,14 @@ export default async function ClassicPage({ params }) {
           )}
           {hasExcerpt && (
             <section className="mt-10 rounded-2xl border border-line bg-white p-6">
-              <h2 className="font-display text-xl font-bold text-brand-900">{lang === 'uz' ? 'Asardan parcha' : 'Excerpt'}</h2>
+              <h2 className="font-display text-xl font-bold text-brand-900">{tx(lang, 'Asardan parcha', 'Excerpt', 'Отрывок')}</h2>
               <RichText data={c.excerpt} />
             </section>
           )}
           {(c.questions?.length ?? 0) > 0 && (
             <section className="mt-10 rounded-2xl bg-brand-50 p-6">
               <h2 className="flex items-center gap-2 font-display text-xl font-bold text-brand-900">
-                <HelpCircle className="h-5 w-5 text-brand-600" /> {lang === 'uz' ? 'Muhokama uchun savollar' : 'Discussion questions'}
+                <HelpCircle className="h-5 w-5 text-brand-600" /> {tx(lang, 'Muhokama uchun savollar', 'Discussion questions', 'Вопросы для обсуждения')}
               </h2>
               <ol className="mt-4 list-decimal space-y-2.5 pl-5 text-[15.5px] text-ink/90 marker:font-bold marker:text-brand-600">
                 {c.questions.map((q) => (
@@ -112,8 +112,8 @@ export default async function ClassicPage({ params }) {
           <div className="card p-5 text-sm">
             <dl className="space-y-3">
               {[
-                [lang === 'uz' ? 'Mutafakkir' : 'Thinker', c.thinker],
-                [lang === 'uz' ? 'Davri' : 'Era', c.era],
+                [tx(lang, 'Mutafakkir', 'Thinker', 'Мыслитель'), c.thinker],
+                [tx(lang, 'Davri', 'Era', 'Эпоха'), c.era],
                 [t.common.language, c.originalLanguage],
               ]
                 .filter(([, v]) => v)

@@ -1,8 +1,9 @@
 import Link from 'next/link'
 import React from 'react'
 import { ArrowUpRight, BookOpen, Calendar, Clock, FileText, MapPin, Mic, PenLine, Trophy, Users } from 'lucide-react'
-import { getDict } from '@/i18n/dict'
+import { getDict, tx } from '@/i18n/dict'
 import { href } from '@/lib/links'
+import { seriesLabel } from '@/lib/research'
 import { formatDate, dayMonth, isPast } from '@/lib/format'
 import { AuthorLine, MediaImg, TopicPills, TypeLabel } from './ui'
 
@@ -10,7 +11,7 @@ const kindTone = { research: 'turquoise', article: 'lapis', curated: 'plum', bri
 
 export function PublicationKindLabel({ p, locale }) {
   const t = getDict(locale)
-  const label = p.kind === 'research' && p.series ? (p.series === 'national-statehood' ? t.labels.statehood : p.series === 'islamic-liberal-democracy' ? t.labels.ild : t.kinds.research) : t.kinds[p.kind]
+  const label = p.kind === 'research' ? seriesLabel(t, p.series) ?? t.kinds.research : t.kinds[p.kind]
   return <TypeLabel tone={kindTone[p.kind]}>{label}</TypeLabel>
 }
 
@@ -250,7 +251,7 @@ export function CompetitionCard({ c, locale }) {
         <p className="mt-2 line-clamp-3 text-[15px] text-muted">{c.prompt}</p>
         <div className="mt-auto flex items-center gap-2 pt-4 text-sm font-semibold text-brand-700">
           {state === 'closed' ? <Trophy className="h-4 w-4 text-gold-500" /> : <PenLine className="h-4 w-4" />}
-          {state === 'closed' ? `${c.winners?.length} ${locale === 'uz' ? 'gʻolib' : 'winners'}` : `${c.minWords}–${c.maxWords} ${t.common.words}`}
+          {state === 'closed' ? `${c.winners?.length} ${tx(locale, 'gʻolib', 'winners', 'победителей')}` : `${c.minWords}–${c.maxWords} ${t.common.words}`}
         </div>
       </div>
     </article>
@@ -273,3 +274,69 @@ export function LibraryTile({ title, desc, href: link, count, icon: Icon, tone }
 }
 
 export { TopicPills, BookOpen }
+
+
+/** Reading Club meeting: book cover, what we read, when and where. */
+export function MeetingCard({ m, locale }) {
+  const t = getDict(locale)
+  const past = isPast(m.date)
+  return (
+    <article className="card flex gap-5 p-5">
+      <div className="w-[96px] shrink-0 sm:w-[110px]">
+        <div className="overflow-hidden rounded-[3px_8px_8px_3px] shadow-[4px_6px_14px_-6px_rgba(5,38,24,0.45)]">
+          <MediaImg media={m.cover} className="aspect-[2/3] w-full" sizes="120px" alt={m.bookTitle || m.title} />
+        </div>
+      </div>
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-center gap-2">
+          <TypeLabel tone={past ? 'lapis' : 'gold'}>{past ? t.common.past : t.common.upcoming}</TypeLabel>
+          <span className="inline-flex items-center gap-1 text-xs text-muted">
+            <Calendar className="h-3.5 w-3.5" /> {formatDate(m.date, locale, { time: !past })}
+          </span>
+        </div>
+        <h3 className="mt-1 font-display text-lg font-bold leading-snug text-brand-900">{m.title}</h3>
+        {(m.bookTitle || m.bookAuthor) && (
+          <p className="mt-0.5 text-sm text-muted">
+            {m.bookTitle}
+            {m.bookAuthor ? ` — ${m.bookAuthor}` : ''}
+          </p>
+        )}
+        {m.reading && (
+          <p className="mt-2 text-sm">
+            <span className="font-semibold text-brand-800">{t.common.reading}:</span> {m.reading}
+          </p>
+        )}
+        <p className="mt-1 inline-flex items-center gap-1 text-xs text-muted">
+          <MapPin className="h-3.5 w-3.5" /> {m.format ? t.formats[m.format] : ''} {m.location ? `· ${m.location}` : ''}
+        </p>
+        {m.description && <p className="mt-2 line-clamp-3 text-[15px] text-ink/85">{m.description}</p>}
+        {!past && m.joinUrl && (
+          <a href={m.joinUrl} target="_blank" rel="noreferrer" className="btn-gold mt-3">
+            {t.common.join}
+          </a>
+        )}
+      </div>
+    </article>
+  )
+}
+
+/** Virtual Tour stop: picture with place name. */
+export function TourCard({ s, locale, compact = false }) {
+  return (
+    <article className="group relative overflow-hidden rounded-xl bg-brand-900">
+      <MediaImg media={s.cover} className={`${compact ? 'aspect-[4/3]' : 'aspect-[16/10]'} w-full transition duration-500 group-hover:scale-[1.04]`} sizes={compact ? '(min-width: 1024px) 20vw, 50vw' : '(min-width: 1024px) 33vw, 100vw'} alt={s.title} />
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950 via-brand-950/80 to-transparent p-4 pt-12">
+        <div className="eyebrow text-gold-300">
+          {s.place}
+          {!compact && s.era ? ` · ${s.era}` : ''}
+        </div>
+        <h3 className={`mt-1 font-display font-bold leading-snug text-white ${compact ? 'text-base' : 'text-xl'}`}>
+          <Link href={href.tourStop(locale, s)} className="after:absolute after:inset-0">
+            {s.title}
+          </Link>
+        </h3>
+        {!compact && s.summary && <p className="mt-1 line-clamp-2 text-sm text-brand-100">{s.summary}</p>}
+      </div>
+    </article>
+  )
+}

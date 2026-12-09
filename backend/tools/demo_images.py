@@ -9,6 +9,7 @@ Fonts used: "Source Serif 4" and "Inter" (install them on the computer first).
 Real photos and covers replace these images through the admin panel.
 """
 
+import base64
 import io
 import json
 import math
@@ -25,6 +26,7 @@ sys.path.insert(0, str(BACKEND))
 from app.utils import slugify  # noqa: E402
 
 DATA = BACKEND / "app" / "seed_data"
+LOGO = BACKEND.parent / "public" / "images" / "logo.jpg"  # the project's logo (from the Telegram channel)
 OUT = BACKEND / "seed-assets"
 
 PALETTE = {
@@ -227,6 +229,45 @@ def medallion(name, initials, era, bg, seed=None) -> str:
     )
 
 
+def person_placeholder(bg=P["green800"]) -> str:
+    """Neutral silhouette for team members whose real photo has not been added yet."""
+    return svg(
+        400, 400,
+        f'<rect width="400" height="400" fill="{bg}"/>{star_grid(400, 400, 100, P["gold"], 0.14, 1.2)}'
+        f'<circle cx="200" cy="200" r="120" fill="{bg}" stroke="{P["gold"]}" stroke-width="4"/>'
+        f'<circle cx="200" cy="170" r="42" fill="{P["ivory"]}" opacity="0.85"/>'
+        f'<path d="M122 280 Q122 220 200 220 Q278 220 278 280 Z" fill="{P["ivory"]}" opacity="0.85"/>',
+    )
+
+
+def logo_slide() -> str:
+    """First slide of the home page slideshow: the logo on white."""
+    data = base64.b64encode(LOGO.read_bytes()).decode()
+    return svg(
+        1600, 600,
+        f'<rect width="1600" height="600" fill="#FFFBFA"/>'  # same off-white as the logo's own background
+        f'<image x="250" y="70" width="460" height="460" href="data:image/jpeg;base64,{data}"/>'
+        f'<text x="790" y="270" font-family="{SERIF}" font-size="76" font-weight="700" fill="{P["green800"]}">Al-Forob avlodidan</text>'
+        f'<line x1="794" y1="305" x2="1000" y2="305" stroke="{P["gold"]}" stroke-width="5"/>'
+        f'<text x="792" y="365" font-family="{SANS}" font-size="30" font-weight="600" fill="{P["green700"]}">Siyosiy falsafa · Siyosatshunoslik</text>'
+        f'<text x="792" y="410" font-family="{SANS}" font-size="30" font-weight="600" fill="{P["green700"]}">Milliy maʼnaviyat va madaniyat</text>',
+    )
+
+
+def placeholder_slide(label: str, number: int) -> str:
+    """Stand-in for a slideshow photo the client still has to provide; says so on the picture."""
+    bg = [P["green800"], P["turquoiseDark"], P["terracottaDark"], P["plum"], P["green700"], P["green600"], P["green900"]][number % 7]
+    return svg(
+        1600, 600,
+        f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{bg}"/>'
+        f'<stop offset="1" stop-color="{P["green950"]}"/></linearGradient></defs>'
+        f'<rect width="1600" height="600" fill="url(#g)"/>{arches(1600, 600, 8, P["gold"], 0.22)}'
+        f'<text x="800" y="270" text-anchor="middle" font-family="{SERIF}" font-size="64" font-weight="700" fill="{P["ivory"]}">{esc(label)}</text>'
+        f'<text x="800" y="340" text-anchor="middle" font-family="{SANS}" font-size="28" font-weight="600" fill="{P["goldLight"]}">'
+        f'Namuna slayd {number} — mijoz rasmi admin paneldan yuklanadi</text>',
+    )
+
+
 AVATAR_COLOURS = [P["green700"], P["turquoiseDark"], P["terracottaDark"], P["plum"], P["green600"], P["green800"]]
 
 
@@ -257,6 +298,8 @@ COURSE_STYLE = {  # code -> (colour, motif)
     "ECON-101": (P["terracottaDark"], "rings"),
     "ECON-102": (P["turquoiseDark"], "stars"),
     "GOV-201": (P["green800"], "stars"),
+    "NAT-101": (P["green600"], "arches"),
+    "NAT-102": (P["terracottaDark"], "arches"),
 }
 
 CLASSIC_COLOUR = {  # old blue backgrounds -> green
@@ -266,10 +309,14 @@ CLASSIC_COLOUR = {  # old blue backgrounds -> green
 
 
 def publication_style(p):
-    if p["kind"] == "research" and p.get("series") == "islamic-liberal-democracy":
-        return P["turquoiseDark"], "stars", "Islamic Liberal Democracy"
+    series = {
+        "national-statehood": (P["terracottaDark"], "arches", "Milliy davlatchiligimiz"),
+        "national-spirituality": (P["green700"], "stars", "Milliy maʼnaviyatimiz"),
+        "national-culture": (P["turquoiseDark"], "arches", "Milliy madaniyatimiz"),
+        "economic-models": (P["green800"], "columns", "Iqtisodiy taraqqiyot modellari"),
+    }
     if p["kind"] == "research":
-        return P["terracottaDark"], "arches", "Milliy davlatchilik"
+        return series.get(p.get("series"), (P["green700"], None, "Tadqiqot"))
     if p["kind"] == "curated":
         return P["plum"], "rings", "Xalqaro jurnallar"
     if p["kind"] == "brief":
@@ -292,7 +339,8 @@ def main() -> None:
 
     people = load("people")
     for a in people["authors"]:
-        put(f"author-{a['key']}", avatar(re.sub(r"^(Dr\.|Prof\.)\s", "", a["name"])))
+        art = person_placeholder() if a.get("placeholder") else avatar(re.sub(r"^(Dr\.|Prof\.)\s", "", a["name"]))
+        put(f"author-{a['key']}", art)
 
     library = load("library")
     for b in library["books"]:
@@ -318,7 +366,17 @@ def main() -> None:
         for w in c["winners"]:
             put(f"winner-{slugify(w['name'])}", avatar(w["name"]))
 
+    extra = load("extras")
+    for i, sl in enumerate(extra["slides"]):
+        put(sl["image"], logo_slide() if i == 0 else placeholder_slide(sl["label"], i + 1))
+    for t in extra["tour"]:
+        put(f"tour-{t['slug']}", wide_cover(t["slug"], r_tour_colour(t["slug"]), motif=random.Random(t["slug"]).choice(["arches", "stars"]), label=t["place"]))
+
     print(f"{count} images written to {OUT}")
+
+
+def r_tour_colour(seed: str) -> str:
+    return random.Random(seed + "c").choice([P["green700"], P["turquoiseDark"], P["terracottaDark"], P["green800"], P["plum"]])
 
 
 if __name__ == "__main__":

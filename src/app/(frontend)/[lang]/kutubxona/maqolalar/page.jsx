@@ -1,5 +1,5 @@
 import React from 'react'
-import { getDict } from '@/i18n/dict'
+import { getDict, tx } from '@/i18n/dict'
 import { href } from '@/lib/links'
 import { PageHero } from '@/components/ui'
 import { PublicationList } from '@/components/PublicationList'
@@ -17,11 +17,9 @@ export default async function ArticlesPage({ params, searchParams }) {
     <>
       <PageHero
         eyebrow={`${t.nav.library} · III`}
-        title={lang === 'uz' ? 'Ilmiy maqolalar va tadqiqotlar repozitoriysi' : 'Research Papers & Articles'}
+        title={tx(lang, 'Ilmiy maqolalar va tadqiqotlar repozitoriysi', 'Research Papers & Articles', 'Научные статьи и исследования')}
         intro={
-          lang === 'uz'
-            ? 'Hamkor tadqiqotchilar, mentorlar va mualliflarimizning maqolalari hamda xalqaro jurnallardan saralab olingan tahliliy maqolalar. Muallif, yil va mavzu boʻyicha saralang.'
-            : 'Papers by partner researchers, mentors and our authors, plus selected analytical articles from international journals. Filter by author, year and topic.'
+          tx(lang, 'Hamkor tadqiqotchilar, mentorlar va mualliflarimizning maqolalari hamda xalqaro jurnallardan saralab olingan tahliliy maqolalar. Muallif, yil va mavzu boʻyicha saralang.', 'Papers by partner researchers, mentors and our authors, plus selected analytical articles from international journals. Filter by author, year and topic.', 'Статьи партнёров-исследователей, менторов и наших авторов, а также избранные аналитические статьи из международных журналов. Фильтр по автору, году и теме.')
         }
         crumbs={[{ label: t.nav.library, href: href.library(lang) }, { label: t.labels.articles }]}
       />

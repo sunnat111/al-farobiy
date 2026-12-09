@@ -1,7 +1,7 @@
 """
 Read-only REST endpoints the website uses.
 
-  GET /api/{collection}?locale=uz&sort=-publishedDate&limit=10&kind=research,brief&topic=3
+  GET /api/{collection}?locale=uz   (locale: uz, en or ru)&sort=-publishedDate&limit=10&kind=research,brief&topic=3
   GET /api/{collection}/{slug}?locale=en
   GET /api/globals/{site-settings|home-page|about-page}?locale=uz
   GET /api/stats
@@ -83,6 +83,14 @@ COLLECTIONS: dict[str, Collection] = {
         m.Competition, s.competition, {"deadline": m.Competition.deadline, "number": m.Competition.number}, "-deadline",
         filters={"topic": _has_topic(m.Competition.topics), "author": _has_author(m.Competition.judges)},
     ),
+    "reading-club": Collection(
+        m.ReadingClubMeeting, s.meeting, {"date": m.ReadingClubMeeting.date}, "date",
+        filters={"featured": lambda v: m.ReadingClubMeeting.featured.is_(v == "1")},
+    ),
+    "tour": Collection(
+        m.TourStop, s.tour_stop, {"order": m.TourStop.order, "title": m.TourStop.title}, "order",
+        filters={"featured": lambda v: m.TourStop.featured.is_(v == "1")},
+    ),
     "topics": Collection(m.Topic, s.topic, {"order": m.Topic.order}, "order", published_only=False),
     "authors": Collection(m.Author, s.author, {"order": m.Author.order, "name": m.Author.name}, "order", published_only=False),
 }
@@ -102,7 +110,7 @@ def _base_query(col: Collection):
 
 
 def _locale(locale: str) -> str:
-    return "en" if locale == "en" else "uz"
+    return locale if locale in ("en", "ru") else "uz"
 
 
 @router.get("/stats")
@@ -120,6 +128,8 @@ def stats(db: DbSession = Depends(get_db)):
         "articles": n(m.Publication, m.Publication.kind.in_(["article", "curated"])),
         "briefs": n(m.Publication, m.Publication.kind == "brief"),
         "competitions": n(m.Competition),
+        "readingClub": n(m.ReadingClubMeeting),
+        "tourStops": n(m.TourStop),
     }
 
 
@@ -138,6 +148,10 @@ def get_global(name: str, locale: str = "uz", db: DbSession = Depends(get_db)):
     row = db.scalar(select(model).limit(1))
     if row is None:
         raise HTTPException(404, "Not set up yet — run the seed script")
+    if name == "home-page":  # the slideshow and quote banners belong to the home page
+        slides = db.scalars(select(m.HeroSlide).where(m.HeroSlide.active.is_(True)).order_by(m.HeroSlide.order, m.HeroSlide.id)).all()
+        quotes = db.scalars(select(m.Quote).where(m.Quote.active.is_(True)).order_by(m.Quote.order, m.Quote.id)).all()
+        return serializer(row, _locale(locale), slides, quotes)
     return serializer(row, _locale(locale))
 
 

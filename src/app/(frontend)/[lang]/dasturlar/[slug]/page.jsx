@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import React from 'react'
 import { BookOpen, CheckCircle2, Clock, GraduationCap, ListChecks, PlayCircle } from 'lucide-react'
-import { getDict } from '@/i18n/dict'
+import { getDict, tx } from '@/i18n/dict'
 import { getBySlug } from '@/lib/api'
 import { href, hrefFor } from '@/lib/links'
 import { mediaUrl } from '@/lib/media'
@@ -55,12 +55,12 @@ export default async function CoursePage({ params }) {
             </span>
             {quiz.length > 0 && (
               <span className="inline-flex items-center gap-2">
-                <ListChecks className="h-4 w-4 text-gold-300" /> {quiz.length} {lang === 'uz' ? 'test savoli' : 'quiz questions'}
+                <ListChecks className="h-4 w-4 text-gold-300" /> {quiz.length} {tx(lang, 'test savoli', 'quiz questions', 'вопросов теста')}
               </span>
             )}
           </div>
           <a href="#darslar" className="btn-gold mt-7">
-            <GraduationCap className="h-4 w-4" /> {lang === 'uz' ? 'Kursni boshlash' : 'Start the course'}
+            <GraduationCap className="h-4 w-4" /> {tx(lang, 'Kursni boshlash', 'Start the course', 'Начать курс')}
           </a>
         </div>
       </section>
@@ -70,7 +70,7 @@ export default async function CoursePage({ params }) {
           {c.summary && <p className="font-display text-xl leading-relaxed text-brand-900">{c.summary}</p>}
           {c.outcomes && c.outcomes.length > 0 && (
             <div className="mt-8 rounded-2xl border border-line bg-white p-6">
-              <h2 className="font-display text-xl font-bold text-brand-900">{lang === 'uz' ? 'Kurs yakunida siz:' : 'By the end you will:'}</h2>
+              <h2 className="font-display text-xl font-bold text-brand-900">{tx(lang, 'Kurs yakunida siz:', 'By the end you will:', 'По итогам курса вы:')}</h2>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                 {c.outcomes.map((o) => (
                   <li key={o.id} className="flex gap-2.5 text-[15px]">
@@ -85,7 +85,7 @@ export default async function CoursePage({ params }) {
           </div>
 
           <h2 id="darslar" className="mt-12 scroll-mt-28 font-display text-2xl font-bold text-brand-900">
-            {lang === 'uz' ? 'Darslar' : 'Lessons'}
+            {tx(lang, 'Darslar', 'Lessons', 'Уроки')}
           </h2>
           <ol className="mt-5 space-y-3">
             {lessons.map((l, i) => {
@@ -108,7 +108,7 @@ export default async function CoursePage({ params }) {
                         </div>
                       ) : (
                         <div className="mb-5 flex items-center gap-2 rounded-lg bg-sand px-4 py-3 text-sm text-muted">
-                          <PlayCircle className="h-4 w-4" /> {lang === 'uz' ? 'Video dars admin paneldan YouTube havolasi qoʻshilganda shu yerda chiqadi.' : 'The video appears here once a YouTube link is added in the admin panel.'}
+                          <PlayCircle className="h-4 w-4" /> {tx(lang, 'Video dars admin paneldan YouTube havolasi qoʻshilganda shu yerda chiqadi.', 'The video appears here once a YouTube link is added in the admin panel.', 'Видео появится здесь после добавления ссылки на YouTube в админ-панели.')}
                         </div>
                       )}
                       <RichText data={l.content} className="reader-sans" />
@@ -122,10 +122,10 @@ export default async function CoursePage({ params }) {
           {quiz.length > 0 && (
             <>
               <h2 id="test" className="mt-14 scroll-mt-28 font-display text-2xl font-bold text-brand-900">
-                {lang === 'uz' ? 'Oʻz-oʻzini tekshirish' : 'Self-check quiz'}
+                {tx(lang, 'Oʻz-oʻzini tekshirish', 'Self-check quiz', 'Тест для самопроверки')}
               </h2>
               <div className="mt-5">
-                <Quiz questions={quiz} labels={{ check: lang === 'uz' ? 'Javoblarni tekshirish' : 'Check answers', retry: lang === 'uz' ? 'Qayta urinish' : 'Try again', score: lang === 'uz' ? 'Natija' : 'Score' }} />
+                <Quiz questions={quiz} labels={{ check: tx(lang, 'Javoblarni tekshirish', 'Check answers', 'Проверить ответы'), retry: tx(lang, 'Qayta urinish', 'Try again', 'Попробовать снова'), score: tx(lang, 'Natija', 'Score', 'Результат') }} />
               </div>
             </>
           )}
@@ -133,7 +133,7 @@ export default async function CoursePage({ params }) {
 
         <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
           <div className="card p-5">
-            <h3 className="eyebrow text-gold-600">{lang === 'uz' ? 'Oʻqituvchilar' : 'Instructors'}</h3>
+            <h3 className="eyebrow text-gold-600">{tx(lang, 'Oʻqituvchilar', 'Instructors', 'Преподаватели')}</h3>
             <ul className="mt-4 space-y-4">
               {instructors.map((a) => (
                 <li key={a.id} className="flex items-center gap-3">
@@ -150,7 +150,7 @@ export default async function CoursePage({ params }) {
           </div>
           {readings.length > 0 && (
             <div className="card p-5">
-              <h3 className="eyebrow text-gold-600">{lang === 'uz' ? 'Adabiyotlar' : 'Readings'}</h3>
+              <h3 className="eyebrow text-gold-600">{tx(lang, 'Adabiyotlar', 'Readings', 'Литература')}</h3>
               <ul className="mt-3 divide-y divide-line">
                 {readings.map((r) => {
                   const d = r.value

@@ -25,8 +25,8 @@ def setup_admin(app: FastAPI) -> Admin:
         title="AL-FOROB admin",
         base_url="/admin",
         templates_dir=str(TEMPLATES),
-        logo_url="/static/logo.svg",
-        favicon_url="/static/favicon.svg",
+        logo_url="/static/logo.png",
+        favicon_url="/static/favicon.png",
         authentication_backend=AdminAuth(secret_key=SECRET_KEY),
         i18n_config=I18nConfig(default_locale="uz", language_header_name=None, language_cookie_name=None),
     )

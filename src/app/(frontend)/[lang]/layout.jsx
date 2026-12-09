@@ -25,9 +25,9 @@ export async function generateMetadata({ params }) {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'),
     title: { default: `${s.siteName} — ${s.tagline ?? ''}`, template: `%s · ${s.siteName}` },
     description: s.description ?? undefined,
-    icons: { icon: withBase('/favicon.svg') },
-    alternates: { languages: { uz: withBase('/uz'), en: withBase('/en') } },
-    openGraph: { siteName: s.siteName, type: 'website', locale: lang === 'uz' ? 'uz_UZ' : 'en_US' },
+    icons: { icon: withBase('/images/favicon-32.png'), apple: withBase('/images/apple-touch-icon.png') },
+    alternates: { languages: { uz: withBase('/uz'), en: withBase('/en'), ru: withBase('/ru') } },
+    openGraph: { siteName: s.siteName, type: 'website', locale: { uz: 'uz_UZ', en: 'en_US', ru: 'ru_RU' }[lang] },
   }
 }
 

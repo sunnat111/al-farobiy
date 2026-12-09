@@ -89,7 +89,7 @@
       "slug": "demokratiya-va-anana",
       "title": "Demokratiya va anʼana: ular bir-biriga ziddmi?",
       "question": "Milliy va diniy qadriyatlar demokratik institutlar bilan qanday uygʻunlashadi?",
-      "summary": "Islomiy liberal demokratiya loyihasi doirasidagi birinchi ochiq muhokama.",
+      "summary": "Milliy qadriyatlar va zamonaviy jamiyat mavzusidagi birinchi ochiq muhokama.",
       "takeaways": [
         "Anʼana va demokratiya oʻrtasidagi munosabat institutlar dizayniga bogʻliq",
         "Mahalla — milliy fuqarolik jamiyatining salohiyatli instituti",
@@ -178,7 +178,7 @@
       "winners": [
         {
           "place": "1",
-          "name": "Shahzoda Ortiqova",
+          "name": "Namuna gʻolib 1",
           "age": 17,
           "school": "Akademik litsey, 2-kurs",
           "region": "Samarqand viloyati",
@@ -188,7 +188,7 @@
         },
         {
           "place": "2",
-          "name": "Javohir Sobirov",
+          "name": "Namuna gʻolib 2",
           "age": 19,
           "school": "Universitet, 1-kurs",
           "region": "Toshkent shahri",
@@ -197,7 +197,7 @@
         },
         {
           "place": "3",
-          "name": "Nilufar Ahmedova",
+          "name": "Namuna gʻolib 3",
           "age": 16,
           "school": "Umumtaʼlim maktabi, 10-sinf",
           "region": "Qashqadaryo viloyati",
@@ -229,7 +229,7 @@
       "winners": [
         {
           "place": "1",
-          "name": "Madina Xolmatova",
+          "name": "Namuna gʻolib 4",
           "age": 20,
           "school": "Universitet, 2-kurs",
           "region": "Qoraqalpogʻiston Respublikasi",
@@ -239,7 +239,7 @@
         },
         {
           "place": "2",
-          "name": "Bekzod Yoʻldoshev",
+          "name": "Namuna gʻolib 5",
           "age": 18,
           "school": "Akademik litsey, 2-kurs",
           "region": "Andijon viloyati",
@@ -248,7 +248,7 @@
         },
         {
           "place": "3",
-          "name": "Sevinch Murodova",
+          "name": "Namuna gʻolib 6",
           "age": 15,
           "school": "Umumtaʼlim maktabi, 9-sinf",
           "region": "Navoiy viloyati",
@@ -257,7 +257,7 @@
         },
         {
           "place": "special",
-          "name": "Islom Qodirov",
+          "name": "Namuna gʻolib 7",
           "age": 17,
           "school": "Akademik litsey",
           "region": "Fargʻona viloyati",

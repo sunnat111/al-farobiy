@@ -67,7 +67,7 @@ function outFile(urlPath) {
 }
 
 async function crawl() {
-  const queue = [`${BASE}/uz`, `${BASE}/en`]
+  const queue = [`${BASE}/uz`, `${BASE}/en`, `${BASE}/ru`]
   const seen = new Set(queue)
   let count = 0
   while (queue.length) {

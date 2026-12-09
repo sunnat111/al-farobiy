@@ -8,7 +8,7 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import React, { useEffect, useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
-import { getDict } from '@/i18n/dict'
+import { getDict, tx } from '@/i18n/dict'
 import { BookCard, PaperCard } from './cards'
 import { Empty, TypeLabel } from './ui'
 import { FilterSelect, QueryLink } from './interactive'
@@ -78,7 +78,7 @@ export function BookBrowser({ books, topics, locale, initial }) {
           <form className="block">
             {bolim && <input type="hidden" name="bolim" value={bolim} />}
             <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-muted">{t.common.search}</span>
-            <input key={text} name="q" defaultValue={text} placeholder={locale === 'uz' ? 'Nomi yoki muallif…' : 'Title or author…'} className="field py-2" />
+            <input key={text} name="q" defaultValue={text} placeholder={tx(locale, 'Nomi yoki muallif…', 'Title or author…', 'Название или автор…')} className="field py-2" />
           </form>
           <FilterSelect name="mavzu" label={t.common.topic} value={mavzu} options={[{ value: '', label: t.common.all }, ...topics.map((tp) => ({ value: tp.slug ?? '', label: tp.title }))]} />
           <FilterSelect name="davr" label={t.common.year} value={davr} options={[{ value: '', label: t.common.all }, ...decades.map(({ value, label }) => ({ value, label }))]} />
@@ -87,9 +87,9 @@ export function BookBrowser({ books, topics, locale, initial }) {
             label={t.common.filter}
             value={tartib}
             options={[
-              { value: '', label: locale === 'uz' ? 'Alifbo boʻyicha' : 'A–Z' },
-              { value: 'yil', label: locale === 'uz' ? 'Eng yangi' : 'Newest' },
-              { value: 'eski', label: locale === 'uz' ? 'Eng eski' : 'Oldest' },
+              { value: '', label: tx(locale, 'Alifbo boʻyicha', 'A–Z', 'По алфавиту') },
+              { value: 'yil', label: tx(locale, 'Eng yangi', 'Newest', 'Сначала новые') },
+              { value: 'eski', label: tx(locale, 'Eng eski', 'Oldest', 'Сначала старые') },
             ]}
           />
           {(text || mavzu || davr || bolim || tartib) && (
@@ -161,10 +161,10 @@ export function PublicationBrowser({
       <aside className="space-y-4">
         <form>
           <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-muted">{t.common.search}</span>
-          <input key={text} name="q" defaultValue={text} className="field py-2" placeholder={locale === 'uz' ? 'Sarlavha yoki muallif…' : 'Title or author…'} />
+          <input key={text} name="q" defaultValue={text} className="field py-2" placeholder={tx(locale, 'Sarlavha yoki muallif…', 'Title or author…', 'Название или автор…')} />
         </form>
         {showKindFilter && (
-          <FilterSelect name="tur" label={locale === 'uz' ? 'Turi' : 'Type'} value={tur} options={[{ value: '', label: t.common.all }, ...kinds.map((k) => ({ value: k, label: t.kinds[k] }))]} />
+          <FilterSelect name="tur" label={tx(locale, 'Turi', 'Type', 'Тип')} value={tur} options={[{ value: '', label: t.common.all }, ...kinds.map((k) => ({ value: k, label: t.kinds[k] }))]} />
         )}
         <FilterSelect name="muallif" label={t.common.author} value={muallif} options={[{ value: '', label: t.common.all }, ...authors.map(([value, label]) => ({ value, label }))]} />
         <FilterSelect name="yil" label={t.common.year} value={yil} options={[{ value: '', label: t.common.all }, ...years.map((y) => ({ value: String(y), label: String(y) }))]} />

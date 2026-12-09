@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import React from 'react'
 import { Award, Trophy } from 'lucide-react'
-import { getDict } from '@/i18n/dict'
+import { getDict, tx } from '@/i18n/dict'
 import { list } from '@/lib/api'
 import { href } from '@/lib/links'
 import { RichText } from '@/components/RichText'
@@ -23,7 +23,7 @@ export default async function HallOfFame({ params }) {
     <>
       <PageHero
         eyebrow={t.nav.competitions}
-        title={lang === 'uz' ? 'Shon-sharaf zali' : 'Hall of Fame'}
+        title={tx(lang, 'Shon-sharaf zali', 'Hall of Fame', 'Зал славы')}
         intro={t.navDesc.hallOfFame}
         crumbs={[{ label: t.nav.competitions, href: href.competitions(lang) }, { label: t.labels.hallOfFame }]}
       />
@@ -61,7 +61,7 @@ export default async function HallOfFame({ params }) {
         </section>
       )}
       <section className="container-x pb-6">
-        <h2 className="mb-6 font-display text-2xl font-bold text-brand-900">{lang === 'uz' ? 'Barcha gʻoliblar' : 'All winners'}</h2>
+        <h2 className="mb-6 font-display text-2xl font-bold text-brand-900">{tx(lang, 'Barcha gʻoliblar', 'All winners', 'Все победители')}</h2>
         {withWinners.length ? (
           <div className="space-y-8">
             {withWinners.map((c) => (

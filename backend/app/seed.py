@@ -78,10 +78,11 @@ def run() -> None:
 
     # topics & authors -----------------------------------------------------------
     people = load("people")
+    extra = load("extras")
     topics = {}
     for i, t in enumerate(people["topics"]):
         topics[t["slug"]] = m.Topic(
-            slug=t["slug"], title=t["uz"], title_en=t["en"], description=t["desc"], color=t["color"], icon=t["icon"], order=i + 1
+            slug=t["slug"], title=t["uz"], title_en=t["en"], title_ru=extra["topics_ru"].get(t["slug"]), description=t["desc"], color=t["color"], icon=t["icon"], order=i + 1
         )
     db.add_all(topics.values())
 
@@ -217,33 +218,64 @@ def run() -> None:
     db.add(m.Proposal(topic="Iqlim oʻzgarishi va Orol muammosi: yoshlar nima qila oladi?", description="Namuna taklif.", name="Namuna", contact="@namuna", region="Nukus"))
 
     # settings pages ------------------------------------------------------------------------
-    st = hub["settings"]
+    st, sx = hub["settings"], extra["settings"]
+    ru_months = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
     db.add(m.SiteSettings(
         site_name="AL-FOROB AVLODIDAN", tagline=st["tagline"], tagline_en="A home for knowledge, critical thinking and heritage",
-        description=st["description"], announcement_enabled=True, announcement_text=f"12-haftalik insho tanlovi davom etmoqda — topshirish muddati {uz_day_month(current.deadline)}",
-        announcement_text_en=f"Weekly essay competition #12 is open — deadline {current.deadline.day} {current.deadline:%B}", announcement_link="/uz/musobaqalar",
-        email="info@alforob.uz", phone="+998 00 000 00 00", address="Toshkent, Oʻzbekiston",
-        telegram_channel="https://t.me/alforob_avlodidan", telegram_group="https://t.me/alforob_hub",
-        instagram="https://instagram.com/alforob_avlodidan", youtube="https://youtube.com/@alforob_avlodidan",
-        hub_question=st["hubQuestion"], hub_question_context=st["hubQuestionContext"], hub_rules=lines(st["hubRules"]),
+        tagline_ru=sx["tagline_ru"], description=st["description"], description_ru=sx["description_ru"], announcement_enabled=True,
+        announcement_text=f"12-haftalik insho tanlovi davom etmoqda — topshirish muddati {uz_day_month(current.deadline)}",
+        announcement_text_en=f"Weekly essay competition #12 is open — deadline {current.deadline.day} {current.deadline:%B}",
+        announcement_text_ru=f"Открыт еженедельный конкурс эссе №12 — приём до {current.deadline.day} {ru_months[current.deadline.month - 1]}",
+        announcement_link="/uz/musobaqalar",
+        email="info@alforob.uz", phone="+998 00 000 00 00", address="Toshkent, Oʻzbekiston", address_ru=sx["address_ru"],
+        telegram_channel=sx["telegram_channel"], telegram_group=sx["telegram_group"],
+        instagram=sx["instagram"], youtube=sx["youtube"],
+        hub_question=st["hubQuestion"], hub_question_ru=sx["hub_question_ru"],
+        hub_question_context=st["hubQuestionContext"], hub_question_context_ru=sx["hub_question_context_ru"],
+        hub_rules=lines(st["hubRules"]), hub_rules_ru=lines(sx["hub_rules_ru"]),
     ))
+    hr = extra["home_ru"]
     db.add(m.HomePage(
         hero_eyebrow="Forobiy merosidan — zamonaviy tafakkurga",
-        hero_eyebrow_en="From the heritage of al-Farabi to modern thought",
+        hero_eyebrow_en="From the heritage of al-Farabi to modern thought", hero_eyebrow_ru=hr["eyebrow"],
         hero_title="Yoshlar uchun siyosat, iqtisod va falsafa boʻyicha ishonchli bilim maydoni",
-        hero_title_en="A trusted place for young people to learn politics, economics and philosophy",
-        hero_highlight="ishonchli bilim", hero_highlight_en="trusted place",
-        hero_subtitle="Akademik kurslar, ochiq tadqiqotlar, raqamli kutubxona, davra suhbatlari va haftalik insho tanlovlari — barchasi bitta platformada, oʻzbek tilida va bepul.",
-        hero_subtitle_en="Courses, open research, a digital library, roundtables and weekly essay competitions — in one free platform.",
-        spotlight=pubs.get("islomiy-liberal-demokratiya-konseptual-asoslar"),
+        hero_title_en="A trusted place for young people to learn politics, economics and philosophy", hero_title_ru=hr["title"],
+        hero_highlight="ishonchli bilim", hero_highlight_en="trusted place", hero_highlight_ru=hr["highlight"],
+        hero_subtitle="Akademik kurslar, ochiq tadqiqotlar, raqamli kutubxona, kitob klubi, davra suhbatlari va haftalik insho tanlovlari — barchasi bitta platformada, oʻzbek tilida va bepul.",
+        hero_subtitle_en="Courses, open research, a digital library, a reading club, roundtables and weekly essay competitions — in one free platform.",
+        hero_subtitle_ru=hr["subtitle"],
+        spotlight=pubs.get("forobiy-fozil-shahar-tahlili"),
     ))
-    ab = hub["about"]
+    for i, sl in enumerate(extra["slides"]):
+        db.add(m.HeroSlide(order=i + 1, image=image(sl["image"]), fit=sl.get("fit", "cover"), title=None, active=True))
+    for i, q in enumerate(extra["quotes"]):
+        db.add(m.Quote(order=i + 1, **{k: v for k, v in q.items()}))
+
+    ab, mission, ax = hub["about"], extra["mission"], extra["about"]
     db.add(m.AboutPage(
-        intro=ab["intro"], manifesto=md(ab["manifesto"]), mission=ab["mission"], vision=ab["vision"],
+        intro=ab["intro"], intro_en=ax["intro_en"], intro_ru=ax["intro_ru"], manifesto=md(ab["manifesto"]),
+        mission=mission["uz"], mission_en=mission["en"], mission_ru=mission["ru"],
+        vision=ab["vision"], vision_en=ax["vision_en"], vision_ru=ax["vision_ru"],
         values=lines(f"{v['title']} | {v['text']}" for v in ab["values"]),
         faq=lines(f"{f['q']} | {f['a']}" for f in ab["faq"]),
-        team=A(["jasur", "malika", "behruz", "nodira", "rustam", "dilshod", "zarina", "sardor", "kamola"]),
+        team=A(["jasur", "malika", "behruz", "nodira", "rustam", "dilshod"]),
     ))
+
+    # reading club --------------------------------------------------------------------------
+    today = date.today()
+    for r in extra["reading_club"]:
+        when = datetime.combine(today + timedelta(days=r["days"]), datetime.min.time()).replace(hour=r["hour"])
+        db.add(m.ReadingClubMeeting(
+            slug=r["slug"], title=r["title"], title_en=r.get("title_en"), book=books.get(r.get("book")),
+            reading=r.get("reading"), reading_en=r.get("reading_en"), description=r["description"],
+            questions=lines(r["questions"]), date=when, format=r["format"], location=r.get("location"),
+            featured=r.get("featured", False),
+        ))
+
+    # virtual tour ---------------------------------------------------------------------------
+    for i, t in enumerate(extra["tour"]):
+        fields = {k: v for k, v in t.items() if k != "content"}
+        db.add(m.TourStop(order=i + 1, content=md(t["content"]), cover=image(f"tour-{t['slug']}"), **fields))
 
     db.commit()
     db.close()

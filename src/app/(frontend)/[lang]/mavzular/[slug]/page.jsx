@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import React from 'react'
-import { getDict } from '@/i18n/dict'
+import { getDict, tx } from '@/i18n/dict'
 import { getBySlug, list } from '@/lib/api'
 import { href } from '@/lib/links'
 import { BookCard, ClassicCard, CourseCard, PaperCard, SessionCard } from '@/components/cards'
@@ -41,7 +41,7 @@ export default async function TopicPage({ params }) {
             </div>
           </div>
           <p className="mt-4 text-sm font-semibold text-brand-700">
-            {total} {lang === 'uz' ? 'ta material' : 'items'}
+            {total} {tx(lang, 'ta material', 'items', 'материалов')}
           </p>
         </div>
       </section>
@@ -59,7 +59,7 @@ export default async function TopicPage({ params }) {
         )}
         {pubs.docs.length > 0 && (
           <section>
-            <SectionHeader title={lang === 'uz' ? 'Tadqiqot va maqolalar' : 'Research & articles'} align="left" />
+            <SectionHeader title={tx(lang, 'Tadqiqot va maqolalar', 'Research & articles', 'Исследования и статьи')} align="left" />
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {pubs.docs.map((p) => (
                 <PaperCard key={p.id} p={p} locale={lang} />

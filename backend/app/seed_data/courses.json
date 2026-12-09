@@ -688,5 +688,279 @@
       "the-narrow-corridor",
       "how-democracies-die"
     ]
+  },
+  {
+    "slug": "milliy-manaviyatimiz",
+    "code": "NAT-101",
+    "title": "Milliy Maʼnaviyatimiz",
+    "titleEn": "Our National Spirituality",
+    "tagline": "Milliy maʼnaviy qadriyatlar, odob-axloq va maʼrifat anʼanalari",
+    "summary": "Maʼnaviyat nima va u bugungi yoshlar hayotida qanday oʻrin tutadi? Kurs buyuk allomalar merosi, odob-axloq anʼanalari va jadid maʼrifatparvarlari gʻoyalari orqali milliy maʼnaviyatimizning ildizlari bilan tanishtiradi.",
+    "description": "Kurs milliy maʼnaviyatni yod olinadigan qoidalar toʻplami emas, balki avloddan avlodga oʻtib kelayotgan tirik meros sifatida oʻrganadi.\n\n## Kurs kimlar uchun?\nMaktab oʻquvchilari, talabalar va milliy merosga qiziquvchi barcha yoshlar uchun. Oldindan bilim talab qilinmaydi.\n\n## Qanday oʻqitiladi?\n- Har hafta bitta dars: qisqa matn, video va muhokama savollari\n- Mumtoz asarlardan parchalar va ularning sharhi\n- Kurs oxirida oʻz-oʻzini tekshirish testi",
+    "level": "beginner",
+    "duration": "6 hafta",
+    "instructors": [
+      "sardor",
+      "kamola"
+    ],
+    "topics": [
+      "meros",
+      "falsafa"
+    ],
+    "outcomes": [
+      "Maʼnaviyat, maʼrifat va qadriyat tushunchalarini farqlash",
+      "Buyuk allomalarimiz merosining asosiy gʻoyalarini bilish",
+      "Jadidlarning maʼrifatparvarlik gʻoyalarini tushuntirish",
+      "Milliy qadriyatlarni zamonaviy hayot bilan bogʻlab tahlil qilish"
+    ],
+    "lessons": [
+      {
+        "title": "Maʼnaviyat nima? Tushunchalar va manbalar",
+        "duration": "40 daq",
+        "summary": "Maʼnaviyat, maʼrifat va qadriyat tushunchalari hamda ularning manbalari.",
+        "points": [
+          "Maʼnaviyat va maʼrifat",
+          "Qadriyatlar tizimi",
+          "Oila, mahalla va maktab — tarbiya manbalari"
+        ]
+      },
+      {
+        "title": "Allomalar merosi: Imom Buxoriy, Forobiy, Beruniy, Ibn Sino",
+        "duration": "50 daq",
+        "summary": "Markaziy Osiyo allomalarining jahon ilmi va maʼnaviyatiga qoʻshgan hissasi.",
+        "points": [
+          "Imom Buxoriy va hadis ilmi",
+          "Forobiy — “ikkinchi muallim”",
+          "Beruniy va Ibn Sino — ilm va tafakkur"
+        ]
+      },
+      {
+        "title": "Odob-axloq anʼanalari: “Qutadgʻu bilig”dan “Turkiy guliston”gacha",
+        "duration": "45 daq",
+        "summary": "Yusuf Xos Hojibdan Abdulla Avloniygacha axloq va tarbiya haqidagi asarlar.",
+        "points": [
+          "Yusuf Xos Hojib va “Qutadgʻu bilig”",
+          "Navoiy asarlarida axloq",
+          "Avloniy: tarbiya — millat taqdiri"
+        ]
+      },
+      {
+        "title": "Jadidlar va maʼrifatparvarlik",
+        "duration": "50 daq",
+        "summary": "Yangi usul maktablari, milliy matbuot va teatr orqali xalqni uygʻotish harakati.",
+        "points": [
+          "Usuli savtiya maktablari",
+          "Behbudiy va milliy teatr",
+          "Munavvar qori va taʼlim islohoti"
+        ]
+      },
+      {
+        "title": "Oila, mahalla va qadriyatlar",
+        "duration": "40 daq",
+        "summary": "Kattalarga hurmat, mehr-oqibat va hashar kabi anʼanalarning jamiyatdagi oʻrni.",
+        "points": [
+          "Oila — maʼnaviyat beshigi",
+          "Mahalla va oʻzaro yordam",
+          "Mehr-oqibat va hashar"
+        ]
+      },
+      {
+        "title": "Globallashuv davrida maʼnaviy immunitet",
+        "duration": "45 daq",
+        "summary": "Axborot oqimi va turli mafkuralar sharoitida oʻz qadriyatlarini asrash.",
+        "points": [
+          "Axborot madaniyati",
+          "Tanqidiy fikrlash",
+          "Ochiqlik va oʻzlikni saqlash muvozanati"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“Qutadgʻu bilig” asarining muallifi kim?",
+        "options": [
+          "Alisher Navoiy",
+          "Yusuf Xos Hojib",
+          "Abdulla Avloniy",
+          "Zahiriddin Muhammad Bobur"
+        ],
+        "correct": 2,
+        "explanation": "“Qutadgʻu bilig” XI asrda Yusuf Xos Hojib tomonidan yozilgan."
+      },
+      {
+        "q": "“Turkiy guliston yoxud axloq” asarini kim yozgan?",
+        "options": [
+          "Mahmudxoʻja Behbudiy",
+          "Abdulla Qodiriy",
+          "Abdulla Avloniy",
+          "Choʻlpon"
+        ],
+        "correct": 3,
+        "explanation": "Asar Abdulla Avloniy tomonidan 1913-yilda yozilgan."
+      },
+      {
+        "q": "Jadidlar ochgan yangi usul maktablari qanday nomlangan?",
+        "options": [
+          "Usuli savtiya",
+          "Madrasa",
+          "Qorixona",
+          "Litsey"
+        ],
+        "correct": 1,
+        "explanation": "“Usuli savtiya” — harflarni tovush usulida oʻrgatadigan yangi usul maktablari."
+      },
+      {
+        "q": "Imom Buxoriyning eng mashhur asari qaysi?",
+        "options": [
+          "“Al-Jomeʼ as-sahih”",
+          "“Tib qonunlari”",
+          "“Hindiston”",
+          "“Boburnoma”"
+        ],
+        "correct": 1,
+        "explanation": "“Al-Jomeʼ as-sahih” — Imom Buxoriy toʻplagan eng ishonchli hadislar toʻplami."
+      }
+    ],
+    "readings": [
+      "forobiy-fozil-odamlar-shahri",
+      "nizomulmulk-siyosatnoma",
+      "lost-enlightenment-central-asias-golden-age-from-the-arab-conquest-to-tamerlane"
+    ]
+  },
+  {
+    "slug": "milliy-madaniyatimiz",
+    "code": "NAT-102",
+    "title": "Milliy Madaniyatimiz",
+    "titleEn": "Our National Culture",
+    "tagline": "Meʼmorchilik, hunarmandchilik, sanʼat va urf-odatlarimiz",
+    "summary": "Registon va Ichan qalʼadan atlas va Shashmaqomgacha — kurs oʻzbek xalqining boy madaniy merosi va uni bugun asrash yoʻllari bilan tanishtiradi.",
+    "description": "Madaniyat — xalqning oʻzligini koʻrsatadigan koʻzgu. Kursda meʼmoriy yodgorliklar, hunarmandchilik maktablari, musiqa va sanʼat, bayram va urf-odatlar, milliy oshxona kabi mavzular oʻrganiladi.\n\n## Amaliy yondashuv\nHar bir darsdan keyin “Virtual sayohat” boʻlimidagi tegishli joylar bilan tanishish tavsiya etiladi.\n\n## Natija\nKurs yakunida milliy madaniy merosni tushuntira olish va uni asrash boʻyicha oʻz takliflaringizni bera olish koʻnikmasi shakllanadi.",
+    "level": "beginner",
+    "duration": "6 hafta",
+    "instructors": [
+      "kamola",
+      "behruz"
+    ],
+    "topics": [
+      "meros"
+    ],
+    "outcomes": [
+      "Asosiy meʼmoriy yodgorliklar va ularning tarixini bilish",
+      "Hunarmandchilik maktablarini farqlash",
+      "Milliy bayram va urf-odatlarning maʼnosini tushuntirish",
+      "Madaniy merosni asrash yoʻllarini taklif qilish"
+    ],
+    "lessons": [
+      {
+        "title": "Madaniyat va milliy oʻzlik",
+        "duration": "40 daq",
+        "summary": "Madaniyat nima va u milliy oʻzlikni qanday shakllantiradi.",
+        "points": [
+          "Moddiy va nomoddiy madaniyat",
+          "Til va madaniyat",
+          "Madaniy meros tushunchasi"
+        ]
+      },
+      {
+        "title": "Meʼmoriy meros: Samarqand, Buxoro, Xiva",
+        "duration": "50 daq",
+        "summary": "Registon, Ark qalʼasi va Ichan qalʼa — shaharsozlik va meʼmorchilik durdonalari.",
+        "points": [
+          "Registon ansambli",
+          "Buxoroning tarixiy markazi",
+          "Xivadagi Ichan qalʼa"
+        ]
+      },
+      {
+        "title": "Hunarmandchilik: atlas, adras, kulolchilik, zardoʻzlik",
+        "duration": "45 daq",
+        "summary": "Hududlarning hunarmandchilik maktablari va ustoz-shogird anʼanasi.",
+        "points": [
+          "Margʻilon atlasi va adrasi",
+          "Rishton va Gʻijduvon kulolchiligi",
+          "Buxoro zardoʻzligi"
+        ]
+      },
+      {
+        "title": "Musiqa va sanʼat: Shashmaqomdan zamonaviy sanʼatgacha",
+        "duration": "45 daq",
+        "summary": "Mumtoz musiqa, xalq ogʻzaki ijodi va tasviriy sanʼat.",
+        "points": [
+          "Shashmaqom",
+          "Doston va baxshichilik",
+          "Miniatyura sanʼati"
+        ]
+      },
+      {
+        "title": "Bayramlar va urf-odatlar",
+        "duration": "40 daq",
+        "summary": "Navroʻz, toʻy marosimlari, hashar va mehmondoʻstlik anʼanalari.",
+        "points": [
+          "Navroʻz",
+          "Oilaviy marosimlar",
+          "Hashar va mehmondoʻstlik"
+        ]
+      },
+      {
+        "title": "Oʻzbek oshxonasi va dasturxon madaniyati",
+        "duration": "40 daq",
+        "summary": "Palov, non va dasturxon odobi — oshxona orqali madaniyatni tushunish.",
+        "points": [
+          "Palov madaniyati",
+          "Non va unga hurmat",
+          "Dasturxon odobi"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Shashmaqom qaysi sanʼat turiga mansub?",
+        "options": [
+          "Meʼmorchilik",
+          "Mumtoz musiqa",
+          "Kulolchilik",
+          "Miniatyura"
+        ],
+        "correct": 2,
+        "explanation": "Shashmaqom — oʻzbek va tojik mumtoz musiqasining olti maqomdan iborat turkumi."
+      },
+      {
+        "q": "Xivadagi qadimiy ichki shahar qanday ataladi?",
+        "options": [
+          "Registon",
+          "Ichan qalʼa",
+          "Ark",
+          "Oqsaroy"
+        ],
+        "correct": 2,
+        "explanation": "Ichan qalʼa — Xivaning devor bilan oʻralgan tarixiy markazi."
+      },
+      {
+        "q": "Margʻilon qaysi hunar bilan mashhur?",
+        "options": [
+          "Atlas va adras toʻqish",
+          "Zardoʻzlik",
+          "Misgarlik",
+          "Pichoqchilik"
+        ],
+        "correct": 1,
+        "explanation": "Margʻilon ipak matolar — atlas va adras toʻqish markazi."
+      },
+      {
+        "q": "Navroʻz qaysi kuni nishonlanadi?",
+        "options": [
+          "1-yanvar",
+          "21-mart",
+          "1-sentabr",
+          "8-dekabr"
+        ],
+        "correct": 2,
+        "explanation": "Navroʻz bahorgi kun-tun tengligi — 21-mart kuni nishonlanadi."
+      }
+    ],
+    "readings": [
+      "temur-tuzuklari",
+      "lost-enlightenment-central-asias-golden-age-from-the-arab-conquest-to-tamerlane"
+    ]
   }
 ]

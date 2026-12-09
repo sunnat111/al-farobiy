@@ -21,7 +21,28 @@ router = APIRouter(prefix="/api/forms", tags=["forms"])
 EMAIL = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
 
 
-def say(locale: str, uz: str, en: str) -> str:
+# Russian versions of the messages below, looked up by their English text
+RU = {
+    "An essay with this email was already submitted to this competition.": "С этого email уже отправлено эссе на этот конкурс.",
+    "Enter a contact": "Укажите контакт",
+    "Enter a subject": "Укажите тему",
+    "Enter a title": "Укажите заголовок",
+    "Enter a topic": "Укажите тему",
+    "Enter your name": "Укажите имя",
+    "Invalid email": "Неверный email",
+    "Message is too short": "Сообщение слишком короткое",
+    "Please accept the rules": "Подтвердите согласие с правилами",
+    "Please check the form.": "Проверьте форму.",
+    "Thank you! Your essay has been received. Results will be announced on the competition page.": "Спасибо! Ваше эссе принято. Результаты будут объявлены на странице конкурса.",
+    "Thank you! Your proposal was sent to the team.": "Спасибо! Ваше предложение отправлено команде.",
+    "This competition is no longer accepting essays.": "Приём эссе на этот конкурс завершён.",
+    "Your message was sent. We will reply soon!": "Сообщение отправлено. Мы скоро ответим!",
+}
+
+
+def say(locale: str, uz: str, en: str, ru: str | None = None) -> str:
+    if locale == "ru":
+        return ru or RU.get(en, en)
     return en if locale == "en" else uz
 
 
@@ -76,6 +97,7 @@ def submit_essay(data: EssayIn, db: DbSession = Depends(get_db)):
             L,
             f"Insho {comp.min_words}–{comp.max_words} soʻz boʻlishi kerak (hozir {words}).",
             f"Essay must be {comp.min_words}–{comp.max_words} words (now {words}).",
+            f"Эссе должно быть {comp.min_words}–{comp.max_words} слов (сейчас {words}).",
         )
     if errors:
         return result(False, say(L, "Formani tekshiring.", "Please check the form."), errors)

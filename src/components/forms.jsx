@@ -4,8 +4,9 @@ import React, { useActionState, useState } from 'react'
 import { CheckCircle2, Send } from 'lucide-react'
 import { submitEssay, submitMessage, submitProposal } from '@/app/(frontend)/actions'
 import { STATIC_DEMO } from '@/lib/site'
+import { tx } from '@/i18n/dict'
 
-const L = (locale, uz, en) => (locale === 'en' ? en : uz)
+const L = (locale, uz, en, ru) => tx(locale, uz, en, ru)
 
 /** In the read-only GitHub Pages snapshot there is no server, so forms explain that instead of sending. */
 const demoAction = (locale) => async () => ({
@@ -68,35 +69,35 @@ export function EssayForm({ locale, competitionId, minWords, maxWords }) {
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="competition" value={competitionId} />
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field name="fullName" label={L(locale, 'Ism-familiya *', 'Full name *')} error={e.fullName}>
+        <Field name="fullName" label={L(locale, 'Ism-familiya *', 'Full name *', 'Имя и фамилия *')} error={e.fullName}>
           <input id="fullName" name="fullName" className="field" required />
         </Field>
-        <Field name="age" label={L(locale, 'Yoshingiz', 'Age')}>
+        <Field name="age" label={L(locale, 'Yoshingiz', 'Age', 'Возраст')}>
           <input id="age" name="age" type="number" min={10} max={40} className="field" />
         </Field>
         <Field name="email" label="Email *" error={e.email}>
           <input id="email" name="email" type="email" className="field" required />
         </Field>
-        <Field name="phone" label={L(locale, 'Telefon yoki Telegram', 'Phone or Telegram')}>
+        <Field name="phone" label={L(locale, 'Telefon yoki Telegram', 'Phone or Telegram', 'Телефон или Telegram')}>
           <input id="phone" name="phone" className="field" placeholder="@username" />
         </Field>
-        <Field name="region" label={L(locale, 'Viloyat / shahar', 'Region / city')}>
+        <Field name="region" label={L(locale, 'Viloyat / shahar', 'Region / city', 'Регион / город')}>
           <input id="region" name="region" className="field" />
         </Field>
-        <Field name="school" label={L(locale, 'Maktab yoki OTM', 'School or university')}>
+        <Field name="school" label={L(locale, 'Maktab yoki OTM', 'School or university', 'Школа или вуз')}>
           <input id="school" name="school" className="field" />
         </Field>
       </div>
-      <Field name="essayTitle" label={L(locale, 'Insho sarlavhasi *', 'Essay title *')} error={e.essayTitle}>
+      <Field name="essayTitle" label={L(locale, 'Insho sarlavhasi *', 'Essay title *', 'Заголовок эссе *')} error={e.essayTitle}>
         <input id="essayTitle" name="essayTitle" className="field" required />
       </Field>
       <Field
         name="essay"
-        label={L(locale, 'Insho matni *', 'Essay text *')}
+        label={L(locale, 'Insho matni *', 'Essay text *', 'Текст эссе *')}
         error={e.essay}
         hint={
           <span className={inRange ? 'font-semibold text-emerald-600' : ''}>
-            {words} / {minWords}–{maxWords} {L(locale, 'soʻz', 'words')}
+            {words} / {minWords}–{maxWords} {L(locale, 'soʻz', 'words', 'слов')}
           </span>
         }
       >
@@ -112,14 +113,14 @@ export function EssayForm({ locale, competitionId, minWords, maxWords }) {
       <label className="flex items-start gap-2.5 text-sm text-muted">
         <input type="checkbox" name="consent" className="mt-1 h-4 w-4 accent-brand-700" />
         <span>
-          {L(locale, 'Insho oʻzim tomonimdan yozilganini tasdiqlayman va tanlov qoidalariga roziman.', 'I confirm I wrote this essay myself and accept the competition rules.')}
+          {L(locale, 'Insho oʻzim tomonimdan yozilganini tasdiqlayman va tanlov qoidalariga roziman.', 'I confirm I wrote this essay myself and accept the competition rules.', 'Подтверждаю, что написал(а) эссе сам(а), и принимаю правила конкурса.')}
           {e.consent && <span className="block font-semibold text-terracotta-500">{e.consent}</span>}
         </span>
       </label>
       <Result state={state} />
       <div>
         <button disabled={pending} className="btn-lapis disabled:opacity-60">
-          <Send className="h-4 w-4" /> {pending ? L(locale, 'Yuborilmoqda…', 'Sending…') : L(locale, 'Inshoni yuborish', 'Submit essay')}
+          <Send className="h-4 w-4" /> {pending ? L(locale, 'Yuborilmoqda…', 'Sending…', 'Отправка…') : L(locale, 'Inshoni yuborish', 'Submit essay', 'Отправить эссе')}
         </button>
       </div>
     </form>
@@ -134,27 +135,27 @@ export function ProposalForm({ locale }) {
     <form action={action} className="relative grid gap-4">
       <Honeypot />
       <input type="hidden" name="locale" value={locale} />
-      <Field name="topic" label={L(locale, 'Muhokama mavzusi *', 'Discussion topic *')} error={e.topic}>
+      <Field name="topic" label={L(locale, 'Muhokama mavzusi *', 'Discussion topic *', 'Тема для обсуждения *')} error={e.topic}>
         <input id="topic" name="topic" className="field" required />
       </Field>
-      <Field name="description" label={L(locale, 'Nega bu mavzu muhim?', 'Why does it matter?')}>
+      <Field name="description" label={L(locale, 'Nega bu mavzu muhim?', 'Why does it matter?', 'Почему это важно?')}>
         <textarea id="description" name="description" rows={4} className="field" />
       </Field>
       <div className="grid gap-4 sm:grid-cols-3">
-        <Field name="name" label={L(locale, 'Ism *', 'Name *')} error={e.name}>
+        <Field name="name" label={L(locale, 'Ism *', 'Name *', 'Имя *')} error={e.name}>
           <input id="name" name="name" className="field" required />
         </Field>
-        <Field name="contact" label={L(locale, 'Email yoki Telegram *', 'Email or Telegram *')} error={e.contact}>
+        <Field name="contact" label={L(locale, 'Email yoki Telegram *', 'Email or Telegram *', 'Email или Telegram *')} error={e.contact}>
           <input id="contact" name="contact" className="field" required />
         </Field>
-        <Field name="region" label={L(locale, 'Viloyat', 'Region')}>
+        <Field name="region" label={L(locale, 'Viloyat', 'Region', 'Регион')}>
           <input id="region" name="region" className="field" />
         </Field>
       </div>
       <Result state={state} />
       <div>
         <button disabled={pending} className="btn-lapis disabled:opacity-60">
-          <Send className="h-4 w-4" /> {pending ? L(locale, 'Yuborilmoqda…', 'Sending…') : L(locale, 'Taklif yuborish', 'Send proposal')}
+          <Send className="h-4 w-4" /> {pending ? L(locale, 'Yuborilmoqda…', 'Sending…', 'Отправка…') : L(locale, 'Taklif yuborish', 'Send proposal', 'Отправить предложение')}
         </button>
       </div>
     </form>
@@ -170,31 +171,31 @@ export function ContactForm({ locale }) {
       <Honeypot />
       <input type="hidden" name="locale" value={locale} />
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field name="name" label={L(locale, 'Ism *', 'Name *')} error={e.name}>
+        <Field name="name" label={L(locale, 'Ism *', 'Name *', 'Имя *')} error={e.name}>
           <input id="name" name="name" className="field" required />
         </Field>
         <Field name="email" label="Email *" error={e.email}>
           <input id="email" name="email" type="email" className="field" required />
         </Field>
       </div>
-      <Field name="reason" label={L(locale, 'Murojaat turi', 'Reason')}>
+      <Field name="reason" label={L(locale, 'Murojaat turi', 'Reason', 'Тип обращения')}>
         <select id="reason" name="reason" className="field">
-          <option value="general">{L(locale, 'Umumiy savol', 'General question')}</option>
-          <option value="partnership">{L(locale, 'Hamkorlik', 'Partnership')}</option>
-          <option value="publish">{L(locale, 'Maqola yoki tahlilnoma yuborish', 'Submit a paper or brief')}</option>
-          <option value="volunteer">{L(locale, 'Mentor yoki koʻngilli boʻlish', 'Become a mentor or volunteer')}</option>
+          <option value="general">{L(locale, 'Umumiy savol', 'General question', 'Общий вопрос')}</option>
+          <option value="partnership">{L(locale, 'Hamkorlik', 'Partnership', 'Сотрудничество')}</option>
+          <option value="publish">{L(locale, 'Maqola yoki tahlilnoma yuborish', 'Submit a paper or brief', 'Отправить статью или записку')}</option>
+          <option value="volunteer">{L(locale, 'Mentor yoki koʻngilli boʻlish', 'Become a mentor or volunteer', 'Стать ментором или волонтёром')}</option>
         </select>
       </Field>
-      <Field name="subject" label={L(locale, 'Mavzu *', 'Subject *')} error={e.subject}>
+      <Field name="subject" label={L(locale, 'Mavzu *', 'Subject *', 'Тема *')} error={e.subject}>
         <input id="subject" name="subject" className="field" required />
       </Field>
-      <Field name="message" label={L(locale, 'Xabar *', 'Message *')} error={e.message}>
+      <Field name="message" label={L(locale, 'Xabar *', 'Message *', 'Сообщение *')} error={e.message}>
         <textarea id="message" name="message" rows={5} className="field" required />
       </Field>
       <Result state={state} />
       <div>
         <button disabled={pending} className="btn-lapis disabled:opacity-60">
-          <Send className="h-4 w-4" /> {pending ? L(locale, 'Yuborilmoqda…', 'Sending…') : L(locale, 'Yuborish', 'Send')}
+          <Send className="h-4 w-4" /> {pending ? L(locale, 'Yuborilmoqda…', 'Sending…', 'Отправка…') : L(locale, 'Yuborish', 'Send', 'Отправить')}
         </button>
       </div>
     </form>

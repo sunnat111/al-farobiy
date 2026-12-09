@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import React from 'react'
 import { Globe, Mail, MapPin, Send } from 'lucide-react'
-import { getDict } from '@/i18n/dict'
+import { getDict, tx } from '@/i18n/dict'
 import { getBySlug, list } from '@/lib/api'
 import { href } from '@/lib/links'
 import { CourseCard, PaperCard, SessionCard } from '@/components/cards'
@@ -10,6 +10,7 @@ import { Breadcrumbs, MediaImg, SectionHeader } from '@/components/ui'
 const kindLabel = {
   uz: { team: 'Jamoa aʼzosi', mentor: 'Mentor', researcher: 'Tadqiqotchi', student: 'Yosh muallif', guest: 'Mehmon spiker' },
   en: { team: 'Team member', mentor: 'Mentor', researcher: 'Researcher', student: 'Young author', guest: 'Guest speaker' },
+  ru: { team: 'Член команды', mentor: 'Ментор', researcher: 'Исследователь', student: 'Молодой автор', guest: 'Приглашённый спикер' },
 }
 
 export async function generateMetadata({ params }) {
@@ -69,7 +70,7 @@ export default async function AuthorPage({ params }) {
           {a.bio && <p className="mt-6 max-w-3xl font-display text-lg leading-relaxed text-ink/85">{a.bio}</p>}
           {judged.docs.length > 0 && (
             <p className="mt-3 text-sm text-muted">
-              {lang === 'uz' ? 'Hakamlik qilgan tanlovlar' : 'Judged competitions'}: {judged.docs.map((c) => `#${c.number}`).join(', ')}
+              {tx(lang, 'Hakamlik qilgan tanlovlar', 'Judged competitions', 'Конкурсы в составе жюри')}: {judged.docs.map((c) => `#${c.number}`).join(', ')}
             </p>
           )}
         </div>
@@ -87,7 +88,7 @@ export default async function AuthorPage({ params }) {
         )}
         {pubs.docs.length > 0 && (
           <section>
-            <SectionHeader title={lang === 'uz' ? 'Nashrlar' : 'Publications'} align="left" />
+            <SectionHeader title={tx(lang, 'Nashrlar', 'Publications', 'Публикации')} align="left" />
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {pubs.docs.map((p) => (
                 <PaperCard key={p.id} p={p} locale={lang} />

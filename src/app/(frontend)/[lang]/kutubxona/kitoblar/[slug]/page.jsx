@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import React from 'react'
 import { Download, ExternalLink } from 'lucide-react'
-import { getDict } from '@/i18n/dict'
+import { getDict, tx } from '@/i18n/dict'
 import { getBySlug, list } from '@/lib/api'
 import { href } from '@/lib/links'
 import { mediaUrl } from '@/lib/media'
@@ -25,8 +25,8 @@ export default async function BookPage({ params }) {
     [t.common.author, b.authorsText],
     [t.common.year, b.year],
     [t.common.category, t.bookCats[b.category]],
-    [lang === 'uz' ? 'Sahifalar' : 'Pages', b.pages],
-    [lang === 'uz' ? 'Nashriyot' : 'Publisher', b.publisher],
+    [tx(lang, 'Sahifalar', 'Pages', 'Страниц'), b.pages],
+    [tx(lang, 'Nashriyot', 'Publisher', 'Издательство'), b.publisher],
   ].filter(([, v]) => v)
 
   return (
@@ -47,7 +47,7 @@ export default async function BookPage({ params }) {
             {b.summary && <p className="mt-5 max-w-2xl font-display text-[1.1rem] leading-relaxed text-ink/90">{b.summary}</p>}
             {b.whyRead && (
               <div className="mt-6 max-w-2xl rounded-xl border-l-4 border-gold-500 bg-white p-4">
-                <div className="eyebrow text-gold-600">{lang === 'uz' ? 'Tahririyat tavsiyasi' : 'Why read it'}</div>
+                <div className="eyebrow text-gold-600">{tx(lang, 'Tahririyat tavsiyasi', 'Why read it', 'Почему стоит прочитать')}</div>
                 <p className="mt-1 text-[15px] text-ink/85">{b.whyRead}</p>
               </div>
             )}
@@ -79,7 +79,7 @@ export default async function BookPage({ params }) {
       </section>
       {more.docs.length > 0 && (
         <section className="container-x py-12">
-          <h2 className="mb-6 font-display text-2xl font-bold text-brand-900">{lang === 'uz' ? 'Shu boʻlimdan yana' : 'More in this section'}</h2>
+          <h2 className="mb-6 font-display text-2xl font-bold text-brand-900">{tx(lang, 'Shu boʻlimdan yana', 'More in this section', 'Ещё в этом разделе')}</h2>
           <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-6">
             {more.docs.map((x) => (
               <BookCard key={x.id} b={x} locale={lang} />

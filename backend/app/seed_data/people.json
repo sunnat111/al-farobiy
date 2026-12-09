@@ -52,107 +52,120 @@
   "authors": [
     {
       "key": "jasur",
-      "name": "Jasur Karimov",
+      "name": "Loyiha asoschisi",
       "kind": "team",
-      "position": "Loyiha asoschisi va bosh muharrir",
-      "region": "Toshkent",
-      "bio": "Siyosatshunos. Yoshlar oʻrtasida tanqidiy fikrlash va ilmiy munozara madaniyatini rivojlantirish gʻoyasi bilan “AL-FOROB AVLODIDAN” loyihasini boshlagan."
+      "position": "Ism-familiya va surat kiritilishi kerak",
+      "region": null,
+      "bio": "Bu yerga qisqacha maʼlumot yoziladi. Ism, surat va maʼlumotni admin paneldagi “Mualliflar va jamoa” boʻlimida oʻzgartiring.",
+      "placeholder": true
     },
     {
       "key": "malika",
-      "name": "Malika Yusupova",
+      "name": "Akademik dasturlar rahbari",
       "kind": "team",
-      "position": "Akademik dasturlar rahbari",
-      "region": "Toshkent",
-      "bio": "Taʼlim dasturlari dizayneri. Kurslar tuzilmasi, darslar va baholash tizimi uchun masʼul."
+      "position": "Ism-familiya va surat kiritilishi kerak",
+      "region": null,
+      "bio": "Bu yerga qisqacha maʼlumot yoziladi. Ism, surat va maʼlumotni admin paneldagi “Mualliflar va jamoa” boʻlimida oʻzgartiring.",
+      "placeholder": true
     },
     {
       "key": "behruz",
-      "name": "Behruz Toshpoʻlatov",
+      "name": "Virtual Hub koordinatori",
       "kind": "team",
-      "position": "Virtual Hub koordinatori",
-      "region": "Samarqand",
-      "bio": "Davra suhbatlari va onlayn muhokamalarni tashkil etadi, shahar va qishloq yoshlarini bir maydonga jamlaydi."
+      "position": "Ism-familiya va surat kiritilishi kerak",
+      "region": null,
+      "bio": "Bu yerga qisqacha maʼlumot yoziladi. Ism, surat va maʼlumotni admin paneldagi “Mualliflar va jamoa” boʻlimida oʻzgartiring.",
+      "placeholder": true
     },
     {
       "key": "nodira",
-      "name": "Dr. Nodira Saidova",
+      "name": "Mentor — siyosatshunoslik",
       "kind": "mentor",
-      "position": "Siyosatshunoslik boʻyicha mentor",
-      "region": "Toshkent",
-      "bio": "Qiyosiy siyosat va davlat boshqaruvi boʻyicha tadqiqotchi. “Siyosatshunoslikka kirish” va “Qiyosiy boshqaruv” kurslarini olib boradi."
+      "position": "Ism-familiya va surat kiritilishi kerak",
+      "region": null,
+      "bio": "Bu yerga qisqacha maʼlumot yoziladi. Ism, surat va maʼlumotni admin paneldagi “Mualliflar va jamoa” boʻlimida oʻzgartiring.",
+      "placeholder": true
     },
     {
       "key": "rustam",
-      "name": "Dr. Rustam Ergashev",
+      "name": "Mentor — iqtisodiyot",
       "kind": "mentor",
-      "position": "Iqtisodiyot boʻyicha mentor",
-      "region": "Buxoro",
-      "bio": "Rivojlanish iqtisodiyoti va institutlar nazariyasi bilan shugʻullanadi. Mikroiqtisodiyot kursining muallifi."
+      "position": "Ism-familiya va surat kiritilishi kerak",
+      "region": null,
+      "bio": "Bu yerga qisqacha maʼlumot yoziladi. Ism, surat va maʼlumotni admin paneldagi “Mualliflar va jamoa” boʻlimida oʻzgartiring.",
+      "placeholder": true
     },
     {
       "key": "dilshod",
-      "name": "Dilshod Mirzayev",
+      "name": "Mentor — huquq",
       "kind": "mentor",
-      "position": "Huquqshunos, mentor",
-      "region": "Namangan",
-      "bio": "Konstitutsiyaviy huquq va qonun ustuvorligi masalalari boʻyicha maslahatchi."
+      "position": "Ism-familiya va surat kiritilishi kerak",
+      "region": null,
+      "bio": "Bu yerga qisqacha maʼlumot yoziladi. Ism, surat va maʼlumotni admin paneldagi “Mualliflar va jamoa” boʻlimida oʻzgartiring.",
+      "placeholder": true
     },
     {
       "key": "zarina",
-      "name": "Zarina Abdullayeva",
+      "name": "Tadqiqotchi — falsafa",
       "kind": "researcher",
-      "position": "Tadqiqotchi — siyosiy falsafa",
-      "region": "Toshkent",
-      "bio": "Forobiy va mumtoz siyosiy falsafani zamonaviy nazariyalar bilan qiyoslab oʻrganadi."
+      "position": "Ism-familiya va surat kiritilishi kerak",
+      "region": null,
+      "bio": "Bu yerga qisqacha maʼlumot yoziladi. Ism, surat va maʼlumotni admin paneldagi “Mualliflar va jamoa” boʻlimida oʻzgartiring.",
+      "placeholder": true
     },
     {
       "key": "sardor",
-      "name": "Sardor Nematov",
+      "name": "Tadqiqotchi — tarix",
       "kind": "researcher",
-      "position": "Tadqiqotchi — tarix va davlatchilik",
-      "region": "Qarshi",
-      "bio": "Markaziy Osiyo davlatchilik tarixi, “Siyosatnoma” va “Temur tuzuklari” matnlari tadqiqotchisi."
+      "position": "Ism-familiya va surat kiritilishi kerak",
+      "region": null,
+      "bio": "Bu yerga qisqacha maʼlumot yoziladi. Ism, surat va maʼlumotni admin paneldagi “Mualliflar va jamoa” boʻlimida oʻzgartiring.",
+      "placeholder": true
     },
     {
       "key": "kamola",
-      "name": "Kamola Ismoilova",
+      "name": "Tadqiqotchi — madaniyat",
       "kind": "researcher",
-      "position": "Tadqiqotchi — Islom tafakkuri",
-      "region": "Andijon",
-      "bio": "Islomiy qadriyatlar, fuqarolik jamiyati va demokratik institutlar oʻrtasidagi munosabatni oʻrganadi."
+      "position": "Ism-familiya va surat kiritilishi kerak",
+      "region": null,
+      "bio": "Bu yerga qisqacha maʼlumot yoziladi. Ism, surat va maʼlumotni admin paneldagi “Mualliflar va jamoa” boʻlimida oʻzgartiring.",
+      "placeholder": true
     },
     {
       "key": "islom",
-      "name": "Islom Qodirov",
+      "name": "Yosh muallif 1",
       "kind": "student",
-      "position": "Akademik litsey talabasi",
-      "region": "Fargʻona",
-      "bio": "Debat klubi aʼzosi, siyosiy tahlilnomalar muallifi."
+      "position": "Ism-familiya va surat kiritilishi kerak",
+      "region": null,
+      "bio": "Bu yerga qisqacha maʼlumot yoziladi. Ism, surat va maʼlumotni admin paneldagi “Mualliflar va jamoa” boʻlimida oʻzgartiring.",
+      "placeholder": true
     },
     {
       "key": "madina",
-      "name": "Madina Xolmatova",
+      "name": "Yosh muallif 2",
       "kind": "student",
-      "position": "Talaba, xalqaro munosabatlar",
-      "region": "Nukus",
-      "bio": "Falsafa va taʼlim siyosatiga qiziqadi. Haftalik tanlovlar gʻolibi."
+      "position": "Ism-familiya va surat kiritilishi kerak",
+      "region": null,
+      "bio": "Bu yerga qisqacha maʼlumot yoziladi. Ism, surat va maʼlumotni admin paneldagi “Mualliflar va jamoa” boʻlimida oʻzgartiring.",
+      "placeholder": true
     },
     {
       "key": "aziz",
-      "name": "Aziz Rahmonov",
+      "name": "Yosh muallif 3",
       "kind": "student",
-      "position": "Talaba, iqtisodiyot",
-      "region": "Xorazm",
-      "bio": "Yoshlar tadbirkorligi va ochiq byudjet mavzularida yozadi."
+      "position": "Ism-familiya va surat kiritilishi kerak",
+      "region": null,
+      "bio": "Bu yerga qisqacha maʼlumot yoziladi. Ism, surat va maʼlumotni admin paneldagi “Mualliflar va jamoa” boʻlimida oʻzgartiring.",
+      "placeholder": true
     },
     {
       "key": "shuhrat",
-      "name": "Prof. Shuhrat Alimov",
+      "name": "Mehmon spiker",
       "kind": "guest",
-      "position": "Mehmon spiker, tarix fanlari doktori",
-      "region": "Samarqand",
-      "bio": "Oʻrta asrlar Movarounnahr ilmiy merosi boʻyicha mutaxassis."
+      "position": "Ism-familiya va surat kiritilishi kerak",
+      "region": null,
+      "bio": "Bu yerga qisqacha maʼlumot yoziladi. Ism, surat va maʼlumotni admin paneldagi “Mualliflar va jamoa” boʻlimida oʻzgartiring.",
+      "placeholder": true
     }
   ]
 }

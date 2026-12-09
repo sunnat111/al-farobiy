@@ -1,5 +1,5 @@
 import React from 'react'
-import { getDict } from '@/i18n/dict'
+import { getDict, tx } from '@/i18n/dict'
 import { list } from '@/lib/api'
 import { href } from '@/lib/links'
 import { ClassicCard } from '@/components/cards'
@@ -18,7 +18,7 @@ export default async function ClassicsPage({ params }) {
     <>
       <PageHero
         eyebrow={`${t.nav.library} · II`}
-        title={lang === 'uz' ? 'Mumtoz asarlar va ilmiy sharhlar' : 'Classical Texts & Hermeneutics'}
+        title={tx(lang, 'Mumtoz asarlar va ilmiy sharhlar', 'Classical Texts & Hermeneutics', 'Классические книги и комментарии')}
         intro={t.navDesc.classics}
         crumbs={[{ label: t.nav.library, href: href.library(lang) }, { label: t.labels.classics }]}
       />

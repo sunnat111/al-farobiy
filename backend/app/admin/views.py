@@ -21,6 +21,9 @@ COMPETITIONS = "Musobaqalar"
 COMMON = "Umumiy maʼlumotlar"
 INBOX = "Murojaatlar (kiruvchi)"
 SYSTEM = "Tizim"
+HOME = "Bosh sahifa"
+READING_CLUB = "Kitob klubi"
+TOUR = "Virtual sayohat"
 
 # Field labels shown in the admin (same names reused across screens).
 LABELS = {
@@ -83,6 +86,19 @@ LABELS = {
     "values_en": "Qadriyatlar (EN)", "faq": "Koʻp soʻraladigan savollar", "faq_en": "Savollar (EN)", "team": "Jamoa",
     "password": "Parol", "role": "Rol", "is_active": "Faol",
 }
+
+# Russian fields: same label with "(RU)"
+LABELS.update({k[:-3] + "_ru": v.replace("(EN)", "(RU)") for k, v in list(LABELS.items()) if k.endswith("_en")})
+LABELS.update({
+    "image": "Rasm", "link": "Havola (bosilganda)", "fit": "Rasm koʻrinishi", "active": "Koʻrsatish",
+    "text": "Iqtibos matni", "text_en": "Iqtibos matni (EN)", "text_ru": "Iqtibos matni (RU)",
+    "author": "Muallif", "author_en": "Muallif (EN)", "author_ru": "Muallif (RU)",
+    "role": "Lavozimi", "role_en": "Lavozimi (EN)", "role_ru": "Lavozimi (RU)",
+    "book": "Kitob (kutubxonadan)", "book_title": "Kitob nomi (kutubxonada boʻlmasa)", "book_author": "Kitob muallifi",
+    "reading": "Oʻqiladigan qism", "reading_en": "Oʻqiladigan qism (EN)",
+    "place": "Joy", "place_en": "Joy (EN)", "place_ru": "Joy (RU)", "map_url": "Xarita havolasi",
+    "summary_ru": "Qisqa mazmuni (RU)", "content_ru": "Matn (RU)", "era_ru": "Davri (RU)", "title_ru": "Sarlavha (RU)",
+})
 
 ONE_PER_LINE = "Har qatorga bittadan yozing."
 PIPE_PAIR = "Har qatorga bittadan, “chap qism | oʻng qism” koʻrinishida."
@@ -344,7 +360,7 @@ class TopicAdmin(BaseView, model=m.Topic):
     name, name_plural, icon, category = "Mavzu", "Mavzular", "fa-solid fa-tags", COMMON
     column_list = ["title", "slug", "color", "order"]
     column_default_sort = "order"
-    form_columns = ["title", "title_en", "description", "description_en", "color", "icon", "order", "slug"]
+    form_columns = ["title", "title_en", "title_ru", "description", "description_en", "description_ru", "color", "icon", "order", "slug"]
     form_overrides, form_args, form_widget_args = build_form(choices={"color": m.TOPIC_COLORS, "icon": m.TOPIC_ICONS}, help=SLUG_HELP)
 
 
@@ -359,11 +375,12 @@ class SingletonView(BaseView):
 
 
 class HomePageAdmin(SingletonView, model=m.HomePage):
-    name, name_plural, icon, category = "Bosh sahifa", "Bosh sahifa", "fa-solid fa-house", COMMON
+    name, name_plural, icon, category = "Bosh sahifa matnlari", "Bosh sahifa matnlari", "fa-solid fa-house", HOME
     form_ajax_refs = {"spotlight": TITLES}
     form_columns = [
-        "hero_eyebrow", "hero_eyebrow_en", "hero_title", "hero_title_en", "hero_highlight", "hero_highlight_en",
-        "hero_subtitle", "hero_subtitle_en", "spotlight", "stats",
+        "hero_eyebrow", "hero_eyebrow_en", "hero_eyebrow_ru", "hero_title", "hero_title_en", "hero_title_ru",
+        "hero_highlight", "hero_highlight_en", "hero_highlight_ru", "hero_subtitle", "hero_subtitle_en", "hero_subtitle_ru",
+        "spotlight", "stats",
     ]
     form_overrides, form_args, form_widget_args = build_form(
         pairs=["stats"],
@@ -375,31 +392,115 @@ class HomePageAdmin(SingletonView, model=m.HomePage):
 
 
 class AboutPageAdmin(SingletonView, model=m.AboutPage):
-    name, name_plural, icon, category = "Loyiha haqida", "Loyiha haqida", "fa-solid fa-circle-info", COMMON
+    name, name_plural, icon, category = "Biz haqimizda", "Biz haqimizda", "fa-solid fa-circle-info", COMMON
     form_ajax_refs = {"team": AUTHORS}
     form_columns = [
-        "intro", "intro_en", "manifesto", "manifesto_en", "mission", "mission_en", "vision", "vision_en",
-        "values", "values_en", "faq", "faq_en", "team",
+        "intro", "intro_en", "intro_ru", "mission", "mission_en", "mission_ru", "vision", "vision_en", "vision_ru",
+        "manifesto", "manifesto_en", "manifesto_ru", "values", "values_en", "values_ru", "faq", "faq_en", "faq_ru", "team",
     ]
     form_overrides, form_args, form_widget_args = build_form(
-        rich=["manifesto", "manifesto_en"],
-        lines=["mission", "mission_en"],
-        pairs=["values", "values_en", "faq", "faq_en"],
+        rich=["manifesto", "manifesto_en", "manifesto_ru"],
+        lines=["mission", "mission_en", "mission_ru"],
+        pairs=["values", "values_en", "values_ru", "faq", "faq_en", "faq_ru"],
+        help={"team": "Jamoa boʻlimida koʻrinadigan odamlar. Ularni “Mualliflar va jamoa” boʻlimida qoʻshing va tahrirlang."},
     )
 
 
 class SiteSettingsAdmin(SingletonView, model=m.SiteSettings):
     name, name_plural, icon, category = "Sayt sozlamalari", "Sayt sozlamalari", "fa-solid fa-gear", COMMON
     form_columns = [
-        "site_name", "tagline", "tagline_en", "description", "description_en", "announcement_enabled",
-        "announcement_text", "announcement_text_en", "announcement_link", "email", "phone", "address", "address_en",
-        "telegram_channel", "telegram_group", "instagram", "youtube", "facebook", "hub_question", "hub_question_en",
-        "hub_question_context", "hub_question_context_en", "hub_rules", "hub_rules_en", "partners",
+        "site_name", "tagline", "tagline_en", "tagline_ru", "description", "description_en", "description_ru",
+        "announcement_enabled", "announcement_text", "announcement_text_en", "announcement_text_ru", "announcement_link",
+        "email", "phone", "address", "address_en", "address_ru",
+        "telegram_channel", "telegram_group", "instagram", "youtube", "facebook",
+        "hub_question", "hub_question_en", "hub_question_ru", "hub_question_context", "hub_question_context_en",
+        "hub_question_context_ru", "hub_rules", "hub_rules_en", "hub_rules_ru", "partners",
     ]
     form_overrides, form_args, form_widget_args = build_form(
-        lines=["hub_rules", "hub_rules_en"],
+        lines=["hub_rules", "hub_rules_en", "hub_rules_ru"],
         pairs=["partners"],
         help={"announcement_link": "Masalan: /uz/musobaqalar", "partners": "Masalan: “Hamkor nomi | https://sayt.uz”."},
+    )
+
+
+# --------------------------------------------------------------------------- home page slideshow and quotes
+
+
+def thumbnail(model, attr):
+    from ..storage import media_url
+
+    value = getattr(model, attr)
+    if not value:
+        return "—"
+    return Markup('<img src="{}" alt="" style="height:48px;border-radius:4px">').format(media_url(value.name))
+
+
+class HeroSlideAdmin(BaseView, model=m.HeroSlide):
+    name, name_plural, icon, category = "Slayd", "Bosh sahifa slaydlari", "fa-solid fa-images", HOME
+    column_list = ["image", "order", "title", "active"]
+    column_default_sort = "order"
+    column_formatters = {"image": thumbnail}
+    form_columns = ["image", "order", "title", "title_en", "title_ru", "link", "fit", "active"]
+    form_overrides, form_args, form_widget_args = build_form(
+        choices={"fit": m.SLIDE_FITS},
+        help={
+            "image": "Keng rasm tavsiya etiladi (taxminan 1600×600 piksel).",
+            "order": "Slaydlar shu tartibda aylanadi (1, 2, 3…). Birinchi slayd — logotip.",
+            "title": "Ixtiyoriy: rasm ustida koʻrinadigan qisqa yozuv.",
+            "link": "Ixtiyoriy: slayd bosilganda ochiladigan sahifa, masalan /uz/kutubxona",
+        },
+    )
+
+
+class QuoteAdmin(BaseView, model=m.Quote):
+    name, name_plural, icon, category = "Iqtibos", "Iqtiboslar (bannerlar)", "fa-solid fa-quote-left", HOME
+    column_list = ["author", "order", "active"]
+    column_default_sort = "order"
+    form_columns = ["text", "text_en", "text_ru", "author", "author_en", "author_ru", "role", "role_en", "role_ru", "photo", "order", "active"]
+    form_overrides, form_args, form_widget_args = build_form(
+        help={"text": "Xatboshilarni yangi qatordan yozing.", "photo": "Ixtiyoriy: muallif surati (bannerning oʻng tomonida)."},
+    )
+    form_widget_args = {**form_widget_args, "text": {"rows": 6}, "text_en": {"rows": 6}, "text_ru": {"rows": 6}}
+
+
+# --------------------------------------------------------------------------- reading club and virtual tour
+
+
+class ReadingClubAdmin(BaseView, model=m.ReadingClubMeeting):
+    name, name_plural, icon, category = "Uchrashuv", "Kitob klubi uchrashuvlari", "fa-solid fa-book-open-reader", READING_CLUB
+    form_ajax_refs = {"book": BOOKS}
+    column_list = ["title", "date", "format", "status"]
+    column_default_sort = ("date", True)
+    column_formatters = {"status": status_badge, "format": choice_label(m.SESSION_FORMATS)}
+    form_columns = [
+        "title", "title_en", "book", "book_title", "book_author", "reading", "reading_en", "description", "description_en",
+        "questions", "questions_en", "date", "format", "location", "join_url", "cover", "slug", "status", "featured",
+    ]
+    form_overrides, form_args, form_widget_args = build_form(
+        choices={"format": m.SESSION_FORMATS, "status": m.STATUS},
+        lines=["questions", "questions_en"],
+        help={
+            **SLUG_HELP,
+            "book": "Kitob kutubxonada boʻlsa, shu yerdan tanlang — muqovasi avtomatik olinadi.",
+            "cover": "Ixtiyoriy: boʻsh qolsa, tanlangan kitob muqovasi ishlatiladi.",
+        },
+    )
+
+
+class TourStopAdmin(BaseView, model=m.TourStop):
+    name, name_plural, icon, category = "Bekat", "Virtual sayohat bekatlari", "fa-solid fa-landmark-dome", TOUR
+    column_list = ["cover", "order", "title", "place", "status"]
+    column_default_sort = "order"
+    column_formatters = {"cover": thumbnail, "status": status_badge}
+    form_columns = [
+        "title", "title_en", "title_ru", "place", "place_en", "place_ru", "era", "era_en", "era_ru",
+        "summary", "summary_en", "summary_ru", "content", "content_en", "content_ru", "cover", "video_url", "map_url",
+        "order", "slug", "status", "featured",
+    ]
+    form_overrides, form_args, form_widget_args = build_form(
+        choices={"status": m.STATUS},
+        rich=["content", "content_en", "content_ru"],
+        help={**SLUG_HELP, "map_url": "Ixtiyoriy: Google yoki Yandex xaritadagi joy havolasi."},
     )
 
 
@@ -450,7 +551,10 @@ ALL_VIEWS = [
     BookAdmin, ClassicalTextAdmin,
     SessionAdmin, ProposalAdmin,
     CompetitionAdmin, WinnerAdmin, SubmissionAdmin,
-    AuthorAdmin, TopicAdmin, HomePageAdmin, AboutPageAdmin, SiteSettingsAdmin,
+    ReadingClubAdmin,
+    TourStopAdmin,
+    HeroSlideAdmin, QuoteAdmin, HomePageAdmin,
+    AuthorAdmin, TopicAdmin, AboutPageAdmin, SiteSettingsAdmin,
     MessageAdmin,
     UserAdmin,
 ]

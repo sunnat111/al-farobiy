@@ -11,6 +11,7 @@ export async function Header({ locale }) {
     getGlobal('site-settings', locale),
   ])
 
+  const research = href.research(locale)
   const nav = [
     {
       key: 'courses',
@@ -26,10 +27,12 @@ export async function Header({ locale }) {
       key: 'research',
       label: t.navShort.research,
       title: t.nav.research,
-      href: href.research(locale),
+      href: research,
       items: [
-        { label: t.labels.ild, desc: t.navDesc.ild, href: `${href.research(locale)}#ild` },
-        { label: t.labels.statehood, desc: t.navDesc.statehood, href: `${href.research(locale)}#meros` },
+        { label: t.labels.statehood, desc: t.navDesc.statehood, href: `${research}#davlatchilik` },
+        { label: t.labels.spirituality, desc: t.navDesc.spirituality, href: `${research}#manaviyat` },
+        { label: t.labels.culture, desc: t.navDesc.culture, href: `${research}#madaniyat` },
+        { label: t.labels.economy, desc: t.navDesc.economy, href: `${research}#iqtisod` },
       ],
     },
     {
@@ -38,10 +41,21 @@ export async function Header({ locale }) {
       title: t.nav.library,
       href: href.library(locale),
       items: [
-        { label: `I. ${t.labels.books}`, desc: t.navDesc.books, href: href.books(locale) },
-        { label: `II. ${t.labels.classics}`, desc: t.navDesc.classics, href: href.classics(locale) },
-        { label: `III. ${t.labels.articles}`, desc: t.navDesc.articles, href: href.articles(locale) },
-        { label: `IV. ${t.labels.briefs}`, desc: t.navDesc.briefs, href: href.briefs(locale) },
+        { label: `1. ${t.labels.books}`, desc: t.navDesc.books, href: href.books(locale) },
+        { label: `2. ${t.labels.classics}`, desc: t.navDesc.classics, href: href.classics(locale) },
+        { label: `3. ${t.labels.articles}`, desc: t.navDesc.articles, href: href.articles(locale) },
+        { label: `4. ${t.labels.briefs}`, desc: t.navDesc.briefs, href: href.briefs(locale) },
+      ],
+    },
+    { key: 'readingClub', label: t.navShort.readingClub, title: t.nav.readingClub, href: href.readingClub(locale) },
+    {
+      key: 'competitions',
+      label: t.navShort.competitions,
+      title: t.nav.competitions,
+      href: href.competitions(locale),
+      items: [
+        { label: t.labels.weekly, desc: t.navDesc.weekly, href: href.competitions(locale) },
+        { label: t.labels.hallOfFame, desc: t.navDesc.hallOfFame, href: href.hallOfFame(locale) },
       ],
     },
     {
@@ -54,23 +68,14 @@ export async function Header({ locale }) {
         { label: t.labels.sessions, desc: t.navDesc.sessions, href: `${href.hub(locale)}#suhbatlar` },
       ],
     },
-    {
-      key: 'competitions',
-      label: t.navShort.competitions,
-      title: t.nav.competitions,
-      href: href.competitions(locale),
-      items: [
-        { label: t.labels.weekly, desc: t.navDesc.weekly, href: href.competitions(locale) },
-        { label: t.labels.hallOfFame, desc: t.navDesc.hallOfFame, href: href.hallOfFame(locale) },
-      ],
-    },
+    { key: 'tour', label: t.navShort.tour, title: t.nav.tour, href: href.tour(locale) },
     {
       key: 'about',
       label: t.navShort.about,
       title: t.nav.about,
       href: href.about(locale),
       items: [
-        { label: t.labels.manifesto, desc: t.navDesc.manifesto, href: `${href.about(locale)}#manifest` },
+        { label: t.labels.manifesto, desc: t.navDesc.manifesto, href: `${href.about(locale)}#missiya` },
         { label: t.labels.team, desc: t.navDesc.team, href: `${href.about(locale)}#jamoa` },
         { label: t.labels.contact, desc: t.navDesc.contact, href: `${href.about(locale)}#aloqa` },
       ],

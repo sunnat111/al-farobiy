@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import React from 'react'
 import { BookMarked, Calendar, Clock, Download, ExternalLink, ListChecks, Sparkles } from 'lucide-react'
-import { getDict } from '@/i18n/dict'
+import { getDict, tx } from '@/i18n/dict'
 import { formatDate } from '@/lib/format'
 import { href } from '@/lib/links'
 import { mediaUrl } from '@/lib/media'
@@ -91,7 +91,7 @@ export async function PublicationView({ p, locale, crumbs }) {
         <nav className="hidden lg:block">
           {toc.length > 1 && (
             <div className="sticky top-28">
-              <div className="eyebrow mb-3 text-gold-600">{locale === 'uz' ? 'Mundarija' : 'Contents'}</div>
+              <div className="eyebrow mb-3 text-gold-600">{tx(locale, 'Mundarija', 'Contents', 'Содержание')}</div>
               <ol className="space-y-2 border-l border-line text-sm">
                 {toc.map((h) => (
                   <li key={h.id}>
@@ -111,7 +111,7 @@ export async function PublicationView({ p, locale, crumbs }) {
               {p.summary && (
                 <>
                   <div className="eyebrow flex items-center gap-2 text-gold-700">
-                    <Sparkles className="h-4 w-4" /> {locale === 'uz' ? 'Qisqa xulosa' : 'Short summary'}
+                    <Sparkles className="h-4 w-4" /> {tx(locale, 'Qisqa xulosa', 'Short summary', 'Краткое содержание')}
                   </div>
                   <p className="mt-2 font-display text-[1.08rem] leading-relaxed text-brand-950">{p.summary}</p>
                 </>
@@ -119,7 +119,7 @@ export async function PublicationView({ p, locale, crumbs }) {
               {(p.keyPoints?.length ?? 0) > 0 && (
                 <>
                   <div className="eyebrow mt-5 flex items-center gap-2 text-gold-700">
-                    <ListChecks className="h-4 w-4" /> {locale === 'uz' ? 'Asosiy fikrlar' : 'Key takeaways'}
+                    <ListChecks className="h-4 w-4" /> {tx(locale, 'Asosiy fikrlar', 'Key takeaways', 'Ключевые выводы')}
                   </div>
                   <ul className="mt-2 space-y-2">
                     {p.keyPoints.map((k) => (
@@ -138,7 +138,7 @@ export async function PublicationView({ p, locale, crumbs }) {
           {(p.references?.length ?? 0) > 0 && (
             <section className="mt-12 border-t border-line pt-6">
               <h2 className="flex items-center gap-2 font-display text-xl font-bold text-brand-900">
-                <BookMarked className="h-5 w-5 text-gold-500" /> {locale === 'uz' ? 'Manbalar' : 'References'}
+                <BookMarked className="h-5 w-5 text-gold-500" /> {tx(locale, 'Manbalar', 'References', 'Источники')}
               </h2>
               <ol className="mt-4 list-decimal space-y-2 pl-5 text-[15px] text-muted marker:text-gold-600">
                 {p.references.map((r) => (
@@ -174,7 +174,7 @@ export async function PublicationView({ p, locale, crumbs }) {
       {related.docs.length > 0 && (
         <section className="border-t border-line bg-sand/40 py-12">
           <div className="container-x">
-            <h2 className="mb-6 font-display text-2xl font-bold text-brand-900">{locale === 'uz' ? 'Shu mavzuda yana' : 'Read next'}</h2>
+            <h2 className="mb-6 font-display text-2xl font-bold text-brand-900">{tx(locale, 'Shu mavzuda yana', 'Read next', 'Читайте также')}</h2>
             <div className="grid gap-5 md:grid-cols-3">
               {related.docs.map((r) => (
                 <PaperCard key={r.id} p={r} locale={locale} />

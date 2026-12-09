@@ -1,15 +1,18 @@
 import Link from 'next/link'
 import React from 'react'
 import { ArrowRight, BookMarked, BookOpen, FileText, GraduationCap, Landmark, Library, MessagesSquare, PenLine, Quote, ScrollText, Search, Send, Trophy } from 'lucide-react'
-import { getDict } from '@/i18n/dict'
+import { getDict, tx } from '@/i18n/dict'
 import { getGlobal, getStats, list } from '@/lib/api'
 import { href, hrefFor } from '@/lib/links'
-import { BookCard, ClassicCard, CompetitionCard, CourseCard, FeatureCard, LibraryTile, PublicationRow, SessionCard, competitionState } from '@/components/cards'
+import { BookCard, ClassicCard, CompetitionCard, CourseCard, FeatureCard, LibraryTile, MeetingCard, PublicationRow, SessionCard, TourCard, competitionState } from '@/components/cards'
 import { MediaImg, SectionHeader } from '@/components/ui'
 import { Countdown } from '@/components/interactive'
 import { TopicIcon } from '@/components/TopicIcon'
 import { isPast } from '@/lib/format'
 import { withBase } from '@/lib/site'
+import { researchAreas } from '@/lib/research'
+import { HeroCarousel } from '@/components/HeroCarousel'
+import { QuoteBanner } from '@/components/QuoteBanner'
 
 function Highlight({ text, word }) {
   if (!word || !text.includes(word)) return <>{text}</>
@@ -17,7 +20,7 @@ function Highlight({ text, word }) {
   return (
     <>
       {a}
-      <span className="relative whitespace-nowrap text-gold-300">
+      <span className="relative text-gold-300 sm:whitespace-nowrap">
         {word}
         <svg viewBox="0 0 200 12" className="absolute -bottom-1.5 left-0 h-2.5 w-full" preserveAspectRatio="none" aria-hidden>
           <path d="M2 9 C 50 2, 150 2, 198 8" stroke="#C9962B" strokeWidth="3" fill="none" strokeLinecap="round" />
@@ -32,13 +35,12 @@ export default async function Home({ params }) {
   const { lang } = await params
   const t = getDict(lang)
 
-  const [home, settings, latest, courses, ild, heritage, books, classics, sessions, competitions, topics, counts] = await Promise.all([
+  const [home, settings, latest, courses, research, books, classics, sessions, competitions, topics, counts, meetings, tour] = await Promise.all([
     getGlobal('home-page', lang),
     getGlobal('site-settings', lang),
     list('publications', { locale: lang, sort: '-publishedDate', limit: 6, kind: ['research', 'article', 'brief'] }),
-    list('courses', { locale: lang, sort: 'order', limit: 5 }),
-    list('publications', { locale: lang, sort: '-publishedDate', limit: 3, series: 'islamic-liberal-democracy' }),
-    list('publications', { locale: lang, sort: '-publishedDate', limit: 3, series: 'national-statehood' }),
+    list('courses', { locale: lang, sort: 'order', limit: 8 }),
+    list('publications', { locale: lang, sort: '-publishedDate', limit: 100, kind: 'research' }),
     list('books', { locale: lang, sort: '-year', limit: 12 }),
     list('classical-texts', { locale: lang, sort: 'order', limit: 4, featured: 1 }).then((r) =>
       r.docs.length >= 4 ? r : list('classical-texts', { locale: lang, sort: 'order', limit: 4 }),
@@ -47,7 +49,11 @@ export default async function Home({ params }) {
     list('competitions', { locale: lang, sort: '-deadline', limit: 6 }),
     list('topics', { locale: lang, sort: 'order', limit: 12 }),
     getStats(),
+    list('reading-club', { locale: lang, sort: 'date', limit: 20 }),
+    list('tour', { locale: lang, sort: 'order', limit: 4 }),
   ])
+  const areas = researchAreas(t).map((a) => ({ ...a, list: research.docs.filter((p) => p.series === a.key).slice(0, 2) }))
+  const nextMeeting = meetings.docs.find((m) => !isPast(m.date)) ?? meetings.docs[meetings.docs.length - 1]
 
   const { courses: cCourses, books: cBooks, classicalTexts: cClassics, publications: cPubs, competitions: cComps } = counts
   const spotlightRel = home.spotlight
@@ -79,11 +85,14 @@ export default async function Home({ params }) {
 
   return (
     <>
+      {/* SLIDESHOW (pictures managed in the admin panel) */}
+      <HeroCarousel slides={home.slides ?? []} labels={{ title: settings.siteName, prev: t.common.prev, next: t.common.next, slide: t.common.slide }} />
+
       {/* HERO */}
       <section className="relative overflow-hidden bg-brand-900 text-white">
         <div className="girih-bg absolute inset-0 opacity-50" aria-hidden />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(5,38,24,0.95)_20%,rgba(9,61,36,0.75)_55%,rgba(16,94,54,0.55))]" aria-hidden />
-        <div className="container-x relative grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[1.25fr_1fr]">
+        <div className="container-x relative grid grid-cols-1 items-center gap-10 py-14 sm:py-20 lg:grid-cols-[1.25fr_1fr]">
           <div>
             {home.hero?.eyebrow && <div className="eyebrow mb-4 inline-flex items-center gap-2 text-gold-300"><span className="h-px w-8 bg-gold-400" />{home.hero.eyebrow}</div>}
             <h1 className="font-display text-[2.3rem] font-bold leading-[1.12] sm:text-[3.2rem]">
@@ -115,11 +124,9 @@ export default async function Home({ params }) {
             <figure className="mt-12 rounded-2xl border border-gold-400/30 bg-brand-950/40 p-6">
               <Quote className="h-6 w-6 text-gold-400" />
               <blockquote className="mt-2 font-display text-lg italic leading-relaxed text-brand-50">
-                {lang === 'uz'
-                  ? 'Inson oʻz kamolotiga yolgʻiz erisha olmaydi; buning uchun u boshqalar bilan hamjihatlikda yashashi zarur.'
-                  : 'No human being can attain perfection alone; for that, people must live together in cooperation.'}
+                {tx(lang, 'Inson oʻz kamolotiga yolgʻiz erisha olmaydi; buning uchun u boshqalar bilan hamjihatlikda yashashi zarur.', 'No human being can attain perfection alone; for that, people must live together in cooperation.', 'Ни один человек не может достичь совершенства в одиночку — для этого люди должны жить вместе, помогая друг другу.')}
               </blockquote>
-              <figcaption className="mt-3 text-sm font-semibold text-gold-300">— {lang === 'uz' ? 'Abu Nasr Forobiy gʻoyasi asosida' : 'After Abu Nasr al-Farabi'}</figcaption>
+              <figcaption className="mt-3 text-sm font-semibold text-gold-300">— {tx(lang, 'Abu Nasr Forobiy gʻoyasi asosida', 'After Abu Nasr al-Farabi', 'По мысли Абу Насра аль-Фараби')}</figcaption>
             </figure>
           </div>
         </div>
@@ -136,6 +143,15 @@ export default async function Home({ params }) {
           ))}
         </div>
       </section>
+
+      {/* QUOTE BANNERS */}
+      {(home.quotes?.length ?? 0) > 0 && (
+        <section className="container-x grid gap-6 pt-14 sm:pt-16">
+          {home.quotes.map((q, i) => (
+            <QuoteBanner key={q.id} q={q} flip={i % 2 === 1} />
+          ))}
+        </section>
+      )}
 
       {/* SPOTLIGHT + LATEST */}
       <section className="container-x py-14 sm:py-16">
@@ -198,7 +214,7 @@ export default async function Home({ params }) {
       {/* COURSES */}
       <section className="container-x py-14 sm:py-16">
         <SectionHeader title={t.home.courses} eyebrow={t.navDesc.allCourses} href={href.courses(lang)} linkLabel={t.common.viewAll} />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {courses.docs.map((c) => (
             <CourseCard key={c.id} c={c} locale={lang} />
           ))}
@@ -210,10 +226,7 @@ export default async function Home({ params }) {
         <div className="container-x">
           <SectionHeader title={t.home.research} href={href.research(lang)} linkLabel={t.common.viewAll} />
           <div className="grid gap-6 lg:grid-cols-2">
-            {[
-              { key: 'ild', title: t.labels.ild, desc: t.navDesc.ild, list: ild.docs, tone: 'from-turquoise-700 to-brand-900', anchor: '#ild' },
-              { key: 'meros', title: t.labels.statehood, desc: t.navDesc.statehood, list: heritage.docs, tone: 'from-terracotta-700 to-brand-900', anchor: '#meros' },
-            ].map((s) => (
+            {areas.map((s) => (
               <div key={s.key} className="card overflow-hidden">
                 <div className={`relative bg-gradient-to-br ${s.tone} p-6 text-white`}>
                   <div className="girih-bg absolute inset-0 opacity-20" aria-hidden />
@@ -223,12 +236,13 @@ export default async function Home({ params }) {
                   </div>
                 </div>
                 <div className="divide-y divide-line px-5">
+                  {s.list.length === 0 && <p className="py-4 text-sm text-muted">{t.common.empty}</p>}
                   {s.list.map((p) => (
                     <PublicationRow key={p.id} p={p} locale={lang} showImage={false} />
                   ))}
                 </div>
                 <div className="border-t border-line px-5 py-3">
-                  <Link href={`${href.research(lang)}${s.anchor}`} className="text-sm font-bold text-brand-700 hover:underline">
+                  <Link href={`${href.research(lang)}#${s.id}`} className="text-sm font-bold text-brand-700 hover:underline">
                     {t.common.viewAll} →
                   </Link>
                 </div>
@@ -275,7 +289,7 @@ export default async function Home({ params }) {
           <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-700 to-brand-900 p-7 text-white">
             <div className="girih-bg absolute inset-0 opacity-20" aria-hidden />
             <div className="relative">
-              <div className="eyebrow text-gold-300">{lang === 'uz' ? 'Haftaning savoli' : 'Question of the week'}</div>
+              <div className="eyebrow text-gold-300">{tx(lang, 'Haftaning savoli', 'Question of the week', 'Вопрос недели')}</div>
               <p className="mt-3 font-display text-2xl font-bold leading-snug">{settings.hubQuestion}</p>
               {settings.hubQuestionContext && <p className="mt-3 text-[15px] leading-relaxed text-brand-100">{settings.hubQuestionContext}</p>}
               <div className="mt-6 flex flex-wrap gap-3">
@@ -285,7 +299,7 @@ export default async function Home({ params }) {
                   </a>
                 )}
                 <Link href={`${href.hub(lang)}#taklif`} className="btn-ghost-light">
-                  {lang === 'uz' ? 'Mavzu taklif qilish' : 'Propose a topic'}
+                  {tx(lang, 'Mavzu taklif qilish', 'Propose a topic', 'Предложить тему')}
                 </Link>
               </div>
             </div>
@@ -294,6 +308,24 @@ export default async function Home({ params }) {
             {[...upcoming.slice(0, 1), ...pastSessions.slice(0, 2)].map((s) => (
               <SessionCard key={s.id} s={s} locale={lang} />
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* READING CLUB + VIRTUAL TOUR */}
+      <section className="girih-bg-soft border-y border-line bg-sand/50 py-14 sm:py-16">
+        <div className="container-x grid gap-8 lg:grid-cols-[1fr_1.4fr]">
+          <div>
+            <SectionHeader title={t.home.readingClub} href={href.readingClub(lang)} linkLabel={t.common.viewAll} align="left" />
+            {nextMeeting ? <MeetingCard m={nextMeeting} locale={lang} /> : <p className="text-muted">{t.common.empty}</p>}
+          </div>
+          <div>
+            <SectionHeader title={t.home.tour} href={href.tour(lang)} linkLabel={t.common.viewAll} align="left" />
+            <div className="grid grid-cols-2 gap-4">
+              {tour.docs.map((s) => (
+                <TourCard key={s.id} s={s} locale={lang} compact />
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -335,9 +367,9 @@ export default async function Home({ params }) {
         <SectionHeader title={t.home.topics} />
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
           {topics.docs.map((tp) => (
-            <Link key={tp.id} href={href.topic(lang, tp)} className="card group flex flex-col items-start gap-3 p-4 transition hover:-translate-y-0.5 hover:border-brand-300">
+            <Link key={tp.id} href={href.topic(lang, tp)} className="card group flex min-w-0 flex-col items-start gap-3 p-4 transition hover:-translate-y-0.5 hover:border-brand-300">
               <TopicIcon topic={tp} />
-              <span className="font-display text-[15px] font-bold leading-snug text-brand-900 group-hover:underline decoration-gold-500 underline-offset-4">{tp.title}</span>
+              <span className="max-w-full font-display text-[15px] font-bold leading-snug text-brand-900 [overflow-wrap:anywhere] hyphens-auto group-hover:underline decoration-gold-500 underline-offset-4">{tp.title}</span>
             </Link>
           ))}
         </div>

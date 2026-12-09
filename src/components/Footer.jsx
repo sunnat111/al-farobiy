@@ -26,8 +26,9 @@ export async function Footer({ locale }) {
       links: [
         [t.nav.courses, href.courses(locale)],
         [t.nav.research, href.research(locale)],
-        [t.nav.hub, href.hub(locale)],
         [t.nav.competitions, href.competitions(locale)],
+        [t.nav.hub, href.hub(locale)],
+        [t.labels.tour, href.tour(locale)],
         [t.nav.about, href.about(locale)],
       ],
     },
@@ -38,6 +39,7 @@ export async function Footer({ locale }) {
         [t.labels.classics, href.classics(locale)],
         [t.labels.articles, href.articles(locale)],
         [t.labels.briefs, href.briefs(locale)],
+        [t.labels.readingClub, href.readingClub(locale)],
       ],
     },
     {
