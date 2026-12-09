@@ -116,6 +116,15 @@ try {
     path.join(OUT, 'index.html'),
     `<!doctype html><meta charset="utf-8"><title>AL-FOROB AVLODIDAN</title><meta http-equiv="refresh" content="0; url=${BASE}/uz/"><link rel="canonical" href="${BASE}/uz/"><a href="${BASE}/uz/">AL-FOROB AVLODIDAN</a>`,
   )
+  // old addresses → new ones (static hosting cannot send real redirects)
+  for (const lang of ['uz', 'en', 'ru']) {
+    const to = `${BASE}/${lang}/biz-haqimizda/`
+    fs.mkdirSync(path.join(OUT, lang, 'loyiha'), { recursive: true })
+    fs.writeFileSync(
+      path.join(OUT, lang, 'loyiha', 'index.html'),
+      `<!doctype html><meta charset="utf-8"><title>AL-FOROB AVLODIDAN</title><meta http-equiv="refresh" content="0; url=${to}"><link rel="canonical" href="${to}"><a href="${to}">AL-FOROB AVLODIDAN</a>`,
+    )
+  }
   fs.writeFileSync(path.join(OUT, '.nojekyll'), '') // keep the _next folder on GitHub Pages
   log(`done → ${OUT}`)
 } finally {
